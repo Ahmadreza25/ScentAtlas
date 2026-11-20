@@ -15,7 +15,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
       {/* آیکون‌ها با CSS جابه‌جا می‌شوند تا مشکلی در hydration پیش نیاید */}
-      <Sun className="size-5 hidden dark:block" aria-hidden />
+      <Sun className="hidden size-5 dark:block" aria-hidden />
       <Moon className="size-5 dark:hidden" aria-hidden />
     </Button>
   );
