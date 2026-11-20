@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# اطلس رایحه — Scent Atlas
 
-## Getting Started
+مرجع فارسی معرفی عطرها، نت‌ها و خانواده‌های رایحه. این پروژه در **فاز ۱** فقط معرفی و آموزش است و در فازهای بعدی به فروشگاه آنلاین عطر تبدیل می‌شود.
 
-First, run the development server:
+## تکنولوژی‌ها (فاز فعلی — فرانت‌اند)
+
+| مورد            | تکنولوژی                               |
+| --------------- | -------------------------------------- |
+| زبان            | TypeScript                             |
+| فریم‌ورک        | Next.js (App Router) + React           |
+| استایل          | Tailwind CSS v4                        |
+| کامپوننت‌ها     | shadcn/ui (پریست Nova با پشتیبانی RTL) |
+| فونت            | Vazirmatn                              |
+| اعتبارسنجی      | Zod                                    |
+| مدیریت فرم      | React Hook Form                        |
+| تست واحد        | Vitest                                 |
+| تست رابط کاربری | Playwright                             |
+| فرمت کد         | Prettier                               |
+| کیفیت کد        | ESLint                                 |
+| مدیریت پکیج     | pnpm                                   |
+| CI              | GitHub Actions                         |
+| معماری          | Modular Monolith (ماژول‌محور)          |
+| طراحی           | Responsive و RTL                       |
+
+تکنولوژی‌های بک‌اند (Prisma، PostgreSQL، Auth.js، Redis، Meilisearch، Cloudinary و...) در نقشه راه فازهای بعدی تعبیه شده‌اند — بخشی از آن‌ها مثل `docker-compose.yml` و `.env.example` از همین حالا آماده‌اند.
+
+## شروع سریع
+
+پیش‌نیاز: Node.js 20+ و [pnpm](https://pnpm.io)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# نصب وابستگی‌ها
+pnpm install
+
+# اجرای محیط توسعه
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+سایت روی [http://localhost:3000](http://localhost:3000) بالا می‌آید.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## اسکریپت‌ها
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| دستور               | توضیح                                                                                        |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| `pnpm dev`          | اجرای سرور توسعه                                                                             |
+| `pnpm build`        | بیلد پروداکشن                                                                                |
+| `pnpm start`        | اجرای نسخه بیلدشده                                                                           |
+| `pnpm lint`         | بررسی کیفیت کد با ESLint                                                                     |
+| `pnpm typecheck`    | بررسی تایپ‌ها با TypeScript                                                                  |
+| `pnpm format`       | فرمت‌کردن کل کدبیس با Prettier                                                               |
+| `pnpm format:check` | فقط بررسی فرمت                                                                               |
+| `pnpm test`         | اجرای تست‌های واحد (Vitest)                                                                  |
+| `pnpm test:watch`   | تست‌ها در حالت watch                                                                         |
+| `pnpm test:e2e`     | تست‌های رابط کاربری (Playwright — مرورگر لازم دارد: `pnpm exec playwright install chromium`) |
 
-## Learn More
+## ساختار پروژه (Modular Monolith)
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                    # لایه روتیگ Next.js (App Router)
+│   ├── (site)/             # گروه صفحات عمومی (با هدر و فوتر مشترک)
+│   │   ├── page.tsx        # صفحه اصلی
+│   │   ├── perfumes/       # لیست عطرها + صفحه جزئیات [slug]
+│   │   ├── notes/          # نت‌ها و خانواده‌های رایحه
+│   │   └── about/          # درباره ما و نقشه راه
+│   ├── layout.tsx          # لایه روت (فونت، RTL، تم، متادیتا)
+│   ├── sitemap.ts          # Sitemap
+│   └── robots.ts           # Robots.txt
+├── modules/                # ماژول‌های دامنه (منطق کسب‌وکار)
+│   ├── perfumes/           # تایپ‌ها، داده‌ها، کوئری‌ها و کامپوننت‌های عطر
+│   ├── notes/              # خانواده‌های رایحه و هرم نت‌ها
+│   └── newsletter/         # فرم خبرنامه (Zod + React Hook Form)
+├── components/
+│   ├── ui/                 # کامپوننت‌های shadcn/ui
+│   ├── layout/             # هدر، فوتر، تم (Dark/Light)
+│   └── seo/                # کامپوننت JSON-LD
+├── lib/                    # ابزارهای مشترک (site-config، format، utils)
+└── types/                  # تایپ‌های مشترک
+tests/
+├── unit/                   # تست‌های Vitest
+└── e2e/                    # تست‌های Playwright
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> در فاز بک‌اند، هر ماژول داخل `src/modules/` سرور اکشن‌ها، سرویس‌ها و اسکیمای Prisma خودش را در همان پوشه نگه می‌دارد (معماری Modular Monolith).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## SEO
 
-## Deploy on Vercel
+- Metadata سراسری + `generateMetadata` برای هر عطر
+- `sitemap.xml` و `robots.txt` داینامیک
+- داده ساختاریافته Schema.org (WebSite، Organization، ItemList، Article)
+- URL های فارسی‌دوست و canonical برای هر صفحه
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## متغیرهای محیطی
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`.env.example` را کپی کنید و مقادیر را تنظیم کنید:
+
+```bash
+cp .env.example .env.local
+```
+
+فعلاً فقط `NEXT_PUBLIC_SITE_URL` لازم است؛ بقیه متغیرها برای فازهای بعدی کامنت شده‌اند.
+
+## استقرار
+
+- **سایت:** Vercel (بدون تنظیمات اضافی — فقط مخزن را متصل کنید)
+- **دیتابیس (فاز بعد):** Neon یا Supabase — یا محیط توسعه لوکال با `docker compose up -d`
+- **CI:** روی push به `main` یا هر PR، لینت + تایپ‌چک + تست + بیلد + تست E2E اجرا می‌شود (`.github/workflows/ci.yml`)
+
+## نقشه راه
+
+- [x] **فاز ۱** — معرفی نت‌ها، خانواده‌های رایحه و عطرها (این نسخه)
+- [ ] **فاز ۲** — فروشگاه آنلاین: سبد خرید، پرداخت، پنل مدیریت
+- [ ] **فاز ۳** — حساب کاربری، امتیازدهی و نظرات

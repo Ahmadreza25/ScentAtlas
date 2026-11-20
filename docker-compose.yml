@@ -1,0 +1,41 @@
+# ------------------------------------------------------------------
+# زیرساخت توسعه فازهای بعدی (بک‌اند) — فعلاً استفاده نمی‌شود.
+# PostgreSQL برای Prisma و Redis برای کش پیشرفته در فاز فروشگاه.
+# اجرا: docker compose up -d
+# ------------------------------------------------------------------
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: scent-atlas-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: scent_atlas
+      POSTGRES_PASSWORD: scent_atlas
+      POSTGRES_DB: scent_atlas
+    ports:
+      - "5432:5432"
+    volumes:
+      - scent_atlas_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scent_atlas"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: scent-atlas-cache
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - scent_atlas_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  scent_atlas_pgdata:
+  scent_atlas_redisdata:
