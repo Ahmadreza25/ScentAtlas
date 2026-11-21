@@ -10,9 +10,14 @@ import {
 
 describe("perfume queries", () => {
   it("finds a perfume by slug", () => {
-    const perfume = getPerfumeBySlug("dior-sauvage-edp");
+    const perfume = getPerfumeBySlug("tom-ford-oud-wood");
     expect(perfume).toBeDefined();
-    expect(perfume?.name).toBe("دیور ساواج");
+    expect(perfume?.name).toBe("تامفورد عود وود");
+    expect(perfume?.englishName).toBe("Oud Wood");
+  });
+
+  it("extracted perfumer data is present", () => {
+    expect(getPerfumeBySlug("dior-sauvage")?.perfumer).toBe("فرانسوا دماشی");
   });
 
   it("returns undefined for unknown slug", () => {
@@ -21,9 +26,21 @@ describe("perfume queries", () => {
 
   it("every slug is unique and resolvable", () => {
     const slugs = getAllPerfumeSlugs();
+    expect(slugs.length).toBe(20);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const slug of slugs) {
       expect(getPerfumeBySlug(slug)).toBeDefined();
+    }
+  });
+
+  it("every perfume carries complete data (notes, seasons, description, image)", () => {
+    for (const perfume of getAllPerfumes()) {
+      expect(perfume.topNotes.length).toBeGreaterThan(0);
+      expect(perfume.heartNotes.length).toBeGreaterThan(0);
+      expect(perfume.baseNotes.length).toBeGreaterThan(0);
+      expect(perfume.seasons.length).toBeGreaterThan(0);
+      expect(perfume.description.length).toBeGreaterThan(40);
+      expect(perfume.image?.startsWith("/perfumes/")).toBe(true);
     }
   });
 
@@ -37,16 +54,16 @@ describe("perfume queries", () => {
   });
 
   it("related perfumes exclude the current perfume and lead with same family", () => {
-    const related = getRelatedPerfumes("chanel-bleu-de-chanel-edp", 3);
+    const related = getRelatedPerfumes("versace-crystal-noir", 3);
     expect(related).toHaveLength(3);
-    expect(related[0]?.familyId).toBe("woody");
-    expect(related.every((perfume) => perfume.slug !== "chanel-bleu-de-chanel-edp")).toBe(true);
+    expect(related[0]?.familyId).toBe("oriental");
+    expect(related.every((perfume) => perfume.slug !== "versace-crystal-noir")).toBe(true);
   });
 
   it("site stats are consistent with data", () => {
     const stats = getSiteStats();
     expect(stats.perfumes).toBe(getAllPerfumes().length);
     expect(stats.families).toBe(8);
-    expect(stats.notes).toBeGreaterThan(30);
+    expect(stats.notes).toBeGreaterThan(40);
   });
 });

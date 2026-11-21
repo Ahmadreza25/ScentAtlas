@@ -10,9 +10,9 @@ test.describe("اطلس رایحه — صفحات اصلی", () => {
   test("لیست عطرها با جست‌وجو فیلتر می‌شود", async ({ page }) => {
     await page.goto("/perfumes");
     await expect(page.getByRole("heading", { level: 1, name: "عطرها" })).toBeVisible();
-    await page.getByPlaceholder("جست‌وجوی عطر، برند یا نت…").fill("ساواج");
-    await expect(page.getByText("دیور ساواج").first()).toBeVisible();
-    await expect(page.getByText("بلو دو شانل")).toHaveCount(0);
+    await page.getByPlaceholder("جست‌وجوی عطر، برند یا نت…").fill("کایالی");
+    await expect(page.getByText("کایالی وانیلا ۲۸").first()).toBeVisible();
+    await expect(page.getByText("شانل چنس")).toHaveCount(0);
   });
 
   test("صفحه جزئیات عطر نمایش داده می‌شود", async ({ page }) => {

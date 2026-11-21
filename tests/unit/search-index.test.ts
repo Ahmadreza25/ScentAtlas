@@ -9,7 +9,7 @@ describe("global search index", () => {
 
   it("finds a perfume by its Persian name", () => {
     const results = searchSite("ساواج");
-    expect(results.some((item) => item.href === "/perfumes/dior-sauvage-edp")).toBe(true);
+    expect(results.some((item) => item.href === "/perfumes/dior-sauvage")).toBe(true);
   });
 
   it("finds perfumes by an English name", () => {

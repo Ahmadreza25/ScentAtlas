@@ -14,6 +14,7 @@ export const genderLabels: Record<PerfumeGender, string> = {
 };
 
 export const concentrationLabels: Record<Concentration, string> = {
+  extrait: "اکستریت د پرفیوم",
   parfum: "پرفیوم",
   edp: "ادو پرفیوم",
   edt: "ادو توالت",
