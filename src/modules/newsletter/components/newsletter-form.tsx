@@ -32,7 +32,7 @@ export function NewsletterForm() {
 
   if (isDone) {
     return (
-      <div className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-600 dark:text-emerald-400">
+      <div className="text-success border-success/30 bg-success/10 flex items-center gap-2 rounded-lg border p-3 text-sm">
         <CheckCircle2 className="size-4 shrink-0" aria-hidden />
         عضویت شما با موفقیت ثبت شد. ممنون!
       </div>

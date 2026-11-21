@@ -1,29 +1,24 @@
 import { Candy, Citrus, Flame, Flower2, Gem, Leaf, TreePine, Waves, type LucideIcon } from "lucide-react";
 import type { FragranceFamilyId } from "../types";
 
-interface FamilyVisualInfo {
-  gradient: string;
-  icon: LucideIcon;
-}
-
-/** نگاشت هر خانواده رایحه به گرادیان و آیکون اختصاصی */
-export const familyVisuals: Record<FragranceFamilyId, FamilyVisualInfo> = {
-  citrus: { gradient: "from-yellow-300 to-amber-500", icon: Citrus },
-  floral: { gradient: "from-rose-300 to-fuchsia-500", icon: Flower2 },
-  aquatic: { gradient: "from-sky-300 to-blue-500", icon: Waves },
-  woody: { gradient: "from-amber-300 to-amber-700", icon: TreePine },
-  oriental: { gradient: "from-orange-400 to-rose-600", icon: Gem },
-  gourmand: { gradient: "from-orange-300 to-rose-400", icon: Candy },
-  spicy: { gradient: "from-red-400 to-orange-600", icon: Flame },
-  fougere: { gradient: "from-emerald-300 to-teal-600", icon: Leaf },
+/** آیکون اختصاصی هر خانواده رایحه */
+export const familyVisuals: Record<FragranceFamilyId, { icon: LucideIcon }> = {
+  citrus: { icon: Citrus },
+  floral: { icon: Flower2 },
+  aquatic: { icon: Waves },
+  woody: { icon: TreePine },
+  oriental: { icon: Gem },
+  gourmand: { icon: Candy },
+  spicy: { icon: Flame },
+  fougere: { icon: Leaf },
 };
 
-/** کاشی آیکون کوچک خانواده رایحه */
+/** کاشی آیکون کوچک خانواده رایحه با گرادیان برند */
 export function FamilyIconTile({ familyId, className }: { familyId: FragranceFamilyId; className?: string }) {
-  const { gradient, icon: Icon } = familyVisuals[familyId];
+  const { icon: Icon } = familyVisuals[familyId];
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-xl bg-linear-to-br ${gradient} text-white ${
+      className={`text-brand-from to-brand-to inline-flex shrink-0 items-center justify-center rounded-xl bg-linear-to-br text-white ${
         className ?? "size-10"
       }`}
     >
@@ -32,7 +27,10 @@ export function FamilyIconTile({ familyId, className }: { familyId: FragranceFam
   );
 }
 
-/** بلوک تصویری جایگزین عکس (تا زمان اتصال منابع تصویر واقعی) */
+/**
+ * بلوک تصویری جایگزین عکس — کرم/بژ گرم در تم لایت و زغالی/سرمه‌ای در تم دارک
+ * (تا زمان اتصال منابع تصویر واقعی)
+ */
 export function FamilyVisual({
   familyId,
   englishName,
@@ -42,16 +40,19 @@ export function FamilyVisual({
   englishName?: string;
   className?: string;
 }) {
-  const { gradient, icon: Icon } = familyVisuals[familyId];
+  const { icon: Icon } = familyVisuals[familyId];
   return (
     <div
-      className={`relative flex items-center justify-center overflow-hidden bg-linear-to-br ${gradient} ${
+      className={`from-visual-from to-visual-to relative flex items-center justify-center overflow-hidden bg-linear-to-br ${
         className ?? ""
       }`}
     >
-      <Icon className="size-16 text-white/70" strokeWidth={1.25} aria-hidden />
+      <Icon className="text-visual-icon/70 size-16" strokeWidth={1.25} aria-hidden />
       {englishName ? (
-        <span dir="ltr" className="absolute end-4 bottom-3 text-sm font-semibold tracking-wide text-white/85">
+        <span
+          dir="ltr"
+          className="text-on-visual/70 absolute end-4 bottom-3 text-sm font-semibold tracking-wide"
+        >
           {englishName}
         </span>
       ) : null}

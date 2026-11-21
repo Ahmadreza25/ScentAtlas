@@ -7,7 +7,7 @@ import type { FragranceFamily } from "../types";
 /** کارت معرفی یک خانواده رایحه */
 export function FamilyCard({ family }: { family: FragranceFamily }) {
   return (
-    <Card id={`family-${family.id}`} className="scroll-mt-24">
+    <Card id={`family-${family.id}`} className="border-category-border bg-category-card scroll-mt-24">
       <CardHeader className="flex items-center gap-3">
         <FamilyIconTile familyId={family.id} />
         <div>
@@ -42,7 +42,7 @@ export function FamilyCard({ family }: { family: FragranceFamily }) {
             {Array.from({ length: 5 }, (_, index) => (
               <span
                 key={index}
-                className={`size-2 rounded-full ${index < family.intensity ? "bg-amber-500" : "bg-muted"}`}
+                className={`size-2 rounded-full ${index < family.intensity ? "bg-gold" : "bg-border"}`}
               />
             ))}
           </div>

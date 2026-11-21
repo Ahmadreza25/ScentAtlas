@@ -13,7 +13,7 @@ export function StrengthBar({ label, value, max = 10 }: { label: string; value: 
       </div>
       <div className="bg-muted h-2 overflow-hidden rounded-full" role="presentation">
         <div
-          className="h-full rounded-full bg-linear-to-r from-amber-400 to-rose-400"
+          className="from-peach-light to-brand-to h-full rounded-full bg-linear-to-r"
           style={{ width: `${percent}%` }}
         />
       </div>

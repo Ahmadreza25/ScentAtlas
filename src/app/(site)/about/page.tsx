@@ -79,7 +79,7 @@ export default function AboutPage() {
           {roadmap.map((item) => (
             <Card key={item.phase}>
               <CardHeader className="flex items-center gap-3">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-amber-400 to-rose-500 text-white">
+                <span className="from-brand-from to-brand-to flex size-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br text-white">
                   <item.icon className="size-5" aria-hidden />
                 </span>
                 <div className="flex-1">

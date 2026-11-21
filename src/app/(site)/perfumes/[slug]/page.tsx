@@ -120,10 +120,10 @@ export default async function PerfumePage({ params }: PageProps) {
 
       <div className="relative overflow-hidden rounded-3xl">
         <FamilyVisual familyId={perfume.familyId} className="h-56 md:h-72" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/25 p-6 text-center text-white">
+        <div className="text-on-visual absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center">
           <Badge variant="secondary">{genderLabels[perfume.gender]}</Badge>
-          <h1 className="text-3xl font-black drop-shadow sm:text-4xl">{perfume.name}</h1>
-          <p dir="ltr" className="text-sm font-medium text-white/85">
+          <h1 className="text-3xl font-black drop-shadow-sm sm:text-4xl">{perfume.name}</h1>
+          <p dir="ltr" className="text-on-visual/70 text-sm font-medium">
             {perfume.englishName} · {perfume.englishBrand}
           </p>
         </div>

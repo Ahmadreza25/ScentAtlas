@@ -28,7 +28,7 @@ export function SiteHeader() {
     <header className="bg-background/80 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-40 w-full border-b backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-linear-to-br from-amber-400 to-rose-500 text-white">
+          <span className="from-brand-from to-brand-to flex size-9 items-center justify-center rounded-xl bg-linear-to-br text-white">
             <Sparkles className="size-5" aria-hidden />
           </span>
           <span className="leading-tight">

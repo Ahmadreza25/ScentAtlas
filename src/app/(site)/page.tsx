@@ -94,9 +94,9 @@ export default function HomePage() {
 
       <section className="relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute start-1/4 -top-24 size-72 rounded-full bg-amber-300/30 blur-3xl dark:bg-amber-500/15" />
-          <div className="absolute end-0 top-10 size-80 rounded-full bg-rose-300/30 blur-3xl dark:bg-fuchsia-500/10" />
-          <div className="absolute start-0 bottom-0 size-72 rounded-full bg-sky-300/20 blur-3xl dark:bg-sky-500/10" />
+          <div className="bg-peach-light/60 dark:bg-primary/15 absolute start-1/4 -top-24 size-72 rounded-full blur-3xl" />
+          <div className="bg-primary/25 dark:bg-peach-light/10 absolute end-0 top-10 size-80 rounded-full blur-3xl" />
+          <div className="bg-gold/20 dark:bg-gold/10 absolute start-0 bottom-0 size-72 rounded-full blur-3xl" />
         </div>
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 py-20 text-center sm:px-6 md:py-28">
           <Badge variant="secondary" className="gap-1.5">
@@ -124,7 +124,7 @@ export default function HomePage() {
                 key={label}
                 className="bg-card/60 flex flex-col items-center gap-1 rounded-2xl border p-4 backdrop-blur"
               >
-                <Icon className="size-5 text-amber-500" aria-hidden />
+                <Icon className="text-rose-brown size-5" aria-hidden />
                 <span className="text-2xl font-black">{toFaDigits(value)}</span>
                 <span className="text-muted-foreground text-xs">{label}</span>
               </div>
@@ -182,7 +182,7 @@ export default function HomePage() {
       <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
         <Card className="overflow-hidden">
           <CardContent className="flex flex-col items-center gap-4 p-10 text-center">
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-linear-to-br from-amber-400 to-rose-500 text-white">
+            <span className="from-brand-from to-brand-to flex size-14 items-center justify-center rounded-2xl bg-linear-to-br text-white">
               <Rocket className="size-7" aria-hidden />
             </span>
             <div>

@@ -20,11 +20,11 @@ export async function SiteFooter() {
   const popularFamilies = fragranceFamilies.slice(0, 5);
 
   return (
-    <footer className="bg-muted/40 border-t">
+    <footer className="bg-footer border-t">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-linear-to-br from-amber-400 to-rose-500 text-white">
+            <span className="from-brand-from to-brand-to flex size-9 items-center justify-center rounded-xl bg-linear-to-br text-white">
               <Sparkles className="size-5" aria-hidden />
             </span>
             <span className="font-bold">{siteConfig.name}</span>

@@ -13,11 +13,11 @@ export interface NotePositionData {
   tileClassName: string;
 }
 
-/** گرادیان کاشی هر لایه از هرم رایحه */
+/** گرادیان کاشی هر لایه از هرم رایحه — از روشن (سره) تا عمیق (پایه) */
 export const notePositionTiles: Record<NotePositionKey, string> = {
-  top: "bg-linear-to-br from-amber-400 to-orange-500",
-  heart: "bg-linear-to-br from-rose-400 to-pink-500",
-  base: "bg-linear-to-br from-stone-500 to-stone-700",
+  top: "bg-linear-to-br from-peach-light to-brand-from text-cocoa",
+  heart: "bg-linear-to-br from-brand-from to-brand-to text-white",
+  base: "bg-linear-to-br from-brand-to to-cocoa text-white",
 };
 
 /** کارت نمایش یک لایه از هرم رایحه (سره / قلب / پایه) */
@@ -26,9 +26,7 @@ export function PositionCard({ title, subtitle, notes, icon: Icon, tileClassName
     <Card>
       <CardHeader className="gap-3">
         <div className="flex items-center gap-3">
-          <span
-            className={`flex size-10 shrink-0 items-center justify-center rounded-xl text-white ${tileClassName}`}
-          >
+          <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${tileClassName}`}>
             <Icon className="size-5" aria-hidden />
           </span>
           <div>
