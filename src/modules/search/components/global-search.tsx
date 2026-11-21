@@ -2,11 +2,13 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { History, House, Search, Shapes, SprayCan, X, type LucideIcon } from "lucide-react";
+import { History, House, Mic, Search, Shapes, SprayCan, X, type LucideIcon } from "lucide-react";
 import { cn } from "cn";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { getSearchGroups, type SearchItem } from "../lib/search-index";
+import { getSpeechRecognition, type SpeechRecognitionLike } from "../lib/speech";
 
 const groupIcons: Record<string, LucideIcon> = {
   perfumes: SprayCan,
@@ -33,6 +35,9 @@ export function GlobalSearch() {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(-1);
   const [recent, setRecent] = useState<string[]>([]);
+  const [isListening, setIsListening] = useState(false);
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
   // بازیابی سابقه جست‌وجو — هنگام باز شدن جست‌وجو خوانده می‌شود (نه در effect)
   const openSearch = () => {
@@ -103,6 +108,51 @@ export function GlobalSearch() {
     setIsOpen(false);
     setActiveIndex(-1);
   };
+
+  const stopListening = () => {
+    recognitionRef.current?.stop();
+    setIsListening(false);
+  };
+
+  const handleMicClick = () => {
+    if (isListening) {
+      stopListening();
+      return;
+    }
+
+    const recognition = getSpeechRecognition();
+    if (!recognition) {
+      setVoiceError("مرورگر شما از جست‌وجوی صوتی پشتیبانی نمی‌کند؛ از Chrome یا Edge استفاده کنید.");
+      openSearch();
+      return;
+    }
+
+    recognition.lang = "fa-IR";
+    recognition.interimResults = true;
+    recognition.continuous = false;
+    recognition.onresult = (event) => {
+      const transcript = Array.from(
+        { length: event.results.length },
+        (_, index) => event.results[index]?.[0]?.transcript ?? "",
+      ).join(" ");
+      setQuery(transcript);
+      setActiveIndex(-1);
+      setIsOpen(true);
+    };
+    recognition.onend = () => setIsListening(false);
+    recognition.onerror = () => setIsListening(false);
+    recognition.start();
+    recognitionRef.current = recognition;
+    setVoiceError(null);
+    setIsListening(true);
+    openSearch();
+    inputRef.current?.focus();
+  };
+
+  // توقف شنیدن هنگام حذف کامپوننت
+  useEffect(() => {
+    return () => recognitionRef.current?.abort();
+  }, []);
 
   // بستن با کلیک بیرون از فیلد و پنل — مدیریت دستی (مستقل از dismissal لایه Radix)
   useEffect(() => {
@@ -214,71 +264,91 @@ export function GlobalSearch() {
   };
 
   return (
-    <Popover open={isOpen}>
-      <PopoverAnchor asChild>
-        <div ref={anchorRef} className="relative">
-          <Search
-            className="text-muted-foreground pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2"
-            aria-hidden
-          />
-          <Input
-            ref={inputRef}
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setActiveIndex(-1);
-              setIsOpen(true);
-            }}
-            onFocus={() => openSearch()}
-            onKeyDown={handleInputKeyDown}
-            placeholder="جست‌وجو در اطلس رایحه…"
-            aria-label="جست‌وجو در اطلس رایحه"
-            role="combobox"
-            aria-expanded={isOpen}
-            aria-controls="global-search-panel"
-            className={cn(
-              "bg-muted/50 h-9 rounded-full ps-9 text-sm transition-[width] duration-300",
-              "focus-visible:border-input focus-visible:ring-0",
-              isOpen ? "w-52 md:w-full lg:w-[600px]" : "w-9 md:w-full lg:w-[600px]",
-              "md:pe-16",
-            )}
-          />
-          <kbd className="bg-background text-muted-foreground pointer-events-none absolute end-3 top-1/2 hidden -translate-y-1/2 rounded border px-1.5 font-mono text-[10px] md:inline-block">
-            Ctrl K
-          </kbd>
-        </div>
-      </PopoverAnchor>
-      <PopoverContent
-        ref={panelRef}
-        id="global-search-panel"
-        align="center"
-        sideOffset={8}
-        onOpenAutoFocus={(event) => event.preventDefault()}
-        onEscapeKeyDown={() => close()}
-        className="bg-popover w-[max(var(--radix-popover-trigger-width),240px)] rounded-xl border p-2"
-      >
-        <div className="scrollbar-subtle max-h-[min(360px,var(--radix-popover-content-available-height))] overflow-y-auto">
-          {!showResults && recent.length > 0 ? (
-            <div>
-              <div className="text-muted-foreground px-2 py-1.5 text-xs font-medium">جست‌وجوهای اخیر</div>
-              {recent.map((value) => renderRow({ kind: "recent", value }, nextRowIndex()))}
+    <div className="flex items-center gap-2">
+      <Popover open={isOpen}>
+        <PopoverAnchor asChild>
+          <div ref={anchorRef} className="relative">
+            <Search
+              className="text-muted-foreground pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2"
+              aria-hidden
+            />
+            <Input
+              ref={inputRef}
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setActiveIndex(-1);
+                setIsOpen(true);
+              }}
+              onFocus={() => openSearch()}
+              onKeyDown={handleInputKeyDown}
+              placeholder="جست‌وجو در اطلس رایحه…"
+              aria-label="جست‌وجو در اطلس رایحه"
+              role="combobox"
+              aria-expanded={isOpen}
+              aria-controls="global-search-panel"
+              className={cn(
+                "bg-muted/50 h-9 rounded-[8px] ps-9 text-sm transition-[width] duration-300",
+                "focus-visible:border-input focus-visible:ring-0",
+                isOpen ? "w-52 md:w-full lg:w-[600px]" : "w-9 md:w-full lg:w-[600px]",
+                "md:pe-16",
+              )}
+            />
+            <kbd className="bg-background text-muted-foreground pointer-events-none absolute end-3 top-1/2 hidden -translate-y-1/2 rounded border px-1.5 font-mono text-[10px] md:inline-block">
+              Ctrl K
+            </kbd>
+          </div>
+        </PopoverAnchor>
+        <PopoverContent
+          ref={panelRef}
+          id="global-search-panel"
+          align="center"
+          sideOffset={8}
+          onOpenAutoFocus={(event) => event.preventDefault()}
+          onEscapeKeyDown={() => close()}
+          className="bg-popover w-[max(var(--radix-popover-trigger-width),240px)] rounded-xl border p-2"
+        >
+          {voiceError ? (
+            <div className="text-destructive bg-destructive/10 mx-1 mb-1 rounded-lg px-2 py-1.5 text-xs">
+              {voiceError}
             </div>
           ) : null}
-
-          {showResults && groups.length === 0 ? (
-            <div className="text-muted-foreground py-6 text-center text-sm">
-              نتیجه‌ای برای «{query}» پیدا نشد.
-            </div>
-          ) : (
-            groups.map((group) => (
-              <div key={group.id}>
-                <div className="text-muted-foreground px-2 py-1.5 text-xs font-medium">{group.label}</div>
-                {group.items.map((item) => renderRow({ kind: "item", item }, nextRowIndex()))}
+          <div className="scrollbar-subtle max-h-[min(360px,var(--radix-popover-content-available-height))] overflow-y-auto">
+            {!showResults && recent.length > 0 ? (
+              <div>
+                <div className="text-muted-foreground px-2 py-1.5 text-xs font-medium">جست‌وجوهای اخیر</div>
+                {recent.map((value) => renderRow({ kind: "recent", value }, nextRowIndex()))}
               </div>
-            ))
-          )}
-        </div>
-      </PopoverContent>
-    </Popover>
+            ) : null}
+
+            {showResults && groups.length === 0 ? (
+              <div className="text-muted-foreground py-6 text-center text-sm">
+                نتیجه‌ای برای «{query}» پیدا نشد.
+              </div>
+            ) : (
+              groups.map((group) => (
+                <div key={group.id}>
+                  <div className="text-muted-foreground px-2 py-1.5 text-xs font-medium">{group.label}</div>
+                  {group.items.map((item) => renderRow({ kind: "item", item }, nextRowIndex()))}
+                </div>
+              ))
+            )}
+          </div>
+        </PopoverContent>
+      </Popover>
+      <Button
+        type="button"
+        variant="outline"
+        aria-label={isListening ? "توقف شنیدن" : "جست‌وجوی صوتی"}
+        title={isListening ? "در حال شنیدن… برای توقف کلیک کنید" : "جست‌وجوی صوتی"}
+        onClick={handleMicClick}
+        className={cn(
+          "bg-muted/50 h-9 w-9 shrink-0 rounded-[8px] px-0",
+          isListening && "border-destructive/40 bg-destructive/10 text-destructive",
+        )}
+      >
+        <Mic className={cn("size-4", isListening && "animate-pulse")} aria-hidden />
+      </Button>
+    </div>
   );
 }
