@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { History, House, Search, Shapes, SprayCan, type LucideIcon } from "lucide-react";
+import { History, House, Search, Shapes, SprayCan, X, type LucideIcon } from "lucide-react";
 import { cn } from "cn";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
@@ -27,6 +27,8 @@ type RowEntry = { kind: "recent"; value: string } | { kind: "item"; item: Search
 export function GlobalSearch() {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -84,10 +86,36 @@ export function GlobalSearch() {
     });
   };
 
+  const removeRecent = (value: string) => {
+    setRecent((prev) => {
+      const next = prev.filter((row) => row !== value);
+      try {
+        localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+      } catch {
+        /* localStorage در دسترس نیست */
+      }
+      return next;
+    });
+    setActiveIndex(-1);
+  };
+
   const close = () => {
     setIsOpen(false);
     setActiveIndex(-1);
   };
+
+  // بستن با کلیک بیرون از فیلد و پنل — مدیریت دستی (مستقل از dismissal لایه Radix)
+  useEffect(() => {
+    if (!isOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (panelRef.current?.contains(target)) return;
+      if (anchorRef.current?.contains(target)) return;
+      close();
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [isOpen]);
 
   const activate = (row: RowEntry) => {
     if (row.kind === "recent") {
@@ -123,26 +151,38 @@ export function GlobalSearch() {
 
   const renderRow = (row: RowEntry, index: number) => {
     const isActive = index === activeIndex;
-    const rowRef = (el: HTMLButtonElement | null) => {
+    const rowRef = (el: HTMLElement | null) => {
       if (isActive && el) el.scrollIntoView({ block: "nearest" });
     };
 
     if (row.kind === "recent") {
       return (
-        <button
+        <div
           key={`recent-${row.value}`}
-          type="button"
           ref={rowRef}
-          onClick={() => activate(row)}
           onMouseEnter={() => setActiveIndex(index)}
           className={cn(
-            "flex w-full items-center gap-2 rounded-lg px-2 py-2 text-start text-sm",
+            "group/row flex w-full items-center gap-1 rounded-lg py-1.5 ps-2 pe-1 text-start text-sm",
             isActive ? "bg-accent text-accent-foreground" : "hover:bg-muted",
           )}
         >
-          <History className="text-muted-foreground size-4 shrink-0" aria-hidden />
-          <span className="truncate">{row.value}</span>
-        </button>
+          <button
+            type="button"
+            onClick={() => activate(row)}
+            className="flex min-w-0 flex-1 items-center gap-2"
+          >
+            <History className="text-muted-foreground size-4 shrink-0" aria-hidden />
+            <span className="truncate">{row.value}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => removeRecent(row.value)}
+            aria-label={`حذف «${row.value}» از سابقه جست‌وجو`}
+            className="text-muted-foreground hover:text-foreground hover:bg-background/40 flex size-6 shrink-0 items-center justify-center rounded-md opacity-0 transition-opacity group-hover/row:opacity-100 focus-visible:opacity-100"
+          >
+            <X className="size-4" aria-hidden />
+          </button>
+        </div>
       );
     }
 
@@ -174,14 +214,9 @@ export function GlobalSearch() {
   };
 
   return (
-    <Popover
-      open={isOpen}
-      onOpenChange={(open) => {
-        if (!open) close();
-      }}
-    >
+    <Popover open={isOpen}>
       <PopoverAnchor asChild>
-        <div className="relative">
+        <div ref={anchorRef} className="relative">
           <Search
             className="text-muted-foreground pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2"
             aria-hidden
@@ -203,8 +238,9 @@ export function GlobalSearch() {
             aria-controls="global-search-panel"
             className={cn(
               "bg-muted/50 h-9 rounded-full ps-9 text-sm transition-[width] duration-300",
+              "focus-visible:border-input focus-visible:ring-0",
               isOpen ? "w-52 md:w-full" : "w-9 md:w-full",
-              "md:max-w-md md:pe-16",
+              "md:max-w-[600px] md:pe-16",
             )}
           />
           <kbd className="bg-background text-muted-foreground pointer-events-none absolute end-3 top-1/2 hidden -translate-y-1/2 rounded border px-1.5 font-mono text-[10px] md:inline-block">
@@ -213,10 +249,12 @@ export function GlobalSearch() {
         </div>
       </PopoverAnchor>
       <PopoverContent
+        ref={panelRef}
         id="global-search-panel"
         align="center"
         sideOffset={20}
         onOpenAutoFocus={(event) => event.preventDefault()}
+        onEscapeKeyDown={() => close()}
         className="bg-popover w-[max(var(--radix-popover-trigger-width),240px)] rounded-xl border p-2"
       >
         <div className="max-h-[min(360px,var(--radix-popover-content-available-height))] overflow-y-auto">
