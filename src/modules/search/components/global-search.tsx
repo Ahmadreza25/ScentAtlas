@@ -238,9 +238,9 @@ export function GlobalSearch() {
             aria-controls="global-search-panel"
             className={cn(
               "bg-muted/50 h-9 rounded-full ps-9 text-sm transition-[width] duration-300",
-              "focus-visible:border-input focus-visible:ring-0",
-              isOpen ? "w-52 md:w-full" : "w-9 md:w-full",
-              "md:max-w-[600px] md:pe-16",
+              "focus-visible:ring-0 focus-visible:border-input",
+              isOpen ? "w-52 md:w-full lg:w-[600px]" : "w-9 md:w-full lg:w-[600px]",
+              "md:pe-16",
             )}
           />
           <kbd className="bg-background text-muted-foreground pointer-events-none absolute end-3 top-1/2 hidden -translate-y-1/2 rounded border px-1.5 font-mono text-[10px] md:inline-block">
