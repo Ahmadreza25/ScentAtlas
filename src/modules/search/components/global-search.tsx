@@ -252,7 +252,7 @@ export function GlobalSearch() {
         ref={panelRef}
         id="global-search-panel"
         align="center"
-        sideOffset={20}
+        sideOffset={8}
         onOpenAutoFocus={(event) => event.preventDefault()}
         onEscapeKeyDown={() => close()}
         className="bg-popover w-[max(var(--radix-popover-trigger-width),240px)] rounded-xl border p-2"
