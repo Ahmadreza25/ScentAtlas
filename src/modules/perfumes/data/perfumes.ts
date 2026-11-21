@@ -131,8 +131,6 @@ export const perfumes: Perfume[] = [
     englishName: "Acqua di Giò",
     brand: "جورجیو آرمانی",
     englishBrand: "Giorgio Armani",
-    // عکس واقعی: Wikimedia Commons — CC BY-SA 2.0
-    image: "/perfumes/armani-acqua-di-gio.jpg",
     familyId: "aquatic",
     gender: "men",
     concentration: "edt",
