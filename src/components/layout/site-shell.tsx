@@ -22,10 +22,12 @@ export function SiteShell({ children, faYear }: SiteShellProps) {
   return (
     <>
       <SiteSidebar isOpen={isMenuOpen} onNavigate={() => setIsMenuOpen(false)} />
-      <div className="flex min-h-svh flex-col ps-16">
+      <div className="flex min-h-svh flex-col">
         <SiteHeader isMenuOpen={isMenuOpen} onMenuToggle={() => setIsMenuOpen((open) => !open)} />
-        <main className="flex-1">{children}</main>
-        <SiteFooter faYear={faYear} />
+        <div className="flex flex-1 flex-col ps-16">
+          <main className="flex-1">{children}</main>
+          <SiteFooter faYear={faYear} />
+        </div>
       </div>
     </>
   );

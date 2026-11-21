@@ -15,7 +15,8 @@ interface SiteHeaderProps {
 export function SiteHeader({ isMenuOpen, onMenuToggle }: SiteHeaderProps) {
   return (
     <header className="bg-background/80 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
-      <div className="flex h-16 w-full items-center justify-between gap-4 px-4 sm:px-6">
+      {/* فاصله ابتدای ثابت (ps-4) تا دکمه منو دقیقاً بالای ریل آیکونی سایدبار قرار بگیرد */}
+      <div className="flex h-16 w-full items-center justify-between gap-4 ps-4 pe-4 sm:pe-6">
         <div className="flex items-center gap-2">
           <Button
             variant="ghost"
