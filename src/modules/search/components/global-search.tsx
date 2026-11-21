@@ -383,7 +383,7 @@ export function GlobalSearch() {
               aria-expanded={isOpen}
               aria-controls="global-search-panel"
               className={cn(
-                "bg-muted/50 h-9 rounded-[8px] ps-9 text-sm transition-[width] duration-300",
+                "bg-muted/50 h-10 rounded-[8px] ps-9 text-sm transition-[width] duration-300",
                 "focus-visible:border-input focus-visible:ring-0",
                 isOpen ? "w-52 md:w-full lg:w-[600px]" : "w-9 md:w-full lg:w-[600px]",
                 "md:pe-16",
@@ -432,7 +432,7 @@ export function GlobalSearch() {
         aria-label="جست‌وجوی صوتی"
         title="جست‌وجوی صوتی"
         onClick={handleMicClick}
-        className="bg-muted/50 h-9 w-9 shrink-0 rounded-[8px] px-0"
+        className="bg-muted/50 h-10 w-10 shrink-0 rounded-[8px] px-0"
       >
         <Mic className="size-4" aria-hidden />
       </Button>
