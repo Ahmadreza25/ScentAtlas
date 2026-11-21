@@ -45,7 +45,6 @@ export function GlobalSearch() {
   const [voiceOpen, setVoiceOpen] = useState(false);
   const [voiceStatus, setVoiceStatus] = useState<VoiceStatus>("listening");
   const [voiceMessage, setVoiceMessage] = useState("");
-  const [voiceTranscript, setVoiceTranscript] = useState("");
   const [voiceRetryable, setVoiceRetryable] = useState(true);
   const [isListening, setIsListening] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
@@ -179,7 +178,6 @@ export function GlobalSearch() {
     clearSilenceTimer();
     const recognition = getSpeechRecognition();
     transcriptRef.current = "";
-    setVoiceTranscript("");
 
     if (!recognition) {
       applyStatus("failed");
@@ -199,7 +197,6 @@ export function GlobalSearch() {
       ).join(" ");
       if (!transcript.trim()) return;
       transcriptRef.current = transcript;
-      setVoiceTranscript(transcript);
       // با هر گفتار جدید، مهلت ۵ ثانیه‌ای تازه شروع می‌شود
       startSilenceTimer();
     };
@@ -487,21 +484,10 @@ export function GlobalSearch() {
                 </>
               ) : (
                 <>
-                  {voiceTranscript ? (
-                    <>
-                      <p className="text-lg font-bold">{voiceTranscript}</p>
-                      <p className="text-muted-foreground text-sm">
-                        در حال انتظار برای ادامه گفتار (۵ ثانیه)…
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <p className="font-medium">در حال گوش دادن...</p>
-                      <p className="text-muted-foreground text-sm leading-6">
-                        لطفاً با صدای واضح و بالا کلمه مورد نظرتان را بگویید.
-                      </p>
-                    </>
-                  )}
+                  <p className="font-medium">در حال گوش دادن...</p>
+                  <p className="text-muted-foreground text-sm leading-6">
+                    لطفاً با صدای واضح و بالا کلمه مورد نظرتان را بگویید.
+                  </p>
                 </>
               )}
             </div>
