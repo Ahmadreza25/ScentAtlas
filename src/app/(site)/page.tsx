@@ -128,7 +128,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+      <section className="w-full px-6 py-14">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-black sm:text-3xl">عطرهای شاخص</h2>
@@ -149,7 +149,7 @@ export default function HomePage() {
       </section>
 
       <section className="bg-muted/30 border-y">
-        <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+        <div className="w-full px-6 py-14">
           <h2 className="text-2xl font-black sm:text-3xl">خانواده‌های رایحه</h2>
           <p className="text-muted-foreground mt-2">
             هر عطر به یکی از این خانواده‌ها تعلق دارد؛ با شخصیت و نت‌های هرکدام آشنا شوید.
@@ -162,7 +162,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+      <section className="w-full px-6 py-14">
         <h2 className="text-2xl font-black sm:text-3xl">آناتومی یک عطر</h2>
         <p className="text-muted-foreground mt-2">
           هر عطر روی پوست در سه لایه باز می‌شود؛ رایحه‌اش در طول زمان تغییر می‌کند.
@@ -174,7 +174,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+      <section className="w-full px-6 pb-16">
         <Card className="overflow-hidden">
           <CardContent className="flex flex-col items-center gap-4 p-10 text-center">
             <span className="from-brand-from to-brand-to flex size-14 items-center justify-center rounded-2xl bg-linear-to-br text-white">
