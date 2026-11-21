@@ -16,7 +16,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { concentrationLabels, genderLabels, seasonLabels, toFaDigits } from "@/lib/format";
 import { siteConfig } from "@/lib/site-config";
-import { FamilyVisual } from "@/modules/notes/components/family-visual";
+import { PerfumeVisual } from "@/modules/perfumes/components/perfume-visual";
 import { notePositionTiles, PositionCard } from "@/modules/notes/components/position-card";
 import { getFamilyById } from "@/modules/notes/data/families";
 import { PerfumeCard } from "@/modules/perfumes/components/perfume-card";
@@ -118,12 +118,12 @@ export default async function PerfumePage({ params }: PageProps) {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <div className="relative overflow-hidden rounded-3xl">
-        <FamilyVisual familyId={perfume.familyId} className="h-56 md:h-72" />
-        <div className="text-on-visual absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center">
+      <div className="relative overflow-hidden rounded-3xl border">
+        <PerfumeVisual perfume={perfume} showName={false} className="h-64 md:h-80" />
+        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 via-black/30 to-transparent p-6 pt-16 text-center text-white">
           <Badge variant="secondary">{genderLabels[perfume.gender]}</Badge>
-          <h1 className="text-3xl font-black drop-shadow-sm sm:text-4xl">{perfume.name}</h1>
-          <p dir="ltr" className="text-on-visual/70 text-sm font-medium">
+          <h1 className="mt-2 text-3xl font-black drop-shadow-sm sm:text-4xl">{perfume.name}</h1>
+          <p dir="ltr" className="mt-1 text-sm font-medium text-white/85">
             {perfume.englishName} · {perfume.englishBrand}
           </p>
         </div>

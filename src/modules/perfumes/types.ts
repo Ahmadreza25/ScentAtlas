@@ -22,6 +22,11 @@ export interface Perfume {
   longevity: number;
   /** پراکندگی رایحه از ۱ تا ۱۰ */
   sillage: number;
+  /** مسیر عکس واقعی شیشه عطر در public/perfumes —
+   *  اختیاری؛ در نبود آن بلوک گرادیانی جایگزین نمایش داده می‌شود.
+   *  برای افزودن عکس: فایل را در public/perfumes/<slug>.jpg قرار دهید
+   *  و این فیلد را به "/perfumes/<slug>.jpg" ست کنید. */
+  image?: string;
   /** نمایش در بخش عطرهای شاخص صفحه اصلی */
   featured?: boolean;
 }
