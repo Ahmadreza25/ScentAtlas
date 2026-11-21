@@ -98,15 +98,15 @@ export default function HomePage() {
           <div className="bg-primary/25 dark:bg-peach-light/10 absolute end-0 top-10 size-80 rounded-full blur-3xl" />
           <div className="bg-gold/20 dark:bg-gold/10 absolute start-0 bottom-0 size-72 rounded-full blur-3xl" />
         </div>
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 py-20 text-center sm:px-6 md:py-28">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-4 px-4 py-12 text-center sm:px-6 md:py-16">
           <Badge variant="secondary" className="gap-1.5">
             <Sparkles className="size-3" aria-hidden />
             مرجع فارسی دنیای عطر
           </Badge>
-          <h1 className="max-w-3xl text-4xl leading-[1.3] font-black text-balance sm:text-5xl md:text-6xl">
+          <h1 className="max-w-3xl text-3xl leading-[1.3] font-black text-balance sm:text-4xl md:text-5xl">
             دنیای عطر و رایحه را فارسی کشف کنید
           </h1>
-          <p className="text-muted-foreground max-w-2xl leading-8 text-pretty">{siteConfig.description}</p>
+          <p className="text-muted-foreground max-w-2xl leading-7 text-pretty">{siteConfig.description}</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Button size="lg" asChild>
               <Link href="/perfumes">
@@ -118,14 +118,14 @@ export default function HomePage() {
               <Link href="/notes">آشنایی با نت‌ها</Link>
             </Button>
           </div>
-          <div className="mt-6 grid grid-cols-3 gap-4 text-center">
+          <div className="mt-2 grid grid-cols-3 gap-3 text-center">
             {statItems.map(({ icon: Icon, label, value }) => (
               <div
                 key={label}
-                className="bg-card/60 flex flex-col items-center gap-1 rounded-2xl border p-4 backdrop-blur"
+                className="bg-card/60 flex flex-col items-center gap-0.5 rounded-2xl border p-3 backdrop-blur"
               >
                 <Icon className="text-rose-brown size-5" aria-hidden />
-                <span className="text-2xl font-black">{toFaDigits(value)}</span>
+                <span className="text-xl font-black">{toFaDigits(value)}</span>
                 <span className="text-muted-foreground text-xs">{label}</span>
               </div>
             ))}
