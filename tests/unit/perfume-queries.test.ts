@@ -4,6 +4,7 @@ import {
   getAllPerfumeSlugs,
   getFeaturedPerfumes,
   getPerfumeBySlug,
+  getPopularPerfumes,
   getRelatedPerfumes,
   getSiteStats,
 } from "@/modules/perfumes/lib/queries";
@@ -65,5 +66,19 @@ describe("perfume queries", () => {
     expect(stats.perfumes).toBe(getAllPerfumes().length);
     expect(stats.families).toBe(8);
     expect(stats.notes).toBeGreaterThan(40);
+  });
+});
+
+describe("popular perfumes", () => {
+  it("popular list contains exactly 10 perfumes", () => {
+    const popular = getPopularPerfumes();
+    expect(popular).toHaveLength(10);
+  });
+
+  it("popular list includes the flagship perfumes", () => {
+    const popular = getPopularPerfumes();
+    expect(popular.some((perfume) => perfume.slug === "dior-sauvage")).toBe(true);
+    expect(popular.some((perfume) => perfume.slug === "tom-ford-oud-wood")).toBe(true);
+    expect(popular.every((perfume) => Boolean(perfume.image))).toBe(true);
   });
 });

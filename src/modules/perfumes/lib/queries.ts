@@ -15,6 +15,26 @@ export function getPerfumeBySlug(slug: string): Perfume | undefined {
   return perfumes.find((perfume) => perfume.slug === slug);
 }
 
+/** اسلاگ‌های ده عطر محبوب کاتالوگ — برای اسلایدر «محبوب‌ترین‌ها» */
+const POPULAR_SLUGS = [
+  "dior-sauvage",
+  "tom-ford-oud-wood",
+  "ysl-black-opium",
+  "versace-eros",
+  "lancome-la-vie-est-belle",
+  "rabanne-one-million",
+  "ysl-la-nuit-de-lhomme",
+  "creed-aventus-10th-anniversary",
+  "versace-crystal-noir",
+  "giorgio-armani-acqua-di-gio",
+];
+
+export function getPopularPerfumes(): Perfume[] {
+  return POPULAR_SLUGS.map((slug) => getPerfumeBySlug(slug)).filter((perfume): perfume is Perfume =>
+    Boolean(perfume),
+  );
+}
+
 export function getAllPerfumeSlugs(): string[] {
   return perfumes.map((perfume) => perfume.slug);
 }

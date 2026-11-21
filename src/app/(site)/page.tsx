@@ -10,8 +10,9 @@ import { siteConfig } from "@/lib/site-config";
 import { FamilyCard } from "@/modules/notes/components/family-card";
 import { notePositionTiles, PositionCard } from "@/modules/notes/components/position-card";
 import { fragranceFamilies } from "@/modules/notes/data/families";
+import { PopularSlider } from "@/modules/perfumes/components/popular-slider";
 import { PerfumeCard } from "@/modules/perfumes/components/perfume-card";
-import { getFeaturedPerfumes, getSiteStats } from "@/modules/perfumes/lib/queries";
+import { getFeaturedPerfumes, getPopularPerfumes, getSiteStats } from "@/modules/perfumes/lib/queries";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -97,7 +98,7 @@ export default function HomePage() {
           <div className="bg-primary/25 dark:bg-peach-light/10 absolute end-0 top-10 size-80 rounded-full blur-3xl" />
           <div className="bg-gold/20 dark:bg-gold/10 absolute start-0 bottom-0 size-72 rounded-full blur-3xl" />
         </div>
-        <div className="w-full flex flex-col items-center gap-4 px-6 py-12 text-center md:py-16">
+        <div className="flex w-full flex-col items-center gap-4 px-6 py-12 text-center md:py-16">
           <h1 className="max-w-3xl text-3xl leading-[1.3] font-black text-balance sm:text-4xl md:text-5xl">
             دنیای عطر و رایحه را فارسی کشف کنید
           </h1>
@@ -126,6 +127,18 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="w-full px-6 py-14" aria-label="محبوب‌ترین عطرها">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-black sm:text-3xl">محبوب‌ترین‌ها</h2>
+            <p className="text-muted-foreground mt-2">
+              ده عطر پرطرفدار بین کاربران اطلس رایحه؛ با کشیدن یا فلش‌ها ببینید.
+            </p>
+          </div>
+        </div>
+        <PopularSlider perfumes={getPopularPerfumes()} />
       </section>
 
       <section className="w-full px-6 py-14">
