@@ -28,3 +28,10 @@ test.describe("اطلس رایحه — صفحات اصلی", () => {
     await expect(page.getByText("خانواده‌های رایحه").first()).toBeVisible();
   });
 });
+
+test("صفحه جزئیات نت نمایش داده می‌شود", async ({ page }) => {
+  await page.goto("/notes/oud");
+  await expect(page.getByRole("heading", { level: 1, name: "عود" })).toBeVisible();
+  await expect(page.getByText("عطرهای حاوی این نت")).toBeVisible();
+  await expect(page.getByText("شدت رایحه")).toBeVisible();
+});

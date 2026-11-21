@@ -1,14 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
 import type { Note } from "../data/notes";
 
-/** کارت نت: عکس دایره‌ای (یا حرف اول در نبود عکس) + نام فارسی/انگلیسی + لینک جزئیات */
+/** کارت نت: عکس دایره‌ای (یا حرف اول در نبود عکس) + نام فارسی/انگلیسی + لینک جزئیات داخلی */
 export function NoteCard({ note }: { note: Note }) {
   return (
     <Link
-      href={note.sourceUrl}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={`/notes/${note.slug}`}
       className="group bg-card block h-full rounded-2xl border p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
       aria-label={`اطلاعات بیشتر درباره نت ${note.name}`}
     >

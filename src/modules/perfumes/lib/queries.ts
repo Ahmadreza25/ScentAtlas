@@ -1,10 +1,25 @@
 import { fragranceFamilies } from "@/modules/notes/data/families";
+import { notes } from "@/modules/notes/data/notes";
+import type { Note } from "@/modules/notes/data/notes";
 import type { FragranceFamilyId } from "@/modules/notes/types";
 import { perfumes } from "../data/perfumes";
 import type { Perfume } from "../types";
 
 export function getAllPerfumes(): Perfume[] {
   return perfumes;
+}
+
+export function getNoteBySlug(slug: string): Note | undefined {
+  return notes.find((note) => note.slug === slug);
+}
+
+/** عطرهایی که این نت در هرم رایحه آن‌ها (آغازین، میانی یا پایه) وجود دارد */
+export function getPerfumesByNote(noteName: string): Perfume[] {
+  return perfumes.filter((perfume) =>
+    [...perfume.topNotes, ...perfume.heartNotes, ...perfume.baseNotes].some((note) =>
+      note.includes(noteName),
+    ),
+  );
 }
 
 export function getFeaturedPerfumes(limit = 6): Perfume[] {
