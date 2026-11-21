@@ -1,93 +1,246 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { House, Search, Shapes, SprayCan, type LucideIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { CommandDialog, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
-import { getSearchGroups, type SearchGroup } from "../lib/search-index";
+import { History, House, Search, Shapes, SprayCan, type LucideIcon } from "lucide-react";
+import { cn } from "cn";
+import { Input } from "@/components/ui/input";
+import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
+import { getSearchGroups, type SearchItem } from "../lib/search-index";
 
-const groupIcons: Record<SearchGroup, LucideIcon> = {
+const groupIcons: Record<string, LucideIcon> = {
   perfumes: SprayCan,
   families: Shapes,
   pages: House,
 };
 
-/** جست‌وجوی سراسری هدر — با کلیک یا Ctrl+K / ⌘K باز می‌شود */
+const RECENT_KEY = "scent-atlas:recent-searches";
+const MAX_RECENT = 5;
+
+type RowEntry = { kind: "recent"; value: string } | { kind: "item"; item: SearchItem };
+
+/**
+ * جست‌وجوی سراسری هدر: تایپ داخل خود فیلد انجام می‌شود و پنل نتایج
+ * دقیقاً هم‌عرض فیلد و با فاصله ۲۰px زیر آن باز می‌شود.
+ * با کوئری خالی: جست‌وجوهای اخیر + پیشنهادها.
+ */
 export function GlobalSearch() {
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const [recent, setRecent] = useState<string[]>([]);
 
+  // بازیابی سابقه جست‌وجو — هنگام باز شدن جست‌وجو خوانده می‌شود (نه در effect)
+  const openSearch = () => {
+    try {
+      const stored: unknown = JSON.parse(localStorage.getItem(RECENT_KEY) ?? "[]");
+      if (Array.isArray(stored)) {
+        setRecent(stored.filter((row): row is string => typeof row === "string").slice(0, MAX_RECENT));
+      }
+    } catch {
+      /* localStorage در دسترس نیست */
+    }
+    setIsOpen(true);
+  };
+
+  // باز کردن با Ctrl+K یا ⌘K
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
-        setIsOpen((open) => !open);
+        inputRef.current?.focus();
+        openSearch();
       }
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  const showResults = query.trim().length > 0;
   const groups = useMemo(() => getSearchGroups(query), [query]);
 
-  const goTo = (href: string) => {
+  const flatRows = useMemo<RowEntry[]>(() => {
+    const rows: RowEntry[] = [];
+    if (!showResults) {
+      for (const value of recent) rows.push({ kind: "recent", value });
+    }
+    for (const group of groups) {
+      for (const item of group.items) rows.push({ kind: "item", item });
+    }
+    return rows;
+  }, [groups, recent, showResults]);
+
+  const saveRecent = (value: string) => {
+    setRecent((prev) => {
+      const next = [value, ...prev.filter((row) => row !== value)].slice(0, MAX_RECENT);
+      try {
+        localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+      } catch {
+        /* localStorage در دسترس نیست */
+      }
+      return next;
+    });
+  };
+
+  const close = () => {
     setIsOpen(false);
-    setQuery("");
-    router.push(href);
+    setActiveIndex(-1);
+  };
+
+  const activate = (row: RowEntry) => {
+    if (row.kind === "recent") {
+      setQuery(row.value);
+      setActiveIndex(-1);
+      inputRef.current?.focus();
+      return;
+    }
+    if (showResults) saveRecent(query.trim());
+    close();
+    router.push(row.item.href);
+  };
+
+  const handleInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setIsOpen(true);
+      setActiveIndex((index) => Math.min(index + 1, flatRows.length - 1));
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((index) => Math.max(index - 1, -1));
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      const row = flatRows[Math.max(activeIndex, 0)];
+      if (row) activate(row);
+    } else if (event.key === "Escape") {
+      close();
+    }
+  };
+
+  let cursor = -1;
+  const nextRowIndex = () => ++cursor;
+
+  const renderRow = (row: RowEntry, index: number) => {
+    const isActive = index === activeIndex;
+    const rowRef = (el: HTMLButtonElement | null) => {
+      if (isActive && el) el.scrollIntoView({ block: "nearest" });
+    };
+
+    if (row.kind === "recent") {
+      return (
+        <button
+          key={`recent-${row.value}`}
+          type="button"
+          ref={rowRef}
+          onClick={() => activate(row)}
+          onMouseEnter={() => setActiveIndex(index)}
+          className={cn(
+            "flex w-full items-center gap-2 rounded-lg px-2 py-2 text-start text-sm",
+            isActive ? "bg-accent text-accent-foreground" : "hover:bg-muted",
+          )}
+        >
+          <History className="text-muted-foreground size-4 shrink-0" aria-hidden />
+          <span className="truncate">{row.value}</span>
+        </button>
+      );
+    }
+
+    const { item } = row;
+    const Icon = groupIcons[item.group];
+    return (
+      <button
+        key={item.href}
+        type="button"
+        ref={rowRef}
+        onClick={() => activate(row)}
+        onMouseEnter={() => setActiveIndex(index)}
+        className={cn(
+          "flex w-full items-center gap-2 rounded-lg px-2 py-2 text-start text-sm",
+          isActive ? "bg-accent text-accent-foreground" : "hover:bg-muted",
+        )}
+      >
+        <Icon className="text-muted-foreground size-4 shrink-0" aria-hidden />
+        <div className="flex min-w-0 flex-col">
+          <span className="truncate">{item.title}</span>
+          {item.subtitle ? (
+            <span dir="auto" className="text-muted-foreground truncate text-xs">
+              {item.subtitle}
+            </span>
+          ) : null}
+        </div>
+      </button>
+    );
   };
 
   return (
-    <>
-      <Button
-        variant="outline"
-        aria-label="جست‌وجو در اطلس رایحه"
-        onClick={() => setIsOpen(true)}
-        className="text-muted-foreground bg-muted/50 hover:bg-muted h-9 w-9 justify-center rounded-full px-0 md:w-full md:max-w-md md:justify-start md:gap-2 md:px-3"
+    <Popover
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) close();
+      }}
+    >
+      <PopoverAnchor asChild>
+        <div className="relative">
+          <Search
+            className="text-muted-foreground pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2"
+            aria-hidden
+          />
+          <Input
+            ref={inputRef}
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setActiveIndex(-1);
+              setIsOpen(true);
+            }}
+            onFocus={() => openSearch()}
+            onKeyDown={handleInputKeyDown}
+            placeholder="جست‌وجو در اطلس رایحه…"
+            aria-label="جست‌وجو در اطلس رایحه"
+            role="combobox"
+            aria-expanded={isOpen}
+            aria-controls="global-search-panel"
+            className={cn(
+              "bg-muted/50 h-9 rounded-full ps-9 text-sm transition-[width] duration-300",
+              isOpen ? "w-52 md:w-full" : "w-9 md:w-full",
+              "md:max-w-md md:pe-16",
+            )}
+          />
+          <kbd className="bg-background text-muted-foreground pointer-events-none absolute end-3 top-1/2 hidden -translate-y-1/2 rounded border px-1.5 font-mono text-[10px] md:inline-block">
+            Ctrl K
+          </kbd>
+        </div>
+      </PopoverAnchor>
+      <PopoverContent
+        id="global-search-panel"
+        align="center"
+        sideOffset={20}
+        onOpenAutoFocus={(event) => event.preventDefault()}
+        className="bg-popover w-[max(var(--radix-popover-trigger-width),240px)] rounded-xl border p-2"
       >
-        <Search className="size-4 shrink-0" aria-hidden />
-        <span className="hidden md:inline">جست‌وجو در اطلس رایحه…</span>
-        <kbd className="bg-background text-muted-foreground ms-auto hidden rounded border px-1.5 font-mono text-[10px] md:inline-block">
-          Ctrl K
-        </kbd>
-      </Button>
+        <div className="max-h-[min(360px,var(--radix-popover-content-available-height))] overflow-y-auto">
+          {!showResults && recent.length > 0 ? (
+            <div>
+              <div className="text-muted-foreground px-2 py-1.5 text-xs font-medium">جست‌وجوهای اخیر</div>
+              {recent.map((value) => renderRow({ kind: "recent", value }, nextRowIndex()))}
+            </div>
+          ) : null}
 
-      <CommandDialog open={isOpen} onOpenChange={setIsOpen}>
-        <CommandInput value={query} onValueChange={setQuery} placeholder="مثلاً: ساواج، وانیل یا گورماند…" />
-        <CommandList>
-          {groups.length === 0 ? (
+          {showResults && groups.length === 0 ? (
             <div className="text-muted-foreground py-6 text-center text-sm">
               نتیجه‌ای برای «{query}» پیدا نشد.
             </div>
           ) : (
-            groups.map((group) => {
-              const Icon = groupIcons[group.id];
-              return (
-                <CommandGroup key={group.id} heading={group.label}>
-                  {group.items.map((item) => (
-                    <CommandItem
-                      key={item.href}
-                      value={`${item.title} ${item.subtitle ?? ""} ${item.keywords}`.toLowerCase()}
-                      onSelect={() => goTo(item.href)}
-                    >
-                      <Icon className="text-muted-foreground size-4 shrink-0" aria-hidden />
-                      <div className="flex flex-col">
-                        <span>{item.title}</span>
-                        {item.subtitle ? (
-                          <span dir="auto" className="text-muted-foreground text-xs">
-                            {item.subtitle}
-                          </span>
-                        ) : null}
-                      </div>
-                    </CommandItem>
-                  ))}
-                </CommandGroup>
-              );
-            })
+            groups.map((group) => (
+              <div key={group.id}>
+                <div className="text-muted-foreground px-2 py-1.5 text-xs font-medium">{group.label}</div>
+                {group.items.map((item) => renderRow({ kind: "item", item }, nextRowIndex()))}
+              </div>
+            ))
           )}
-        </CommandList>
-      </CommandDialog>
-    </>
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 }
