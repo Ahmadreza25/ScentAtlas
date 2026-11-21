@@ -118,51 +118,21 @@ export default async function PerfumePage({ params }: PageProps) {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <div className="relative overflow-hidden rounded-3xl border">
-        <PerfumeVisual perfume={perfume} showName={false} className="h-64 md:h-80" />
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 via-black/30 to-transparent p-6 pt-16 text-center text-white">
-          <Badge variant="secondary">{genderLabels[perfume.gender]}</Badge>
-          <h1 className="mt-2 text-3xl font-black drop-shadow-sm sm:text-4xl">{perfume.name}</h1>
-          <p dir="ltr" className="mt-1 text-sm font-medium text-white/85">
-            {perfume.englishName} · {perfume.englishBrand}
-          </p>
-        </div>
-      </div>
+      {/* هدر محصول: عکس در سمت راست، مشخصات در سمت چپ */}
+      <div className="overflow-hidden rounded-3xl border">
+        <div className="grid md:grid-cols-2">
+          <PerfumeVisual perfume={perfume} showName={false} className="min-h-64 md:min-h-80" />
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
-        <div className="space-y-8">
-          <Card>
-            <CardHeader>
-              <CardTitle>درباره این عطر</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-muted-foreground leading-8">{perfume.description}</p>
-              <div className="flex flex-wrap gap-2">
-                {perfume.seasons.map((season) => (
-                  <Badge key={season} variant="secondary">
-                    {seasonLabels[season]}
-                  </Badge>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          <section aria-label="هرم رایحه">
-            <h2 className="mb-4 text-xl font-black">هرم رایحه</h2>
-            <div className="grid gap-4 md:grid-cols-3">
-              {positions.map((position) => (
-                <PositionCard key={position.position} {...position} />
-              ))}
+          <div className="bg-muted/40 flex flex-col justify-center gap-4 p-6 md:p-8">
+            <div>
+              <Badge variant="secondary">{genderLabels[perfume.gender]}</Badge>
+              <h1 className="mt-2 text-3xl font-black sm:text-4xl">{perfume.name}</h1>
+              <p dir="ltr" className="text-muted-foreground mt-1 text-sm font-medium">
+                {perfume.englishName} · {perfume.englishBrand}
+              </p>
             </div>
-          </section>
-        </div>
-
-        <aside className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>مشخصات</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+            <Separator />
+            <div className="space-y-3">
               <SpecRow label="برند" value={perfume.brand} />
               <SpecRow
                 label="خانواده رایحه"
@@ -180,18 +150,49 @@ export default async function PerfumePage({ params }: PageProps) {
                 }
               />
               <SpecRow label="غلظت" value={concentrationLabels[perfume.concentration]} />
+              {perfume.perfumer ? <SpecRow label="پرفیومر" value={perfume.perfumer} /> : null}
               <SpecRow label="سال عرضه" value={toFaDigits(perfume.year)} />
-              <Separator />
+            </div>
+            <Separator />
+            <div className="space-y-3">
               <StrengthBar label="ماندگاری" value={perfume.longevity} />
               <StrengthBar label="پراکندگی" value={perfume.sillage} />
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="text-muted-foreground p-5 text-sm leading-6">
-              امکان خرید این عطر پس از راه‌اندازی فروشگاه فراهم می‌شود.
-            </CardContent>
-          </Card>
-        </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-8 space-y-8">
+        <Card>
+          <CardHeader>
+            <CardTitle>درباره این عطر</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-muted-foreground leading-8">{perfume.description}</p>
+            <div className="flex flex-wrap gap-2">
+              {perfume.seasons.map((season) => (
+                <Badge key={season} variant="secondary">
+                  {seasonLabels[season]}
+                </Badge>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <section aria-label="هرم رایحه">
+          <h2 className="mb-4 text-xl font-black">هرم رایحه</h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            {positions.map((position) => (
+              <PositionCard key={position.position} {...position} />
+            ))}
+          </div>
+        </section>
+
+        <Card>
+          <CardContent className="text-muted-foreground p-5 text-sm leading-6">
+            امکان خرید این عطر پس از راه‌اندازی فروشگاه فراهم می‌شود.
+          </CardContent>
+        </Card>
       </div>
 
       {related.length > 0 ? (
