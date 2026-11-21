@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Heart, Layers, Rocket, Shapes, Sparkles, SprayCan } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { toFaDigits } from "@/lib/format";
@@ -99,10 +98,6 @@ export default function HomePage() {
           <div className="bg-gold/20 dark:bg-gold/10 absolute start-0 bottom-0 size-72 rounded-full blur-3xl" />
         </div>
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-4 px-4 py-12 text-center sm:px-6 md:py-16">
-          <Badge variant="secondary" className="gap-1.5">
-            <Sparkles className="size-3" aria-hidden />
-            مرجع فارسی دنیای عطر
-          </Badge>
           <h1 className="max-w-3xl text-3xl leading-[1.3] font-black text-balance sm:text-4xl md:text-5xl">
             دنیای عطر و رایحه را فارسی کشف کنید
           </h1>
