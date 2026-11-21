@@ -9,6 +9,8 @@ import { toFaDigits } from "@/lib/format";
 import { siteConfig } from "@/lib/site-config";
 import { FamilyCard } from "@/modules/notes/components/family-card";
 import { notePositionTiles, PositionCard } from "@/modules/notes/components/position-card";
+import { NotesSlider } from "@/modules/notes/components/notes-slider";
+import { getNotes } from "@/modules/notes/data/notes";
 import { fragranceFamilies } from "@/modules/notes/data/families";
 import { PopularSlider } from "@/modules/perfumes/components/popular-slider";
 import { PerfumeCard } from "@/modules/perfumes/components/perfume-card";
@@ -139,6 +141,18 @@ export default function HomePage() {
           </div>
         </div>
         <PopularSlider perfumes={getPopularPerfumes()} />
+      </section>
+
+      <section className="w-full px-6 py-14" aria-label="نت‌های عطری">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-black sm:text-3xl">نت‌ها</h2>
+            <p className="text-muted-foreground mt-2">
+              اجزای اصلی دنیای عطر؛ ده رایحه‌ای که هر عطرنوشی باید بشناسد.
+            </p>
+          </div>
+        </div>
+        <NotesSlider notes={getNotes()} />
       </section>
 
       <section className="w-full px-6 py-14">
