@@ -18,7 +18,7 @@ export function SiteFooter({ faYear }: { faYear: string }) {
 
   return (
     <footer className="bg-footer border-t">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="w-full grid gap-10 px-6 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <div className="flex items-center gap-2.5">
             <span className="from-brand-from to-brand-to flex size-9 items-center justify-center rounded-xl bg-linear-to-br text-white">
@@ -79,7 +79,7 @@ export function SiteFooter({ faYear }: { faYear: string }) {
 
       <Separator />
 
-      <div className="text-muted-foreground mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm sm:px-6">
+      <div className="text-muted-foreground w-full flex flex-wrap items-center justify-between gap-3 px-6 py-5 text-sm">
         <p>
           © {faYear} {siteConfig.name} — تمامی حقوق محفوظ است.
         </p>

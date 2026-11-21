@@ -28,7 +28,7 @@ export default function PerfumesPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+    <div className="w-full px-6 py-12">
       <JsonLd data={jsonLd} />
       <header className="mb-10">
         <h1 className="text-3xl font-black sm:text-4xl">عطرها</h1>

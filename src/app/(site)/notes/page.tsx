@@ -40,7 +40,7 @@ const lifecycle = [
 
 export default function NotesPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+    <div className="w-full px-6 py-12">
       <header className="mb-12">
         <h1 className="text-3xl font-black sm:text-4xl">نت‌ها و خانواده‌های رایحه</h1>
         <p className="text-muted-foreground mt-3 max-w-2xl leading-7">

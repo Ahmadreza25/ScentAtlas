@@ -95,7 +95,7 @@ export default async function PerfumePage({ params }: PageProps) {
   };
 
   return (
-    <article className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <article className="w-full px-6 py-10">
       <JsonLd data={jsonLd} />
 
       <Breadcrumb className="mb-6">

@@ -52,7 +52,7 @@ const upcomingStack = ["Prisma", "PostgreSQL", "Auth.js", "Redis", "Meilisearch"
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6">
+    <div className="w-full px-6 py-12">
       <header className="mb-10">
         <Badge variant="secondary" className="mb-4 gap-1.5">
           <Sparkles className="size-3" aria-hidden />
