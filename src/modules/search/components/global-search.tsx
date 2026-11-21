@@ -238,7 +238,7 @@ export function GlobalSearch() {
             aria-controls="global-search-panel"
             className={cn(
               "bg-muted/50 h-9 rounded-full ps-9 text-sm transition-[width] duration-300",
-              "focus-visible:ring-0 focus-visible:border-input",
+              "focus-visible:border-input focus-visible:ring-0",
               isOpen ? "w-52 md:w-full lg:w-[600px]" : "w-9 md:w-full lg:w-[600px]",
               "md:pe-16",
             )}
@@ -257,7 +257,7 @@ export function GlobalSearch() {
         onEscapeKeyDown={() => close()}
         className="bg-popover w-[max(var(--radix-popover-trigger-width),240px)] rounded-xl border p-2"
       >
-        <div className="max-h-[min(360px,var(--radix-popover-content-available-height))] overflow-y-auto">
+        <div className="scrollbar-subtle max-h-[min(360px,var(--radix-popover-content-available-height))] overflow-y-auto">
           {!showResults && recent.length > 0 ? (
             <div>
               <div className="text-muted-foreground px-2 py-1.5 text-xs font-medium">جست‌وجوهای اخیر</div>
