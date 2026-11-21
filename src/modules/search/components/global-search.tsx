@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Dialog as DialogPrimitive } from "radix-ui";
 import { History, House, Mic, Search, Shapes, SprayCan, X, type LucideIcon } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
@@ -19,12 +20,16 @@ const groupIcons: Record<string, LucideIcon> = {
 const RECENT_KEY = "scent-atlas:recent-searches";
 const MAX_RECENT = 5;
 
+/** مدت سکوت مجاز پیش از قطع شنیدن (میلی‌ثانیه) */
+const VOICE_SILENCE_MS = 5000;
+
 type RowEntry = { kind: "recent"; value: string } | { kind: "item"; item: SearchItem };
+type VoiceStatus = "listening" | "failed";
 
 /**
  * جست‌وجوی سراسری هدر: تایپ داخل خود فیلد انجام می‌شود و پنل نتایج
- * دقیقاً هم‌عرض فیلد و با فاصله ۲۰px زیر آن باز می‌شود.
- * با کوئری خالی: جست‌وجوهای اخیر + پیشنهادها.
+ * دقیقاً هم‌عرض فیلد زیر آن باز می‌شود. دکمه میکروفون یک مودال جست‌وجوی
+ * صوتی با مهلت ۵ ثانیه‌ای سکوت باز می‌کند.
  */
 export function GlobalSearch() {
   const router = useRouter();
@@ -35,9 +40,18 @@ export function GlobalSearch() {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(-1);
   const [recent, setRecent] = useState<string[]>([]);
+
+  // وضعیت جست‌وجوی صوتی
+  const [voiceOpen, setVoiceOpen] = useState(false);
+  const [voiceStatus, setVoiceStatus] = useState<VoiceStatus>("listening");
+  const [voiceMessage, setVoiceMessage] = useState("");
+  const [voiceTranscript, setVoiceTranscript] = useState("");
+  const [voiceRetryable, setVoiceRetryable] = useState(true);
   const [isListening, setIsListening] = useState(false);
-  const [voiceError, setVoiceError] = useState<string | null>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const transcriptRef = useRef("");
+  const statusRef = useRef<VoiceStatus>("listening");
+  const silenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // بازیابی سابقه جست‌وجو — هنگام باز شدن جست‌وجو خوانده می‌شود (نه در effect)
   const openSearch = () => {
@@ -109,49 +123,133 @@ export function GlobalSearch() {
     setActiveIndex(-1);
   };
 
-  const stopListening = () => {
-    recognitionRef.current?.stop();
-    setIsListening(false);
+  // ---------- جست‌وجوی صوتی ----------
+
+  const clearSilenceTimer = () => {
+    if (silenceTimerRef.current) {
+      clearTimeout(silenceTimerRef.current);
+      silenceTimerRef.current = null;
+    }
   };
 
-  const handleMicClick = () => {
-    if (isListening) {
-      stopListening();
-      return;
-    }
+  const applyStatus = (status: VoiceStatus) => {
+    statusRef.current = status;
+    setVoiceStatus(status);
+    setIsListening(status === "listening");
+  };
 
+  /** ثبت متن شنیده‌شده در فیلد جست‌وجو و بستن مودال */
+  const commitVoice = () => {
+    clearSilenceTimer();
+    recognitionRef.current?.abort();
+    applyStatus("listening");
+    const text = transcriptRef.current.trim();
+    setVoiceOpen(false);
+    if (text) {
+      setQuery(text);
+      setActiveIndex(-1);
+      setIsOpen(true);
+      inputRef.current?.focus();
+    }
+  };
+
+  /** پایان ناموفق جلسه با پیام مناسب */
+  const failVoice = (message: string, retryable: boolean) => {
+    clearSilenceTimer();
+    recognitionRef.current?.abort();
+    applyStatus("failed");
+    setVoiceMessage(message);
+    setVoiceRetryable(retryable);
+  };
+
+  /** بعد از ۵ ثانیه: اگر چیزی گفته شده ثبت شود، وگرنه جلسه ناتمام اعلام شود */
+  const startSilenceTimer = () => {
+    clearSilenceTimer();
+    silenceTimerRef.current = setTimeout(() => {
+      if (transcriptRef.current.trim()) {
+        commitVoice();
+      } else {
+        failVoice("چیزی شنیده نشد؛ لطفاً دوباره تلاش کنید.", true);
+      }
+    }, VOICE_SILENCE_MS);
+  };
+
+  /** شروع یک جلسه شنیدن تازه */
+  const startVoiceSession = () => {
+    clearSilenceTimer();
     const recognition = getSpeechRecognition();
+    transcriptRef.current = "";
+    setVoiceTranscript("");
+
     if (!recognition) {
-      setVoiceError("مرورگر شما از جست‌وجوی صوتی پشتیبانی نمی‌کند؛ از Chrome یا Edge استفاده کنید.");
-      openSearch();
+      applyStatus("failed");
+      setVoiceMessage("مرورگر شما از جست‌وجوی صوتی پشتیبانی نمی‌کند؛ از Chrome یا Edge استفاده کنید.");
+      setVoiceRetryable(false);
+      setVoiceOpen(true);
       return;
     }
 
     recognition.lang = "fa-IR";
     recognition.interimResults = true;
-    recognition.continuous = false;
+    recognition.continuous = true;
     recognition.onresult = (event) => {
       const transcript = Array.from(
         { length: event.results.length },
         (_, index) => event.results[index]?.[0]?.transcript ?? "",
       ).join(" ");
-      setQuery(transcript);
-      setActiveIndex(-1);
-      setIsOpen(true);
+      if (!transcript.trim()) return;
+      transcriptRef.current = transcript;
+      setVoiceTranscript(transcript);
+      // با هر گفتار جدید، مهلت ۵ ثانیه‌ای تازه شروع می‌شود
+      startSilenceTimer();
     };
-    recognition.onend = () => setIsListening(false);
-    recognition.onerror = () => setIsListening(false);
+    recognition.onerror = (event) => {
+      const errorName = (event as Event & { error?: string }).error;
+      if (transcriptRef.current.trim()) {
+        commitVoice();
+        return;
+      }
+      if (errorName === "not-allowed" || errorName === "service-not-allowed") {
+        failVoice("اجازه دسترسی به میکروفون داده نشد.", false);
+      } else {
+        failVoice("چیزی شنیده نشد؛ لطفاً دوباره تلاش کنید.", true);
+      }
+    };
+    recognition.onend = () => {
+      if (statusRef.current !== "listening") return;
+      if (transcriptRef.current.trim()) {
+        commitVoice();
+      } else {
+        failVoice("چیزی شنیده نشد؛ لطفاً دوباره تلاش کنید.", true);
+      }
+    };
+
     recognition.start();
     recognitionRef.current = recognition;
-    setVoiceError(null);
-    setIsListening(true);
-    openSearch();
-    inputRef.current?.focus();
+    applyStatus("listening");
+    setVoiceRetryable(true);
+    setVoiceOpen(true);
+    startSilenceTimer();
   };
 
-  // توقف شنیدن هنگام حذف کامپوننت
+  const closeVoice = () => {
+    clearSilenceTimer();
+    recognitionRef.current?.abort();
+    applyStatus("listening");
+    setVoiceOpen(false);
+  };
+
+  const handleMicClick = () => {
+    close();
+    startVoiceSession();
+  };
+
+  // پاک‌سازی هنگام حذف کامپوننت
   useEffect(() => {
-    return () => recognitionRef.current?.abort();
+    return () => {
+      if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
+      recognitionRef.current?.abort();
+    };
   }, []);
 
   // بستن با کلیک بیرون از فیلد و پنل — مدیریت دستی (مستقل از dismissal لایه Radix)
@@ -308,11 +406,6 @@ export function GlobalSearch() {
           onEscapeKeyDown={() => close()}
           className="bg-popover w-[max(var(--radix-popover-trigger-width),240px)] rounded-xl border p-2"
         >
-          {voiceError ? (
-            <div className="text-destructive bg-destructive/10 mx-1 mb-1 rounded-lg px-2 py-1.5 text-xs">
-              {voiceError}
-            </div>
-          ) : null}
           <div className="scrollbar-subtle max-h-[min(360px,var(--radix-popover-content-available-height))] overflow-y-auto">
             {!showResults && recent.length > 0 ? (
               <div>
@@ -339,16 +432,82 @@ export function GlobalSearch() {
       <Button
         type="button"
         variant="outline"
-        aria-label={isListening ? "توقف شنیدن" : "جست‌وجوی صوتی"}
-        title={isListening ? "در حال شنیدن… برای توقف کلیک کنید" : "جست‌وجوی صوتی"}
+        aria-label="جست‌وجوی صوتی"
+        title="جست‌وجوی صوتی"
         onClick={handleMicClick}
-        className={cn(
-          "bg-muted/50 h-9 w-9 shrink-0 rounded-[8px] px-0",
-          isListening && "border-destructive/40 bg-destructive/10 text-destructive",
-        )}
+        className="bg-muted/50 h-9 w-9 shrink-0 rounded-[8px] px-0"
       >
-        <Mic className={cn("size-4", isListening && "animate-pulse")} aria-hidden />
+        <Mic className="size-4" aria-hidden />
       </Button>
+
+      {/* ---------- مودال جست‌وجوی صوتی ---------- */}
+      <DialogPrimitive.Root
+        open={voiceOpen}
+        onOpenChange={(open) => {
+          if (!open) closeVoice();
+        }}
+      >
+        <DialogPrimitive.Portal>
+          <DialogPrimitive.Overlay className="data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
+          <DialogPrimitive.Content className="data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 bg-popover text-popover-foreground fixed top-[50%] left-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-2xl border p-6 shadow-xl">
+            <DialogPrimitive.Title className="flex items-center justify-between text-base font-bold">
+              جست‌وجوی صوتی
+              <button
+                type="button"
+                onClick={closeVoice}
+                aria-label="بستن جست‌وجوی صوتی"
+                className="text-muted-foreground hover:bg-muted hover:text-foreground flex size-8 items-center justify-center rounded-lg"
+              >
+                <X className="size-5" aria-hidden />
+              </button>
+            </DialogPrimitive.Title>
+            <DialogPrimitive.Description className="sr-only">
+              کلمه مورد نظر خود را بگویید تا در فیلد جست‌وجو ثبت شود
+            </DialogPrimitive.Description>
+
+            <div className="mt-6 flex flex-col items-center gap-5 pb-2 text-center">
+              <span className="from-brand-from to-brand-to relative flex size-20 items-center justify-center rounded-full bg-linear-to-br text-white">
+                {isListening ? (
+                  <span
+                    className="from-brand-from/40 absolute inset-0 animate-ping rounded-full bg-linear-to-br"
+                    aria-hidden
+                  />
+                ) : null}
+                <Mic className="relative size-8" aria-hidden />
+              </span>
+
+              {voiceStatus === "failed" ? (
+                <>
+                  <p className="font-bold">{voiceMessage}</p>
+                  {voiceRetryable ? (
+                    <Button type="button" onClick={startVoiceSession}>
+                      تلاش دوباره
+                    </Button>
+                  ) : null}
+                </>
+              ) : (
+                <>
+                  {voiceTranscript ? (
+                    <>
+                      <p className="text-lg font-bold">{voiceTranscript}</p>
+                      <p className="text-muted-foreground text-sm">
+                        در حال انتظار برای ادامه گفتار (۵ ثانیه)…
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="font-medium">در حال گوش دادن...</p>
+                      <p className="text-muted-foreground text-sm leading-6">
+                        لطفاً با صدای واضح و بالا کلمه مورد نظرتان را بگویید.
+                      </p>
+                    </>
+                  )}
+                </>
+              )}
+            </div>
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      </DialogPrimitive.Root>
     </div>
   );
 }
