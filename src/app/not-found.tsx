@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Home } from "lucide-react";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
+import { getFaYear } from "@/lib/fa-year";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const faYear = await getFaYear();
   return (
-    <>
-      <SiteHeader />
+    <SiteShell faYear={faYear}>
       <main className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center">
         <p dir="ltr" className="text-8xl font-black text-amber-500/80">
           ۴۰۴
@@ -23,7 +23,6 @@ export default function NotFound() {
           </Link>
         </Button>
       </main>
-      <SiteFooter />
-    </>
+    </SiteShell>
   );
 }

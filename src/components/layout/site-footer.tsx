@@ -13,10 +13,7 @@ const socialLinks = [
   { icon: CodeXml, label: "گیت‌هاب" },
 ];
 
-export async function SiteFooter() {
-  // سال کپی‌رایت هنگام بیلد کش می‌شود (Cache Components در Next.js 16)
-  "use cache";
-  const faYear = new Intl.DateTimeFormat("fa-IR", { year: "numeric" }).format(new Date());
+export function SiteFooter({ faYear }: { faYear: string }) {
   const popularFamilies = fragranceFamilies.slice(0, 5);
 
   return (
