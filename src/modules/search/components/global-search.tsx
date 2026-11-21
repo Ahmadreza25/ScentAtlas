@@ -21,7 +21,7 @@ const RECENT_KEY = "scent-atlas:recent-searches";
 const MAX_RECENT = 5;
 
 /** مدت سکوت مجاز پیش از قطع شنیدن (میلی‌ثانیه) */
-const VOICE_SILENCE_MS = 5000;
+const VOICE_SILENCE_MS = 3000;
 
 type RowEntry = { kind: "recent"; value: string } | { kind: "item"; item: SearchItem };
 type VoiceStatus = "listening" | "failed";
@@ -29,7 +29,7 @@ type VoiceStatus = "listening" | "failed";
 /**
  * جست‌وجوی سراسری هدر: تایپ داخل خود فیلد انجام می‌شود و پنل نتایج
  * دقیقاً هم‌عرض فیلد زیر آن باز می‌شود. دکمه میکروفون یک مودال جست‌وجوی
- * صوتی با مهلت ۵ ثانیه‌ای سکوت باز می‌کند.
+ * صوتی با مهلت ۳ ثانیه‌ای سکوت باز می‌کند.
  */
 export function GlobalSearch() {
   const router = useRouter();
@@ -161,7 +161,7 @@ export function GlobalSearch() {
     setVoiceRetryable(retryable);
   };
 
-  /** بعد از ۵ ثانیه: اگر چیزی گفته شده ثبت شود، وگرنه جلسه ناتمام اعلام شود */
+  /** بعد از ۳ ثانیه: اگر چیزی گفته شده ثبت شود، وگرنه جلسه ناتمام اعلام شود */
   const startSilenceTimer = () => {
     clearSilenceTimer();
     silenceTimerRef.current = setTimeout(() => {
@@ -197,7 +197,7 @@ export function GlobalSearch() {
       ).join(" ");
       if (!transcript.trim()) return;
       transcriptRef.current = transcript;
-      // با هر گفتار جدید، مهلت ۵ ثانیه‌ای تازه شروع می‌شود
+      // با هر گفتار جدید، مهلت ۳ ثانیه‌ای تازه شروع می‌شود
       startSilenceTimer();
     };
     recognition.onerror = (event) => {
