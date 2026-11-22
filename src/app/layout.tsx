@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Vazirmatn } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { siteConfig } from "@/lib/site-config";
 
 import "./globals.css";
 
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic", "latin"],
+// فونت وزیرمتن (نسخه نقطه‌گرد) به‌صورت لوکال و خودمیزبان سرو می‌شود
+// تا دانلود از Google Fonts به شبکه وابسته نباشد
+const vazirmatn = localFont({
+  src: "../fonts/Vazirmatn-RD-Variable.woff2",
   variable: "--font-vazirmatn",
+  weight: "100 900",
   display: "swap",
 });
 
