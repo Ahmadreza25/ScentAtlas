@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, Info, Rocket, SprayCan, Sparkles, type LucideIcon } from "lucide-react";
+import { CirclePlus, House, Info, Rocket, SprayCan, Sparkles, type LucideIcon } from "lucide-react";
 import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { siteConfig } from "@/lib/site-config";
@@ -17,6 +17,7 @@ interface SiteSidebarProps {
 const navIcons: Record<string, LucideIcon> = {
   "/": House,
   "/perfumes": SprayCan,
+  "/perfumes/share": CirclePlus,
   "/notes": Sparkles,
   "/about": Info,
 };
@@ -24,7 +25,15 @@ const navIcons: Record<string, LucideIcon> = {
 export function SiteSidebar({ isOpen, onNavigate }: SiteSidebarProps) {
   const pathname = usePathname();
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  // فقط دقیق‌ترین مسیر فعال است؛ مثلاً در /perfumes/share آیتم «عطرها» فعال نشود
+  const activeHref = siteConfig.nav
+    .map((item) => item.href)
+    .filter((href) =>
+      href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`),
+    )
+    .sort((a, b) => b.length - a.length)[0];
+
+  const isActive = (href: string) => href === activeHref;
 
   return (
     <aside
