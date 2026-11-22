@@ -57,3 +57,20 @@ test.describe("معرفی عطر توسط کاربر", () => {
     await expect(sidebar.locator('a[href="/perfumes"]')).not.toHaveAttribute("aria-current", "page");
   });
 });
+
+test.describe("نظرات عطر", () => {
+  test("فرم نظر در صفحه عطر اعتبارسنجی می‌شود و پیام صادقانه نشان می‌دهد", async ({ page }) => {
+    await page.goto("/perfumes/tom-ford-oud-wood");
+    await expect(page.getByRole("heading", { level: 2, name: "نظر شما درباره این عطر" })).toBeVisible();
+
+    await page.getByRole("button", { name: "ثبت نظر" }).click();
+    await expect(page.getByText("امتیاز را انتخاب کنید")).toBeVisible();
+    await expect(page.getByText("متن نظر باید حداقل ۱۰ حرف باشد")).toBeVisible();
+
+    await page.getByLabel("نام شما").fill("سارا");
+    await page.locator('label:has(input[name="review-rating"][value="5"])').click();
+    await page.getByLabel("متن نظر").fill("رایحه‌ای گرم و ماندگار برای شب‌های سرد سال.");
+    await page.getByRole("button", { name: "ثبت نظر" }).click();
+    await expect(page.getByRole("status")).toContainText("اطلاعات فعلی ارسال نشده است");
+  });
+});
