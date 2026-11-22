@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { getAllPerfumeSlugs } from "@/modules/perfumes/lib/queries";
 import { getNotes } from "@/modules/notes/data/notes";
+import { getPerfumers } from "@/modules/perfumers/lib/queries";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // تاریخ آخرین تغییر هنگام بیلد کش می‌شود (Cache Components در Next.js 16)
@@ -30,5 +31,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified,
   }));
 
-  return [...staticRoutes, ...perfumeRoutes, ...noteRoutes];
+  const perfumerRoutes: MetadataRoute.Sitemap = getPerfumers().map((perfumer) => ({
+    url: `${siteConfig.url}/perfumers/${perfumer.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.6,
+    lastModified,
+  }));
+
+  return [...staticRoutes, ...perfumeRoutes, ...noteRoutes, ...perfumerRoutes];
 }
