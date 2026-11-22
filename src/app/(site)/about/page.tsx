@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CircleCheck, CircleDashed, Rocket, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { FeedbackForm } from "@/modules/feedback/components/feedback-form";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -120,6 +121,22 @@ export default function AboutPage() {
           ))}
         </div>
         <p className="text-muted-foreground mt-3 text-xs">* برای فازهای بک‌اند و فروشگاه</p>
+      </section>
+
+      <section className="mt-12" aria-labelledby="feedback-title">
+        <div className="mb-6">
+          <h2 id="feedback-title" className="text-2xl font-black">
+            نظر شما
+          </h2>
+          <p className="text-muted-foreground mt-2 text-sm leading-6">
+            تجربه‌تان از اطلس رایحه را بنویسید؛ در فاز بعدی نظرات همین‌جا نمایش داده می‌شوند.
+          </p>
+        </div>
+        <Card>
+          <CardContent>
+            <FeedbackForm />
+          </CardContent>
+        </Card>
       </section>
     </div>
   );
