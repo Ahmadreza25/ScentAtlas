@@ -35,3 +35,25 @@ test("صفحه جزئیات نت نمایش داده می‌شود", async ({ pa
   await expect(page.getByText("عطرهای حاوی این نت")).toBeVisible();
   await expect(page.getByText("شدت رایحه")).toBeVisible();
 });
+
+test.describe("معرفی عطر توسط کاربر", () => {
+  test("فرم اعتبارسنجی می‌شود و پیش‌نمایش زنده به‌روز می‌شود", async ({ page }) => {
+    await page.goto("/perfumes/share");
+    await expect(page.getByRole("heading", { level: 1, name: /عطر موردعلاقه/ })).toBeVisible();
+
+    await page.getByRole("button", { name: "ثبت معرفی" }).click();
+    await expect(page.getByText("نام عطر باید حداقل ۲ حرف باشد")).toBeVisible();
+    await expect(page.getByText("خانواده رایحه را انتخاب کنید")).toBeVisible();
+
+    await page.getByLabel("نام عطر").fill("عود وود");
+    await page.getByLabel("برند").fill("تام فورد");
+    await expect(page.locator('aside[aria-label="پیش‌نمایش معرفی"] h3')).toHaveText("عود وود");
+  });
+
+  test("در منو فقط آیتم معرفی عطر فعال است", async ({ page }) => {
+    await page.goto("/perfumes/share");
+    const sidebar = page.locator("#site-sidebar");
+    await expect(sidebar.locator('a[href="/perfumes/share"]')).toHaveAttribute("aria-current", "page");
+    await expect(sidebar.locator('a[href="/perfumes"]')).not.toHaveAttribute("aria-current", "page");
+  });
+});
