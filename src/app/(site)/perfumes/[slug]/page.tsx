@@ -22,6 +22,7 @@ import { getFamilyById } from "@/modules/notes/data/families";
 import { PerfumeCard } from "@/modules/perfumes/components/perfume-card";
 import { StrengthBar } from "@/modules/perfumes/components/strength-bar";
 import { getAllPerfumeSlugs, getPerfumeBySlug, getRelatedPerfumes } from "@/modules/perfumes/lib/queries";
+import { PerfumeReviews } from "@/modules/reviews/components/perfume-reviews";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -194,6 +195,8 @@ export default async function PerfumePage({ params }: PageProps) {
           </CardContent>
         </Card>
       </div>
+
+      <PerfumeReviews perfumeName={perfume.name} />
 
       {related.length > 0 ? (
         <section className="mt-14" aria-label="عطرهای مشابه">
