@@ -7,10 +7,10 @@ import { Info, Send } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { StarRating } from "@/components/ui/star-rating";
 import { Textarea } from "@/components/ui/textarea";
 import { toFaDigits } from "@/lib/format";
 import { feedbackSchema, type FeedbackInput } from "../lib/schema";
-import { StarRating } from "./star-rating";
 
 const MAX_COMMENT = 600;
 
@@ -79,6 +79,8 @@ export function FeedbackForm() {
           </div>
 
           <StarRating
+            name="feedback-rating"
+            optional
             value={rating}
             disabled={isSubmitting}
             onChange={(next) => {

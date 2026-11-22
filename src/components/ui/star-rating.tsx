@@ -7,21 +7,27 @@ import { toFaDigits } from "@/lib/format";
 
 const ratings = [1, 2, 3, 4, 5] as const;
 
-type StarRatingProps = {
+interface StarRatingProps {
+  /** نام گروه رادیویی — در هر فرم یکتا باشد */
+  name: string;
   value: number;
   onChange: (value: number) => void;
   disabled?: boolean;
-};
+  /** نمایش «(اختیاری)» کنار عنوان */
+  optional?: boolean;
+  /** شناسه متن راهنما یا خطا برای screen reader */
+  describedBy?: string;
+}
 
 /** امتیازدهی ستاره‌ای با radio group بومی برای دسترس‌پذیری کامل */
-export function StarRating({ value, onChange, disabled }: StarRatingProps) {
+export function StarRating({ name, value, onChange, disabled, optional, describedBy }: StarRatingProps) {
   const [hovered, setHovered] = useState(0);
   const active = hovered || value;
 
   return (
-    <fieldset className="space-y-2" disabled={disabled}>
+    <fieldset className="space-y-2" disabled={disabled} aria-describedby={describedBy}>
       <legend className="text-sm font-medium">
-        امتیاز شما <span className="text-muted-foreground font-normal">(اختیاری)</span>
+        امتیاز شما {optional ? <span className="text-muted-foreground font-normal">(اختیاری)</span> : null}
       </legend>
       <div className="flex items-center gap-1">
         <div className="flex gap-0.5" onMouseLeave={() => setHovered(0)}>
@@ -29,7 +35,7 @@ export function StarRating({ value, onChange, disabled }: StarRatingProps) {
             <label key={rating} className="cursor-pointer" onMouseEnter={() => setHovered(rating)}>
               <input
                 type="radio"
-                name="feedback-rating"
+                name={name}
                 value={rating}
                 checked={value === rating}
                 onChange={() => onChange(rating)}
