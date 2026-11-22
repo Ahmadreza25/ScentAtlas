@@ -7,6 +7,7 @@ export const siteConfig = {
   nav: [
     { title: "خانه", href: "/" },
     { title: "عطرها", href: "/perfumes" },
+    { title: "معرفی عطر", href: "/perfumes/share" },
     { title: "نت‌ها و رایحه‌ها", href: "/notes" },
     { title: "درباره ما", href: "/about" },
   ],
