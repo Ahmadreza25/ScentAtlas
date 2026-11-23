@@ -11,9 +11,15 @@ import { notePositionTiles, PositionCard } from "@/modules/notes/components/posi
 import { NotesSlider } from "@/modules/notes/components/notes-slider";
 import { getNotes } from "@/modules/notes/lib/queries";
 import { PerfumersSlider } from "@/modules/perfumers/components/perfumers-slider";
+import { NewestSlider } from "@/modules/perfumes/components/newest-slider";
 import { PopularSlider } from "@/modules/perfumes/components/popular-slider";
 import { PerfumeCard } from "@/modules/perfumes/components/perfume-card";
-import { getFeaturedPerfumes, getPopularPerfumes, getSiteStats } from "@/modules/perfumes/lib/queries";
+import {
+  getFeaturedPerfumes,
+  getNewestPerfumes,
+  getPopularPerfumes,
+  getSiteStats,
+} from "@/modules/perfumes/lib/queries";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -140,6 +146,18 @@ export default function HomePage() {
           </div>
         </div>
         <PopularSlider perfumes={getPopularPerfumes()} />
+      </section>
+
+      <section className="w-full px-6 py-14" aria-label="جدیدترین‌ها">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-black sm:text-3xl">جدیدترین‌ها</h2>
+            <p className="text-muted-foreground mt-2">
+              تازه‌ترین ریزش‌های دنیای عطر؛ جدیدترین عطرهایی که به اطلس رایحه اضافه شده‌اند را ببینید.
+            </p>
+          </div>
+        </div>
+        <NewestSlider perfumes={getNewestPerfumes()} />
       </section>
 
       <section className="w-full px-6 py-14" aria-label="نت‌های عطری">
