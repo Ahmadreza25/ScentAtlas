@@ -122,7 +122,7 @@ export default async function PerfumePage({ params }: PageProps) {
       {/* هدر محصول: عکس در سمت راست، مشخصات در سمت چپ */}
       <div className="overflow-hidden rounded-3xl border">
         <div className="grid md:grid-cols-2">
-          <PerfumeVisual perfume={perfume} showName={false} className="min-h-64 md:min-h-80" />
+          <PerfumeVisual perfume={perfume} className="min-h-64 md:min-h-80" />
 
           <div className="bg-muted/40 flex flex-col justify-center gap-4 p-6 md:p-8">
             <div>
