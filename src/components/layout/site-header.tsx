@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
 import { GlobalSearch } from "@/modules/search/components/global-search";
 import type { SearchItem } from "@/modules/search/lib/search";
+import { UserMenu } from "@/modules/auth/components/user-menu";
 import { ThemeToggle } from "./theme-toggle";
 
 interface SiteHeaderProps {
@@ -52,6 +53,7 @@ export function SiteHeader({ isMenuOpen, onMenuToggle, searchItems }: SiteHeader
           <Badge variant="outline" className="hidden lg:inline-flex">
             فروشگاه به‌زودی
           </Badge>
+          <UserMenu />
           <ThemeToggle />
         </div>
       </div>
