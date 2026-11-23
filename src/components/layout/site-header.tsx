@@ -6,14 +6,16 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
 import { GlobalSearch } from "@/modules/search/components/global-search";
+import type { SearchItem } from "@/modules/search/lib/search";
 import { ThemeToggle } from "./theme-toggle";
 
 interface SiteHeaderProps {
   isMenuOpen: boolean;
   onMenuToggle: () => void;
+  searchItems: SearchItem[];
 }
 
-export function SiteHeader({ isMenuOpen, onMenuToggle }: SiteHeaderProps) {
+export function SiteHeader({ isMenuOpen, onMenuToggle, searchItems }: SiteHeaderProps) {
   return (
     <header className="bg-background/80 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
       {/* فاصله ابتدای ثابت (ps-4) تا دکمه منو دقیقاً بالای ریل آیکونی سایدبار قرار بگیرد */}
@@ -43,7 +45,7 @@ export function SiteHeader({ isMenuOpen, onMenuToggle }: SiteHeaderProps) {
         </div>
 
         <div className="flex flex-1 items-center justify-end md:justify-center md:px-4">
-          <GlobalSearch />
+          <GlobalSearch items={searchItems} />
         </div>
 
         <div className="flex items-center gap-1.5">

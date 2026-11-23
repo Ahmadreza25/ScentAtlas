@@ -52,6 +52,19 @@ pnpm dev
 | `pnpm test`         | اجرای تست‌های واحد (Vitest)                                                                  |
 | `pnpm test:watch`   | تست‌ها در حالت watch                                                                         |
 | `pnpm test:e2e`     | تست‌های رابط کاربری (Playwright — مرورگر لازم دارد: `pnpm exec playwright install chromium`) |
+| `pnpm db:reset`     | حذف دیتابیس SQLite کاتالوگ؛ در اجرای بعدی از JSONها بازسازی می‌شود                           |
+
+## دیتابیس کاتالوگ
+
+اطلاعات عطرها در یک دیتابیس واقعی SQLite (بدون وابستگی خارجی، با ماژول داخلی `node:sqlite`) نگهداری می‌شود:
+
+- منبع داده: `src/data/catalog/*.json` (عطرها، نت‌ها و خانواده‌ها)
+- فایل دیتابیس: `data/scent-atlas.db` (در git نیست)
+- اسکیما و مهاجرت‌ها: `src/lib/db/migrations.ts`
+- seed خودکار: `src/lib/db/seed.ts` — با هش محتوای کاتالوگ، فقط وقتی JSONها تغییر کنند دوباره اجرا می‌شود
+- لایه کوئری: `src/modules/perfumes/lib/queries.ts` و `src/modules/notes/lib/queries.ts`
+
+جزئیات جدول‌ها و روش افزودن عطر در `src/data/catalog/README.md` آمده است.
 
 ## ساختار پروژه (Modular Monolith)
 
@@ -66,6 +79,7 @@ src/
 │   ├── layout.tsx          # لایه روت (فونت، RTL، تم، متادیتا)
 │   ├── sitemap.ts          # Sitemap
 │   └── robots.ts           # Robots.txt
+├── data/catalog/           # منبع JSON کاتالوگ (seed دیتابیس)
 ├── modules/                # ماژول‌های دامنه (منطق کسب‌وکار)
 │   ├── perfumes/           # تایپ‌ها، داده‌ها، کوئری‌ها و کامپوننت‌های عطر
 │   ├── notes/              # خانواده‌های رایحه و هرم نت‌ها
@@ -74,7 +88,7 @@ src/
 │   ├── ui/                 # کامپوننت‌های shadcn/ui
 │   ├── layout/             # هدر، فوتر، تم (Dark/Light)
 │   └── seo/                # کامپوننت JSON-LD
-├── lib/                    # ابزارهای مشترک (site-config، format، utils)
+├── lib/                    # ابزارهای مشترک (site-config، format، utils، db)
 └── types/                  # تایپ‌های مشترک
 tests/
 ├── unit/                   # تست‌های Vitest
@@ -99,11 +113,12 @@ cp .env.example .env.local
 ```
 
 فعلاً فقط `NEXT_PUBLIC_SITE_URL` لازم است؛ بقیه متغیرها برای فازهای بعدی کامنت شده‌اند.
+مسیر دیتابیس SQLite با `SCENT_ATLAS_DB` قابل تغییر است (پیش‌فرض `data/scent-atlas.db`).
 
 ## استقرار
 
 - **سایت:** Vercel (بدون تنظیمات اضافی — فقط مخزن را متصل کنید)
-- **دیتابیس (فاز بعد):** Neon یا Supabase — یا محیط توسعه لوکال با `docker compose up -d`
+- **دیتابیس:** SQLite (کاتالوگ، بیلد استاتیک) — برای نوشتن در زمان اجرا و هاست بدون فایل‌سیستم پایدار، مهاجرت به PostgreSQL (Neon / Supabase) یا محیط لوکال با `docker compose up -d`
 - **CI:** روی push به `main` یا هر PR، لینت + تایپ‌چک + تست + بیلد + تست E2E اجرا می‌شود (`.github/workflows/ci.yml`)
 
 ## نقشه راه
@@ -114,5 +129,5 @@ cp .env.example .env.local
 
 ## تصاویر و اطلاعات عطرها
 
-- اطلاعات ۲۰ عطر کاتالوگ (نت‌ها، ماندگاری، پرفیومر، سال و تصاویر) از فروشگاه [عطریانی](https://yaniperfume.com/) استخراج شده و در `src/modules/perfumes/data/perfumes.ts` نگهداری می‌شود.
+- اطلاعات ۲۰ عطر کاتالوگ (نت‌ها، ماندگاری، پرفیومر، سال و تصاویر) از فروشگاه [عطریانی](https://yaniperfume.com/) استخراج شده و در `src/data/catalog/perfumes.json` نگهداری می‌شود (منبع seed دیتابیس).
 - تصاویر در `public/perfumes/` به‌صورت `<slug>.webp` / `<slug>.jpg` ذخیره شده‌اند و فیلد `image` هر عطر به آن‌ها اشاره می‌کند.

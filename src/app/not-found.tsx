@@ -3,11 +3,12 @@ import { Home } from "lucide-react";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { getFaYear } from "@/lib/fa-year";
+import { getSearchItems } from "@/modules/search/lib/search-index";
 
 export default async function NotFound() {
   const faYear = await getFaYear();
   return (
-    <SiteShell faYear={faYear}>
+    <SiteShell faYear={faYear} searchItems={getSearchItems()}>
       <main className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center">
         <p dir="ltr" className="text-8xl font-black text-amber-500/80">
           ۴۰۴

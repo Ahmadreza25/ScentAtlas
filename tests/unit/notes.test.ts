@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getNotes } from "@/modules/notes/data/notes";
+import { getNotes } from "@/modules/notes/lib/queries";
 import { getPerfumesByNote } from "@/modules/perfumes/lib/queries";
 
 describe("notes data", () => {
