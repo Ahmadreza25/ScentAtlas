@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { DatabaseSync } from "node:sqlite";
-import { openDatabase } from "@/lib/db";
-import { migrate } from "@/lib/db/migrations";
-import { seedIfNeeded } from "@/lib/db/seed";
+import { openDatabase } from "@backend/db";
+import { migrate } from "@backend/db/migrations";
+import { seedIfNeeded } from "@backend/db/seed";
 import familiesCatalog from "@/data/catalog/families.json";
 import notesCatalog from "@/data/catalog/notes.json";
 import perfumesCatalog from "@/data/catalog/perfumes.json";
@@ -32,13 +32,19 @@ describe("catalog database schema", () => {
     for (const table of [
       "brands",
       "families",
+      "feedback_messages",
       "meta",
+      "newsletter_subscribers",
       "note_families",
       "notes",
       "perfume_notes",
       "perfume_seasons",
+      "perfume_submissions",
       "perfumes",
+      "reviews",
       "schema_migrations",
+      "sessions",
+      "users",
     ]) {
       expect(tables).toContain(table);
     }
@@ -49,7 +55,7 @@ describe("catalog database schema", () => {
       .prepare("SELECT version FROM schema_migrations ORDER BY version")
       .all()
       .map((row) => Number(row.version));
-    expect(versions).toEqual([1, 2]);
+    expect(versions).toEqual([1, 2, 3]);
 
     // اجرای دوباره مهاجرت‌ها نباید خطا بدهد یا نسخه تکراری بسازد
     migrate(db);

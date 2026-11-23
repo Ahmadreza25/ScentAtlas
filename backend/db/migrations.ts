@@ -100,6 +100,74 @@ const migrations: { version: number; sql: string }[] = [
       CREATE INDEX idx_perfumes_sort ON perfumes (sort_order);
     `,
   },
+  {
+    version: 3,
+    sql: `
+      -- کاربران سایت؛ رمز عبور فقط به شکل هش scrypt ذخیره می‌شود
+      CREATE TABLE users (
+        id INTEGER PRIMARY KEY,
+        email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+        name TEXT NOT NULL,
+        password_hash TEXT NOT NULL,
+        role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+
+      -- نشست‌های ورود؛ token_hash = SHA-256 توکن کوکی، خود توکن هرگز ذخیره نمی‌شود
+      CREATE TABLE sessions (
+        token_hash TEXT PRIMARY KEY,
+        user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+        expires_at INTEGER NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+
+      CREATE INDEX idx_sessions_user ON sessions (user_id);
+      CREATE INDEX idx_sessions_expiry ON sessions (expires_at);
+
+      CREATE TABLE reviews (
+        id INTEGER PRIMARY KEY,
+        perfume_slug TEXT NOT NULL REFERENCES perfumes (slug) ON DELETE CASCADE,
+        author_name TEXT NOT NULL,
+        rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+        comment TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+
+      CREATE INDEX idx_reviews_perfume ON reviews (perfume_slug, created_at DESC);
+
+      CREATE TABLE perfume_submissions (
+        id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL,
+        brand TEXT NOT NULL,
+        family_id TEXT NOT NULL REFERENCES families (id),
+        gender TEXT NOT NULL CHECK (gender IN ('men', 'women', 'unisex')),
+        concentration TEXT NOT NULL CHECK (concentration IN ('extrait', 'parfum', 'edp', 'edt', 'edc')),
+        release_year INTEGER CHECK (release_year BETWEEN 1900 AND 2100),
+        description TEXT NOT NULL,
+        experience TEXT NOT NULL,
+        author_name TEXT,
+        photo_url TEXT,
+        status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+
+      CREATE INDEX idx_submissions_status ON perfume_submissions (status, created_at DESC);
+
+      CREATE TABLE newsletter_subscribers (
+        id INTEGER PRIMARY KEY,
+        email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+
+      CREATE TABLE feedback_messages (
+        id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL,
+        rating INTEGER CHECK (rating BETWEEN 1 AND 5),
+        comment TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+    `,
+  },
 ];
 
 export function migrate(db: DatabaseSync) {
