@@ -7,6 +7,14 @@ export function toFaDigits(input: number | string): string {
   return String(input).replace(/\d/g, (digit) => FA_DIGITS[Number(digit)]);
 }
 
+/** تاریخ ذخیره‌شده در SQLite (UTC) به تاریخ خوانای فارسی */
+export function formatDateTime(value: string): string {
+  const normalized = value.includes("T") ? value : `${value.replace(" ", "T")}Z`;
+  const date = new Date(normalized);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium" }).format(date);
+}
+
 export const genderLabels: Record<PerfumeGender, string> = {
   men: "مردانه",
   women: "زنانه",
