@@ -59,7 +59,7 @@ test.describe("معرفی عطر توسط کاربر", () => {
 });
 
 test.describe("نظرات عطر", () => {
-  test("فرم نظر در صفحه عطر اعتبارسنجی می‌شود و پیام صادقانه نشان می‌دهد", async ({ page }) => {
+  test("فرم نظر اعتبارسنجی می‌شود و نظر در فهرست ثبت می‌شود", async ({ page }) => {
     await page.goto("/perfumes/tom-ford-oud-wood");
     await expect(page.getByRole("heading", { level: 2, name: "نظر شما درباره این عطر" })).toBeVisible();
 
@@ -67,10 +67,51 @@ test.describe("نظرات عطر", () => {
     await expect(page.getByText("امتیاز را انتخاب کنید")).toBeVisible();
     await expect(page.getByText("متن نظر باید حداقل ۱۰ حرف باشد")).toBeVisible();
 
-    await page.getByLabel("نام شما").fill("سارا");
+    const author = `سارا ${Date.now()}`;
+    await page.getByLabel("نام شما").fill(author);
     await page.locator('label:has(input[name="review-rating"][value="5"])').click();
     await page.getByLabel("متن نظر").fill("رایحه‌ای گرم و ماندگار برای شب‌های سرد سال.");
     await page.getByRole("button", { name: "ثبت نظر" }).click();
-    await expect(page.getByRole("status")).toContainText("اطلاعات فعلی ارسال نشده است");
+    await expect(page.getByRole("status")).toContainText("نظر شما ثبت شد");
+    await expect(page.getByText(author)).toBeVisible();
   });
+});
+
+test.describe("حساب کاربری", () => {
+  test("کاربر جدید ثبت‌نام می‌کند و منوی حساب نمایش داده می‌شود", async ({ page }) => {
+    const stamp = Date.now();
+    const email = `e2e-${stamp}@example.com`;
+    const name = `کاربر ${stamp}`;
+
+    await page.goto("/register");
+    await page.getByLabel("نام نمایشی").fill(name);
+    await page.getByLabel("ایمیل").fill(email);
+    await page.getByLabel("رمز عبور", { exact: true }).fill("secret-pass-123");
+    await page.getByLabel("تکرار رمز عبور").fill("secret-pass-123");
+    await page.getByRole("button", { name: "ساخت حساب" }).click();
+
+    await expect(page).toHaveURL("/");
+    await expect(page.getByRole("button", { name: `حساب کاربری ${name}` })).toBeVisible();
+  });
+
+  test("ورود با رمز نادرست پیام خطا نشان می‌دهد", async ({ page }) => {
+    await page.goto("/login");
+    await page.getByLabel("ایمیل").fill("nobody@example.com");
+    await page.getByLabel("رمز عبور").fill("wrong-password");
+    await page.getByRole("button", { name: "ورود" }).click();
+    await expect(page.getByText("ایمیل یا رمز عبور نادرست است")).toBeVisible();
+  });
+
+  test("صفحه مدیریت برای کاربر مهمان به ورود هدایت می‌شود", async ({ page }) => {
+    await page.goto("/admin");
+    await expect(page).toHaveURL(/\/login\?next=/);
+    await expect(page.getByRole("heading", { level: 1, name: "ورود به حساب" })).toBeVisible();
+  });
+});
+
+test("عضویت در خبرنامه از فوتر ذخیره می‌شود", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("ایمیل برای خبرنامه").fill(`news-${Date.now()}@example.com`);
+  await page.getByRole("button", { name: "عضویت" }).click();
+  await expect(page.getByText("عضویت شما با موفقیت ثبت شد")).toBeVisible();
 });
