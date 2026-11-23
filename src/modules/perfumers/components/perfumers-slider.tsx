@@ -1,13 +1,13 @@
-import { AutoSlider } from "@/components/auto-slider";
+import { Marquee } from "@/components/marquee";
 import { PerfumerCard } from "./perfumer-card";
 import { perfumers } from "../data/perfumers";
 
-/** اسلایدر «سازندگان مطرح» — چهار کارت در دید با چرخش خودکار و بی‌نهایت */
+/** نوار «سازندگان مطرح» — چهار کارت در دید با حرکت پیوسته، آهسته و بی‌نهایت */
 export function PerfumersSlider() {
   return (
-    <AutoSlider
-      ariaLabel="اسلایدر سازندگان مطرح"
-      itemBasis="basis-3/4 sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"
+    <Marquee
+      ariaLabel="نوار سازندگان مطرح"
+      itemClassName="w-3/4 pe-4 @lg:w-1/2 @4xl:w-1/3 @6xl:w-1/4"
       items={perfumers.map((perfumer) => ({
         key: perfumer.slug,
         node: <PerfumerCard perfumer={perfumer} />,
