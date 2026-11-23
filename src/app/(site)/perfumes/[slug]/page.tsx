@@ -196,7 +196,7 @@ export default async function PerfumePage({ params }: PageProps) {
         </Card>
       </div>
 
-      <PerfumeReviews perfumeName={perfume.name} />
+      <PerfumeReviews perfumeSlug={perfume.slug} perfumeName={perfume.name} />
 
       {related.length > 0 ? (
         <section className="mt-14" aria-label="عطرهای مشابه">

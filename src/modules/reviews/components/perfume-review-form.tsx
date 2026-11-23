@@ -1,30 +1,39 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Info, Send } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { StarRating } from "@/components/ui/star-rating";
 import { Textarea } from "@/components/ui/textarea";
 import { toFaDigits } from "@/lib/format";
+import { ApiError, apiRequest } from "@/lib/api-client";
 import { perfumeReviewSchema, type PerfumeReviewInput } from "../lib/schema";
 
 const MAX_COMMENT = 600;
 
-/**
- * فرم نظر برای صفحه جزئیات عطر — فعلاً فقط رابط کاربری.
- * TODO(فاز بک‌اند): ذخیره نظر برای همین عطر و به‌روزرسانی میانگین امتیاز.
- */
-export function PerfumeReviewForm({ perfumeName }: { perfumeName: string }) {
+/** فرم ثبت نظر برای یک عطر؛ پس از ثبت، صفحه دوباره از سرور خوانده می‌شود */
+export function PerfumeReviewForm({
+  perfumeSlug,
+  perfumeName,
+}: {
+  perfumeSlug: string;
+  perfumeName: string;
+}) {
+  const router = useRouter();
   const [submitted, setSubmitted] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
     setValue,
+    setError,
     control,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<PerfumeReviewInput>({
     resolver: zodResolver(perfumeReviewSchema),
@@ -34,10 +43,30 @@ export function PerfumeReviewForm({ perfumeName }: { perfumeName: string }) {
   const rating = useWatch({ control, name: "rating" }) ?? 0;
   const commentLength = (useWatch({ control, name: "comment" }) ?? "").length;
 
-  const onSubmit = async () => {
-    // فاز بعدی: ارسال واقعی به سرور
-    await new Promise((resolve) => setTimeout(resolve, 400));
-    setSubmitted(true);
+  const onSubmit = async (values: PerfumeReviewInput) => {
+    setFormError(null);
+    setSubmitted(false);
+
+    try {
+      await apiRequest("/api/reviews", {
+        method: "POST",
+        body: { ...values, perfumeSlug },
+      });
+      reset({ name: values.name, comment: "", rating: 0 });
+      setSubmitted(true);
+      router.refresh();
+    } catch (error) {
+      if (error instanceof ApiError) {
+        for (const [field, message] of Object.entries(error.issues)) {
+          if (field === "name" || field === "comment" || field === "rating") {
+            setError(field, { message });
+          }
+        }
+        setFormError(error.message);
+        return;
+      }
+      setFormError("ثبت نظر انجام نشد؛ اتصال خود را بررسی کنید");
+    }
   };
 
   return (
@@ -45,17 +74,22 @@ export function PerfumeReviewForm({ perfumeName }: { perfumeName: string }) {
       {submitted ? (
         <div
           role="status"
-          className="border-border bg-muted/50 flex items-start gap-2 rounded-lg border p-3 text-sm"
+          className="border-success/40 bg-success/10 text-success flex items-start gap-2 rounded-lg border p-3 text-sm"
         >
-          <Info className="text-muted-foreground mt-0.5 size-4 shrink-0" aria-hidden />
-          <div className="space-y-1">
-            <p className="font-medium">فرم آماده است؛ ثبت نظرات به‌زودی فعال می‌شود.</p>
-            <p className="text-muted-foreground text-xs leading-5">
-              در فاز بعدی نظر شما برای {perfumeName} ذخیره و پس از بررسی نمایش داده می‌شود. اطلاعات فعلی ارسال
-              نشده است.
-            </p>
-          </div>
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <p className="leading-6">
+            نظر شما ثبت شد و همین حالا در فهرست نظرهای {perfumeName} نمایش داده می‌شود.
+          </p>
         </div>
+      ) : null}
+
+      {formError ? (
+        <p
+          role="alert"
+          className="border-destructive/30 bg-destructive/10 text-destructive rounded-lg border p-3 text-sm"
+        >
+          {formError}
+        </p>
       ) : null}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
@@ -131,10 +165,10 @@ export function PerfumeReviewForm({ perfumeName }: { perfumeName: string }) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-muted-foreground text-xs">ثبت نظرات در فاز بعدی فعال می‌شود.</p>
+          <p className="text-muted-foreground text-xs">نظر شما بلافاصله منتشر می‌شود.</p>
           <Button type="submit" disabled={isSubmitting}>
             <Send aria-hidden />
-            {isSubmitting ? "در حال بررسی…" : "ثبت نظر"}
+            {isSubmitting ? "در حال ارسال…" : "ثبت نظر"}
           </Button>
         </div>
       </form>

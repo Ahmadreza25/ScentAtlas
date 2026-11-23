@@ -3,29 +3,29 @@
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Info, Send } from "lucide-react";
+import { CheckCircle2, Send, TriangleAlert } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { StarRating } from "@/components/ui/star-rating";
 import { Textarea } from "@/components/ui/textarea";
 import { toFaDigits } from "@/lib/format";
+import { ApiError, apiRequest } from "@/lib/api-client";
 import { feedbackSchema, type FeedbackInput } from "../lib/schema";
 
 const MAX_COMMENT = 600;
 
-/**
- * فرم نظر صفحه درباره ما — فعلاً فقط رابط کاربری.
- * TODO(فاز بک‌اند): جایگزینی onSubmit با Server Action و ذخیره در دیتابیس.
- */
+/** فرم بازخورد صفحه درباره ما — پیام در دیتابیس ذخیره و در پنل مدیریت دیده می‌شود */
 export function FeedbackForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [rating, setRating] = useState(0);
   const {
     register,
     handleSubmit,
     setValue,
     control,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<FeedbackInput>({
     resolver: zodResolver(feedbackSchema),
@@ -34,10 +34,22 @@ export function FeedbackForm() {
 
   const commentLength = (useWatch({ control, name: "comment" }) ?? "").length;
 
-  const onSubmit = async () => {
-    // فاز بعدی: ارسال واقعی به سرور
-    await new Promise((resolve) => setTimeout(resolve, 400));
-    setSubmitted(true);
+  const onSubmit = async (values: FeedbackInput) => {
+    setFormError(null);
+    setSubmitted(false);
+    try {
+      await apiRequest("/api/feedback", {
+        method: "POST",
+        body: { ...values, rating: values.rating || undefined },
+      });
+      setSubmitted(true);
+      reset({ name: values.name, comment: "" });
+      setRating(0);
+    } catch (error) {
+      setFormError(
+        error instanceof ApiError ? error.message : "ارسال بازخورد انجام نشد؛ اتصال خود را بررسی کنید",
+      );
+    }
   };
 
   return (
@@ -45,16 +57,21 @@ export function FeedbackForm() {
       {submitted ? (
         <div
           role="status"
-          className="border-border bg-muted/50 flex items-start gap-2 rounded-lg border p-3 text-sm"
+          className="border-success/40 bg-success/10 text-success flex items-start gap-2 rounded-lg border p-3 text-sm"
         >
-          <Info className="text-muted-foreground mt-0.5 size-4 shrink-0" aria-hidden />
-          <div className="space-y-1">
-            <p className="font-medium">فرم آماده است؛ ثبت نهایی به‌زودی فعال می‌شود.</p>
-            <p className="text-muted-foreground text-xs leading-5">
-              در فاز بعدی نظرات در سرور ذخیره و در همین بخش نمایش داده می‌شوند. اطلاعات فعلی ارسال نشده است.
-            </p>
-          </div>
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <p className="leading-6">بازخورد شما ثبت شد؛ ممنون که در بهترشدن اطلس رایحه کمک می‌کنید.</p>
         </div>
+      ) : null}
+
+      {formError ? (
+        <p
+          role="alert"
+          className="border-destructive/30 bg-destructive/10 text-destructive flex items-start gap-2 rounded-lg border p-3 text-sm"
+        >
+          <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+          {formError}
+        </p>
       ) : null}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
@@ -124,10 +141,12 @@ export function FeedbackForm() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-muted-foreground text-xs">ثبت نهایی نظرات در فاز بعدی فعال می‌شود.</p>
+          <p className="text-muted-foreground text-xs">
+            بازخورد شما مستقیماً برای تیم اطلس رایحه ارسال می‌شود.
+          </p>
           <Button type="submit" disabled={isSubmitting}>
             <Send aria-hidden />
-            {isSubmitting ? "در حال بررسی…" : "ارسال نظر"}
+            {isSubmitting ? "در حال ارسال…" : "ارسال نظر"}
           </Button>
         </div>
       </form>
