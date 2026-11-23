@@ -185,6 +185,14 @@ export function getPopularPerfumes(): Perfume[] {
   );
 }
 
+/** جدیدترین عطرهای کاتالوگ بر اساس سال عرضه — برای اسلایدر «جدیدترین‌ها» */
+export function getNewestPerfumes(limit = 10): Perfume[] {
+  const rows = getDb()
+    .prepare(`${perfumeSelect} ORDER BY p.release_year DESC, p.sort_order, p.id LIMIT ?`)
+    .all(limit) as unknown as PerfumeRow[];
+  return toPerfumes(rows);
+}
+
 export function getAllPerfumeSlugs(): string[] {
   const rows = getDb().prepare("SELECT slug FROM perfumes ORDER BY id").all() as unknown as {
     slug: string;
