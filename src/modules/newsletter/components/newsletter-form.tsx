@@ -3,17 +3,21 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, Send, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ApiError, apiRequest } from "@/lib/api-client";
 import { newsletterSchema, type NewsletterInput } from "../lib/schema";
 
-/**
- * فرم خبرنامه — نمونه‌ی اتصال React Hook Form + Zod.
- * TODO(فاز ۲): اتصال به یک Server Action واقعی و ذخیره در PostgreSQL.
- */
+interface NewsletterResponse {
+  subscribed: boolean;
+  alreadySubscribed: boolean;
+}
+
+/** فرم خبرنامه — ایمیل در دیتابیس ذخیره می‌شود و ثبت تکراری هم با پیام روشن پاسخ می‌گیرد */
 export function NewsletterForm() {
-  const [isDone, setIsDone] = useState(false);
+  const [result, setResult] = useState<"new" | "exists" | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -23,18 +27,28 @@ export function NewsletterForm() {
     resolver: zodResolver(newsletterSchema),
   });
 
-  const onSubmit = async () => {
-    // در فاز فروشگاه با Server Action جایگزین می‌شود
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    setIsDone(true);
-    reset();
+  const onSubmit = async (values: NewsletterInput) => {
+    setFormError(null);
+    try {
+      const response = await apiRequest<NewsletterResponse>("/api/newsletter", {
+        method: "POST",
+        body: values,
+      });
+      setResult(response.alreadySubscribed ? "exists" : "new");
+      reset();
+    } catch (error) {
+      setFormError(error instanceof ApiError ? error.message : "ثبت عضویت انجام نشد؛ دوباره تلاش کنید");
+    }
   };
 
-  if (isDone) {
+  if (result) {
     return (
-      <div className="text-success border-success/30 bg-success/10 flex items-center gap-2 rounded-lg border p-3 text-sm">
+      <div
+        role="status"
+        className="text-success border-success/30 bg-success/10 flex items-center gap-2 rounded-lg border p-3 text-sm"
+      >
         <CheckCircle2 className="size-4 shrink-0" aria-hidden />
-        عضویت شما با موفقیت ثبت شد. ممنون!
+        {result === "new" ? "عضویت شما با موفقیت ثبت شد. ممنون!" : "این ایمیل قبلاً در خبرنامه ثبت شده است."}
       </div>
     );
   }
@@ -58,6 +72,12 @@ export function NewsletterForm() {
           {isSubmitting ? "در حال ثبت…" : "عضویت"}
         </Button>
       </div>
+      {formError ? (
+        <p role="alert" className="text-destructive flex items-center gap-1 text-xs">
+          <TriangleAlert className="size-3.5" aria-hidden />
+          {formError}
+        </p>
+      ) : null}
       <p className="text-muted-foreground text-xs">
         هر هفته معرفی یک عطر و نکته‌ای از دنیای رایحه، مستقیم در ایمیل شما.
       </p>

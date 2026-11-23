@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CirclePlus, ImagePlus, Info, RefreshCw, Send, Trash2 } from "lucide-react";
+import { CirclePlus, ImagePlus, Info, RefreshCw, Send, Trash2, TriangleAlert } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { concentrationLabels, genderLabels, toFaDigits } from "@/lib/format";
 import { fragranceFamilies } from "@/modules/notes/data/families";
+import { ApiError, apiRequest } from "@/lib/api-client";
 import type { Concentration, PerfumeGender } from "@/types/common";
 import { perfumeSubmissionSchema, validatePhoto, type PerfumeSubmissionInput } from "../lib/schema";
 import { SubmissionPreview } from "./submission-preview";
@@ -34,11 +35,12 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 /**
- * فرم معرفی عطر — طرح اولیه و فعلاً فقط رابط کاربری.
- * TODO(فاز بک‌اند): آپلود عکس در فضای ابری، ذخیره معرفی و صف بررسی محتوا.
+ * فرم معرفی عطر — اطلاعات در دیتابیس ذخیره و عکس (در صورت وجود) روی سرور نگه‌داری می‌شود.
+ * معرفی پس از تأیید مدیر در پنل مدیریت منتشر می‌شود.
  */
 export function PerfumeShareForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [photo, setPhoto] = useState<SelectedPhoto | null>(null);
   const [photoError, setPhotoError] = useState<string | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
@@ -48,6 +50,7 @@ export function PerfumeShareForm() {
     register,
     handleSubmit,
     control,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<PerfumeSubmissionInput>({
     resolver: zodResolver(perfumeSubmissionSchema),
@@ -96,13 +99,31 @@ export function PerfumeShareForm() {
     photoUrlRef.current = null;
     setPhoto(null);
     setPhotoError(null);
-    if (photoInputRef.current) photoInputRef.current.value = "";
   };
 
-  const onSubmit = async () => {
-    // فاز بعدی: آپلود عکس و ذخیره واقعی معرفی
-    await new Promise((resolve) => setTimeout(resolve, 400));
-    setSubmitted(true);
+  const onSubmit = async (values: PerfumeSubmissionInput) => {
+    setFormError(null);
+    setSubmitted(false);
+
+    const formData = new FormData();
+    formData.set("payload", JSON.stringify(values));
+    if (photo) formData.set("photo", photo.file);
+
+    try {
+      await apiRequest("/api/perfume-submissions", { method: "POST", body: formData });
+      setSubmitted(true);
+      reset();
+      setPhoto(null);
+      setPhotoError(null);
+    } catch (error) {
+      if (error instanceof ApiError) {
+        const photoMessage = error.issues.photo;
+        if (photoMessage) setPhotoError(photoMessage);
+        setFormError(error.message);
+        return;
+      }
+      setFormError("ثبت معرفی انجام نشد؛ اتصال خود را بررسی کنید");
+    }
   };
 
   return (
@@ -122,17 +143,26 @@ export function PerfumeShareForm() {
           {submitted ? (
             <div
               role="status"
-              className="border-border bg-muted/50 flex items-start gap-2 rounded-lg border p-3 text-sm"
+              className="border-success/40 bg-success/10 text-success flex items-start gap-2 rounded-lg border p-3 text-sm"
             >
-              <Info className="text-muted-foreground mt-0.5 size-4 shrink-0" aria-hidden />
+              <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
               <div className="space-y-1">
-                <p className="font-medium">فرم آماده است؛ انتشار عمومی به‌زودی فعال می‌شود.</p>
-                <p className="text-muted-foreground text-xs leading-5">
-                  در فاز بعدی عکس در فضای ابری ذخیره و معرفی شما پس از بررسی منتشر می‌شود. اطلاعات فعلی ارسال
-                  نشده است.
+                <p className="font-medium">معرفی شما ثبت شد.</p>
+                <p className="text-success/90 text-xs leading-5">
+                  پس از بررسی در پنل مدیریت منتشر می‌شود. ممنون که اطلس رایحه را کامل‌تر می‌کنید.
                 </p>
               </div>
             </div>
+          ) : null}
+
+          {formError ? (
+            <p
+              role="alert"
+              className="border-destructive/30 bg-destructive/10 text-destructive flex items-start gap-2 rounded-lg border p-3 text-sm"
+            >
+              <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+              {formError}
+            </p>
           ) : null}
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
@@ -416,10 +446,10 @@ export function PerfumeShareForm() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-5">
-              <p className="text-muted-foreground text-xs">انتشار عمومی معرفی‌ها در فاز بعدی فعال می‌شود.</p>
+              <p className="text-muted-foreground text-xs">معرفی‌ها پس از تأیید مدیر منتشر می‌شوند.</p>
               <Button type="submit" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
                 <Send aria-hidden />
-                {isSubmitting ? "در حال بررسی…" : "ثبت معرفی"}
+                {isSubmitting ? "در حال ارسال…" : "ثبت معرفی"}
               </Button>
             </div>
           </form>
