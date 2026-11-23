@@ -53,3 +53,5 @@ coverage/
 # sqlite catalog database (generated from src/data/catalog)
 /data/*.db
 /data/*.db-*
+# عکس‌های آپلودی معرفی عطرها (در زمان اجرا ذخیره می‌شوند)
+/data/uploads/
