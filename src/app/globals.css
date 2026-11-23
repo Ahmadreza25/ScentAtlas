@@ -209,3 +209,31 @@ html {
 .scrollbar-subtle::-webkit-scrollbar-button {
   display: none;
 }
+
+/* نوار متحرک پیوسته — در RTL نوار به سمت راست می‌خزد و کپی دوم جای کپی اول را می‌گیرد */
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+@layer components {
+  .marquee-track {
+    --marquee-duration: 120s;
+    animation: marquee-rtl var(--marquee-duration) linear infinite;
+  }
+  /* توقف هنگام hover یا فوکوس صفحه‌کلید تا کلیک روی کارت‌ها ممکن باشد */
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+  /* کاربرانی که کاهش حرکت را ترجیح می‌دهند: نوار ثابت می‌ماند؛ اسکرول با
+     motion-reduce:overflow-x-auto روی خود نوار تأمین می‌شود (لایه utilities) */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation-play-state: paused;
+    }
+  }
+}
