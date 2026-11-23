@@ -7,12 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { toFaDigits } from "@/lib/format";
 import { siteConfig } from "@/lib/site-config";
-import { FamilyCard } from "@/modules/notes/components/family-card";
 import { notePositionTiles, PositionCard } from "@/modules/notes/components/position-card";
 import { NotesSlider } from "@/modules/notes/components/notes-slider";
 import { getNotes } from "@/modules/notes/data/notes";
 import { PerfumersSlider } from "@/modules/perfumers/components/perfumers-slider";
-import { fragranceFamilies } from "@/modules/notes/data/families";
 import { PopularSlider } from "@/modules/perfumes/components/popular-slider";
 import { PerfumeCard } from "@/modules/perfumes/components/perfume-card";
 import { getFeaturedPerfumes, getPopularPerfumes, getSiteStats } from "@/modules/perfumes/lib/queries";
@@ -189,16 +187,18 @@ export default function HomePage() {
       </section>
 
       <section className="bg-muted/30 border-y">
-        <div className="w-full px-6 py-14">
+        <div className="flex w-full flex-col items-center gap-4 px-6 py-14 text-center">
           <h2 className="text-2xl font-black sm:text-3xl">خانواده‌های رایحه</h2>
-          <p className="text-muted-foreground mt-2">
-            هر عطر به یکی از این خانواده‌ها تعلق دارد؛ با شخصیت و نت‌های هرکدام آشنا شوید.
+          <p className="text-muted-foreground max-w-2xl leading-7 text-pretty">
+            هر عطر به یکی از خانواده‌های رایحه تعلق دارد؛ از گلی و مرکباتی تا چوبی و شرقی. با شخصیت، نت‌ها و
+            شاهکارهای هر خانواده آشنا شوید.
           </p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {fragranceFamilies.map((family) => (
-              <FamilyCard key={family.id} family={family} />
-            ))}
-          </div>
+          <Button size="lg" asChild>
+            <Link href="/notes">
+              مشاهده خانواده‌های رایحه
+              <ArrowLeft aria-hidden />
+            </Link>
+          </Button>
         </div>
       </section>
 
