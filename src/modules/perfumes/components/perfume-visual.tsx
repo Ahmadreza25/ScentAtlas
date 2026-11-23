@@ -6,8 +6,6 @@ import type { Perfume } from "../types";
 interface PerfumeVisualProps {
   perfume: Perfume;
   className?: string;
-  /** نمایش نام انگلیسی در گوشه پایین (پیش‌فرض فعال) */
-  showName?: boolean;
 }
 
 /**
@@ -15,7 +13,7 @@ interface PerfumeVisualProps {
  * با next/image و object-contain نمایش داده می‌شود (استایل استاندارد فروشگاهی)؛
  * در غیر این صورت بلوک گرادیانی جایگزین رندر می‌شود.
  */
-export function PerfumeVisual({ perfume, className, showName = true }: PerfumeVisualProps) {
+export function PerfumeVisual({ perfume, className }: PerfumeVisualProps) {
   return (
     <div
       className={cn(
@@ -35,17 +33,6 @@ export function PerfumeVisual({ perfume, className, showName = true }: PerfumeVi
       ) : (
         <FamilyVisual familyId={perfume.familyId} className="absolute inset-0" />
       )}
-      {showName ? (
-        <span
-          dir="ltr"
-          className={cn(
-            "absolute end-4 bottom-3 z-10 text-sm font-semibold tracking-wide",
-            perfume.image ? "text-foreground/80" : "text-on-visual/70",
-          )}
-        >
-          {perfume.englishName}
-        </span>
-      ) : null}
     </div>
   );
 }
