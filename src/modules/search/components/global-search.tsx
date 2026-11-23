@@ -8,7 +8,7 @@ import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
-import { getSearchGroups, type SearchItem } from "../lib/search-index";
+import { getSearchGroups, type SearchItem } from "../lib/search";
 import { getSpeechRecognition, type SpeechRecognitionLike } from "../lib/speech";
 
 const groupIcons: Record<string, LucideIcon> = {
@@ -31,7 +31,7 @@ type VoiceStatus = "listening" | "failed";
  * دقیقاً هم‌عرض فیلد زیر آن باز می‌شود. دکمه میکروفون یک مودال جست‌وجوی
  * صوتی با مهلت ۳ ثانیه‌ای سکوت باز می‌کند.
  */
-export function GlobalSearch() {
+export function GlobalSearch({ items }: { items: SearchItem[] }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const anchorRef = useRef<HTMLDivElement>(null);
@@ -79,7 +79,7 @@ export function GlobalSearch() {
   }, []);
 
   const showResults = query.trim().length > 0;
-  const groups = useMemo(() => getSearchGroups(query), [query]);
+  const groups = useMemo(() => getSearchGroups(items, query), [items, query]);
 
   const flatRows = useMemo<RowEntry[]>(() => {
     const rows: RowEntry[] = [];

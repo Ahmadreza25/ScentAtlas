@@ -17,8 +17,9 @@ import { StrengthBar } from "@/modules/perfumes/components/strength-bar";
 import { PerfumeCard } from "@/modules/perfumes/components/perfume-card";
 import { FamilyIconTile } from "@/modules/notes/components/family-visual";
 import { getFamilyById } from "@/modules/notes/data/families";
-import { getNotes, notePositionLabels } from "@/modules/notes/data/notes";
-import { getNoteBySlug, getPerfumesByNote } from "@/modules/perfumes/lib/queries";
+import { notePositionLabels } from "@/modules/notes/data/notes";
+import { getNoteBySlug, getNotes } from "@/modules/notes/lib/queries";
+import { getPerfumesByNote } from "@/modules/perfumes/lib/queries";
 import { toFaDigits } from "@/lib/format";
 import { siteConfig } from "@/lib/site-config";
 

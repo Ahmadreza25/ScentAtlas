@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { getAllPerfumeSlugs } from "@/modules/perfumes/lib/queries";
-import { getNotes } from "@/modules/notes/data/notes";
+import { getNotes } from "@/modules/notes/lib/queries";
 import { getPerfumers } from "@/modules/perfumers/lib/queries";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

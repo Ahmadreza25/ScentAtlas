@@ -9,7 +9,7 @@ import { toFaDigits } from "@/lib/format";
 import { siteConfig } from "@/lib/site-config";
 import { notePositionTiles, PositionCard } from "@/modules/notes/components/position-card";
 import { NotesSlider } from "@/modules/notes/components/notes-slider";
-import { getNotes } from "@/modules/notes/data/notes";
+import { getNotes } from "@/modules/notes/lib/queries";
 import { PerfumersSlider } from "@/modules/perfumers/components/perfumers-slider";
 import { PopularSlider } from "@/modules/perfumes/components/popular-slider";
 import { PerfumeCard } from "@/modules/perfumes/components/perfume-card";

@@ -49,3 +49,7 @@ playwright/.cache
 
 # vitest
 coverage/
+
+# sqlite catalog database (generated from src/data/catalog)
+/data/*.db
+/data/*.db-*
