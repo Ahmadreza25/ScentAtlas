@@ -162,6 +162,12 @@ export default function HomePage() {
               افسانه‌سازان دنیای عطر؛ بیوگرافی و شاهکارهایشان را بشناسید.
             </p>
           </div>
+          <Button variant="ghost" asChild>
+            <Link href="/perfumers">
+              مشاهده همه
+              <ArrowLeft aria-hidden />
+            </Link>
+          </Button>
         </div>
         <PerfumersSlider />
       </section>
