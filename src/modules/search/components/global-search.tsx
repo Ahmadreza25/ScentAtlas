@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Dialog as DialogPrimitive } from "radix-ui";
-import { History, House, Mic, Search, Shapes, SprayCan, X, type LucideIcon } from "lucide-react";
+import { History, Flower2, House, Mic, Search, Shapes, SprayCan, X, type LucideIcon } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,7 @@ import { getSpeechRecognition, type SpeechRecognitionLike } from "../lib/speech"
 const groupIcons: Record<string, LucideIcon> = {
   perfumes: SprayCan,
   families: Shapes,
+  notes: Flower2,
   pages: House,
 };
 
