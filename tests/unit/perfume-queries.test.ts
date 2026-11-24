@@ -27,21 +27,22 @@ describe("perfume queries", () => {
 
   it("every slug is unique and resolvable", () => {
     const slugs = getAllPerfumeSlugs();
-    expect(slugs.length).toBe(20);
+    expect(slugs.length).toBe(100);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const slug of slugs) {
       expect(getPerfumeBySlug(slug)).toBeDefined();
     }
   });
 
-  it("every perfume carries complete data (notes, seasons, description, image)", () => {
+  it("every perfume carries complete data (notes, seasons, description, optional image)", () => {
     for (const perfume of getAllPerfumes()) {
       expect(perfume.topNotes.length).toBeGreaterThan(0);
       expect(perfume.heartNotes.length).toBeGreaterThan(0);
       expect(perfume.baseNotes.length).toBeGreaterThan(0);
       expect(perfume.seasons.length).toBeGreaterThan(0);
       expect(perfume.description.length).toBeGreaterThan(40);
-      expect(perfume.image?.startsWith("/perfumes/")).toBe(true);
+      // عکس اختیاری است؛ در نبود آن بلوک گرادیانی نمایش داده می‌شود
+      if (perfume.image) expect(perfume.image.startsWith("/perfumes/")).toBe(true);
     }
   });
 
