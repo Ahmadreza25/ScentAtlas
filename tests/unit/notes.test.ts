@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { getNotes } from "@/modules/notes/lib/queries";
-import { getPerfumesByNote } from "@/modules/perfumes/lib/queries";
+import { getAllPerfumes, getPerfumesByNote } from "@/modules/perfumes/lib/queries";
 
 describe("notes data", () => {
-  it("contains exactly 10 notes", () => {
-    expect(getNotes()).toHaveLength(10);
+  it("contains the full note library", () => {
+    expect(getNotes().length).toBeGreaterThanOrEqual(200);
   });
 
   it("every note has complete identity", () => {
@@ -27,6 +27,15 @@ describe("notes data", () => {
   it("slugs are unique", () => {
     const slugs = getNotes().map((note) => note.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("covers every note used in the perfume catalog", () => {
+    const noteNames = new Set(getNotes().map((note) => note.name));
+    for (const perfume of getAllPerfumes()) {
+      for (const name of [...perfume.topNotes, ...perfume.heartNotes, ...perfume.baseNotes]) {
+        expect(noteNames.has(name), `نت «${name}» در ${perfume.slug}`).toBe(true);
+      }
+    }
   });
 });
 

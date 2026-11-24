@@ -1,4 +1,4 @@
-export type SearchGroup = "perfumes" | "families" | "pages";
+export type SearchGroup = "perfumes" | "families" | "notes" | "pages";
 
 export interface SearchItem {
   title: string;
@@ -12,15 +12,16 @@ export interface SearchItem {
 export const groupLabels: Record<SearchGroup, string> = {
   perfumes: "عطرها",
   families: "خانواده‌های رایحه",
+  notes: "نت‌ها",
   pages: "صفحات",
 };
 
 const MAX_RESULTS = 24;
 
-/** جست‌وجوی متنی ساده روی عنوان، زیرعنوان و کلیدواژه‌ها؛ با کوئری خالی همه آیتم‌ها پیشنهاد می‌شوند */
+/** جست‌وجوی متنی ساده روی عنوان، زیرعنوان و کلیدواژه‌ها؛ با کوئری خالی چند پیشنهاد اول نمایش داده می‌شود */
 export function searchSite(items: SearchItem[], query: string): SearchItem[] {
   const q = query.trim().toLowerCase();
-  if (!q) return items;
+  if (!q) return items.slice(0, MAX_RESULTS);
   return items
     .filter((item) => `${item.title} ${item.subtitle ?? ""} ${item.keywords}`.toLowerCase().includes(q))
     .slice(0, MAX_RESULTS);

@@ -163,7 +163,7 @@ function syncPerfumes(db: DatabaseSync) {
 }
 
 function syncNotes(db: DatabaseSync) {
-  const upsertNote = db.prepare(`
+  const insertNote = db.prepare(`
     INSERT INTO notes (name, slug, english_name, description, position, intensity, image_url)
     VALUES (?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(name) DO UPDATE SET
@@ -174,9 +174,58 @@ function syncNotes(db: DatabaseSync) {
       intensity = excluded.intensity,
       image_url = excluded.image_url
   `);
+  const updateNoteById = db.prepare(`
+    UPDATE notes
+    SET name = ?, slug = ?, english_name = ?, description = ?, position = ?, intensity = ?, image_url = ?
+    WHERE id = ?
+  `);
+  const findBySlug = db.prepare("SELECT id, name FROM notes WHERE slug = ?");
+  const findByName = db.prepare("SELECT id FROM notes WHERE name = ?");
+  const moveLinks = db.prepare("UPDATE OR IGNORE perfume_notes SET note_id = ? WHERE note_id = ?");
+  const dropLinks = db.prepare("DELETE FROM perfume_notes WHERE note_id = ?");
+  const dropNoteFamilies = db.prepare("DELETE FROM note_families WHERE note_id = ?");
+  const dropNote = db.prepare("DELETE FROM notes WHERE id = ?");
 
   for (const note of catalog.notes) {
-    upsertNote.run(
+    // اگر نام یک نت در کاتالوگ عوض شده باشد (مثلاً اصلاح املای «وتیور»)،
+    // رکورد قدیمی با همان slug پیدا و با رکورد جدید ادغام می‌شود تا
+    // ارجاع عطرها و خانواده‌ها از دست نرود و محدودیت UNIQUE نشکند.
+    const bySlug = findBySlug.get(note.slug) as { id: number; name: string } | undefined;
+    const byName = findByName.get(note.name) as { id: number } | undefined;
+
+    if (bySlug && byName && bySlug.id !== byName.id) {
+      moveLinks.run(byName.id, bySlug.id);
+      dropLinks.run(bySlug.id);
+      dropNoteFamilies.run(bySlug.id);
+      dropNote.run(bySlug.id);
+      updateNoteById.run(
+        note.name,
+        note.slug,
+        note.englishName,
+        note.description,
+        note.position,
+        note.intensity,
+        note.image ?? null,
+        byName.id,
+      );
+      continue;
+    }
+
+    if (bySlug && !byName) {
+      updateNoteById.run(
+        note.name,
+        note.slug,
+        note.englishName,
+        note.description,
+        note.position,
+        note.intensity,
+        note.image ?? null,
+        bySlug.id,
+      );
+      continue;
+    }
+
+    insertNote.run(
       note.name,
       note.slug,
       note.englishName,
