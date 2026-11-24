@@ -1,5 +1,518 @@
 [
   {
+    "slug": "cotton-candy",
+    "name": "آب نبات پنبه‌ای",
+    "englishName": "Cotton Candy",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "آب نبات پنبه‌ای رایحه‌ای شیرین، مصنوعی و شاد دارد؛ در عطرهای جوان و گورماند حس شهربازی می‌سازد."
+  },
+  {
+    "slug": "aldehyde",
+    "name": "آلدئید",
+    "englishName": "Aldehyde",
+    "position": "top",
+    "intensity": 6,
+    "families": ["floral"],
+    "description": "آلدئید رایحه‌ای صابونی، فلزی و درخشان دارد؛ در عطرهای کلاسیک حس تمیزی و شکوه می‌سازد."
+  },
+  {
+    "slug": "plum",
+    "name": "آلو",
+    "englishName": "Plum",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["oriental"],
+    "description": "آلو رایحه‌ای تیره، شیرین و کمی ترش دارد؛ به عطرهای شرقی عمق و سنگینی میوه‌ای می‌بخشد."
+  },
+  {
+    "slug": "prune",
+    "name": "آلو بخارا",
+    "englishName": "Prune",
+    "position": "base",
+    "intensity": 6,
+    "families": ["oriental"],
+    "description": "آلو بخارا تیره، شیرین و کمی دودی است؛ در ترکیب با چوب و ادویه حس عمق و پختگی ایجاد می‌کند."
+  },
+  {
+    "slug": "ambrettolide",
+    "name": "آمبرت",
+    "englishName": "Ambrettolide",
+    "position": "base",
+    "intensity": 6,
+    "families": ["oriental"],
+    "description": "آمبرت رایحه‌ای مشک‌گونه، میوه‌ای و کمی گلی دارد؛ به عطر حس پوست و نزدیکی می‌دهد."
+  },
+  {
+    "slug": "ambroxan",
+    "name": "آمبروکسان",
+    "englishName": "Ambroxan",
+    "position": "base",
+    "intensity": 7,
+    "families": ["oriental"],
+    "description": "آمبروکسان رایحه‌ای خشک، معدنی و کمی حیوانی دارد؛ امضای عطرهای مدرن و حس پوست آفتاب‌خورده."
+  },
+  {
+    "slug": "amberwood",
+    "name": "آمبروود",
+    "englishName": "Amberwood",
+    "position": "base",
+    "intensity": 7,
+    "families": ["woody", "oriental"],
+    "description": "آمبروود رایحه‌ای چوبی، شیرین و کمی رزینی دارد؛ به عطر عمق و گرمی بدون سنگینی می‌دهد."
+  },
+  {
+    "slug": "pineapple",
+    "name": "آناناس",
+    "englishName": "Pineapple",
+    "position": "top",
+    "intensity": 6,
+    "families": ["fougere"],
+    "description": "آناناس شیرین و گرمسیری با ته‌مایه‌ای سبز است؛ در عطرهای مردانه مدرن حس پرانرژی و خوش‌مشرب می‌سازد."
+  },
+  {
+    "slug": "angelica",
+    "name": "آنجلیکا",
+    "englishName": "Angelica",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "آنجلیکا رایحه‌ای سبز، خاکی و کمی شیرین دارد؛ در عطرهای کلاسیک و شرقی حس گیاهی مرموزی می‌دهد."
+  },
+  {
+    "slug": "thyme",
+    "name": "آویشن",
+    "englishName": "Thyme",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "آویشن رایحه‌ای گیاهی، خاکی و کمی کافوری دارد؛ در فوژرها و ترکیب‌های مردانه حس طبیعی می‌سازد."
+  },
+  {
+    "slug": "spices",
+    "name": "ادویه‌ها",
+    "englishName": "Spices",
+    "position": "heart",
+    "intensity": 6,
+    "families": ["spicy"],
+    "description": "ترکیب ادویه‌ها رایحه‌ای گرم، پیچیده و پرانرژی می‌سازد؛ حس بازار شرقی و مهمانی را به عطر می‌آورد."
+  },
+  {
+    "slug": "orchid",
+    "name": "ارکیده",
+    "englishName": "Orchid",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "ارکیده رایحه‌ای گلی، کمی وانیلی و مرموز دارد؛ به عطرهای زنانه حس ظرافت و پیچیدگی می‌بخشد."
+  },
+  {
+    "slug": "black-orchid",
+    "name": "ارکیده سیاه",
+    "englishName": "Black Orchid",
+    "position": "heart",
+    "intensity": 7,
+    "families": ["floral", "oriental"],
+    "description": "ارکیده سیاه رایحه‌ای تیره، شیرین و کمی خاکی دارد؛ در ترکیب با شکلات و چوب حس لوکس و شبانه می‌سازد."
+  },
+  {
+    "slug": "lavender",
+    "name": "اسطوخدوس",
+    "englishName": "Lavender",
+    "position": "multi",
+    "intensity": 6,
+    "families": ["fougere", "oriental"],
+    "description": "اسطوخدوس ستون فقرات عطرنویسی مردانه است؛ رایحه‌ای گل‌دار، خنک و دارویی که آرامش و شیک‌بودن را همزمان منتقل می‌کند. از فوژرهای کلاسیک دهه‌های گذشته تا ترکیب‌های جسورانه با وانیل و کهربا در عطرهای مدرن، تقریباً همیشه حاضر است."
+  },
+  {
+    "slug": "elemi",
+    "name": "اِلِمی",
+    "englishName": "Elemi",
+    "position": "base",
+    "intensity": 6,
+    "families": ["oriental"],
+    "description": "اِلِمی رایحه‌ای رزینی، فلفلی و کمی لیمویی دارد؛ در عطرهای شرقی و چوبی حس تازگی رزینی می‌سازد."
+  },
+  {
+    "slug": "pomegranate",
+    "name": "انار",
+    "englishName": "Pomegranate",
+    "position": "top",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "انار رایحه‌ای ترش، قرمز و کمی چوبی دارد؛ به نت‌های آغازین حس سرزندگی و کمی تلخی میوه‌ای می‌دهد."
+  },
+  {
+    "slug": "mango",
+    "name": "انبه",
+    "englishName": "Mango",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "انبه شیرین، آبدار و کمی رزینی است؛ به ترکیب‌های میوه‌ای عمق و گرمای گرمسیری می‌دهد."
+  },
+  {
+    "slug": "green-mango",
+    "name": "انبه سبز",
+    "englishName": "Green Mango",
+    "position": "top",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "انبه سبز ترش، سبز و کمی شیرین است؛ رایحه‌ای نارس و پرانرژی که به عطر حس تازگی میوه‌ای می‌دهد."
+  },
+  {
+    "slug": "fig",
+    "name": "انجیر",
+    "englishName": "Fig",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["woody"],
+    "description": "انجیر رایحه‌ای شیری، سبز و کمی شیرین دارد؛ برگ و میوه آن با هم حس باغ مدیترانه‌ای را منتقل می‌کند."
+  },
+  {
+    "slug": "black-currant",
+    "name": "انگور فرنگی سیاه",
+    "englishName": "Black Currant",
+    "position": "top",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "انگور فرنگی سیاه رایحه‌ای ترش، برگ‌مانند و کمی توت‌دار دارد؛ به عطرهای مدرن عمق میوه‌ای و سبز می‌دهد."
+  },
+  {
+    "slug": "anise",
+    "name": "انیسون",
+    "englishName": "Anise",
+    "position": "top",
+    "intensity": 5,
+    "families": ["spicy"],
+    "description": "انیسون رایحه‌ای شیرین، بادیانی و کمی دارویی دارد؛ در عطرهای کلاسیک و گورماند حس گرم و آشنا می‌سازد."
+  },
+  {
+    "slug": "ozone",
+    "name": "اوزون",
+    "englishName": "Ozone",
+    "position": "top",
+    "intensity": 4,
+    "families": ["aquatic"],
+    "description": "اوزون رایحه‌ای هوایی، فلزی و تازه دارد؛ حس هوای پس از رعد و برق را به عطر می‌آورد."
+  },
+  {
+    "slug": "iso-e-super",
+    "name": "ایزو ای سوپر",
+    "englishName": "Iso E Super",
+    "position": "base",
+    "intensity": 5,
+    "families": ["woody"],
+    "description": "ایزو ای سوپر رایحه‌ای خشک، چوبی و کمی مخملی دارد؛ به عطر عمق و پخش‌شدگی مدرن می‌دهد."
+  },
+  {
+    "slug": "almond",
+    "name": "بادام",
+    "englishName": "Almond",
+    "position": "heart",
+    "intensity": 6,
+    "families": ["gourmand"],
+    "description": "بادام رایحه‌ای شیرین، چرب و کمی تلخ دارد؛ در عطرهای گورماند حس دسر و لطافت می‌سازد."
+  },
+  {
+    "slug": "bitter-almond",
+    "name": "بادام تلخ",
+    "englishName": "Bitter Almond",
+    "position": "heart",
+    "intensity": 6,
+    "families": ["gourmand"],
+    "description": "بادام تلخ رایحه‌ای تند، شیرین و کمی دارویی دارد؛ به عطرهای گورماند پیچیدگی و جسارت می‌دهد."
+  },
+  {
+    "slug": "lemon-balm",
+    "name": "بادرنجبویه",
+    "englishName": "Lemon Balm",
+    "position": "top",
+    "intensity": 4,
+    "families": ["citrus"],
+    "description": "بادرنجبویه گیاهی با رایحه‌ای لیمویی، نرم و کمی نعناگونه است؛ به عطر حس آرامش و تازگی می‌دهد."
+  },
+  {
+    "slug": "star-anise",
+    "name": "بادیان",
+    "englishName": "Star Anise",
+    "position": "top",
+    "intensity": 5,
+    "families": ["spicy"],
+    "description": "بادیان رایحه‌ای شیرین، چوبی و کمی انیسونی دارد؛ به عطرهای شرقی و نوشیدنی‌گونه گرمی می‌دهد."
+  },
+  {
+    "slug": "balsam-of-peru",
+    "name": "بالزام پرو",
+    "englishName": "Balsam of Peru",
+    "position": "base",
+    "intensity": 7,
+    "families": ["oriental"],
+    "description": "بالزام پرو رایحه‌ای شیرین، وانیلی و کمی دارچینی دارد؛ به عطرهای شرقی گرمی و چسبندگی می‌دهد."
+  },
+  {
+    "slug": "balsam-of-tolu",
+    "name": "بالزام تولو",
+    "englishName": "Balsam of Tolu",
+    "position": "base",
+    "intensity": 7,
+    "families": ["oriental"],
+    "description": "بالزام تولو رایحه‌ای شیرین، عسلی و کمی گل‌دار دارد؛ عطرهای گرم را نرم و مخملی می‌کند."
+  },
+  {
+    "slug": "bamboo",
+    "name": "بامبو",
+    "englishName": "Bamboo",
+    "position": "heart",
+    "intensity": 4,
+    "families": ["aquatic"],
+    "description": "بامبو رایحه‌ای سبز، آبی و تمیز دارد؛ حس آرامش و طبیعت آسیایی را به عطر می‌آورد."
+  },
+  {
+    "slug": "fig-leaf",
+    "name": "برگ انجیر",
+    "englishName": "Fig Leaf",
+    "position": "top",
+    "intensity": 5,
+    "families": ["woody", "aquatic"],
+    "description": "برگ انجیر رایحه‌ای سبز، شیری و کمی تلخ دارد؛ حس باغ مدیترانه‌ای را زنده می‌کند."
+  },
+  {
+    "slug": "violet-leaf",
+    "name": "برگ بنفشه",
+    "englishName": "Violet Leaf",
+    "position": "top",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "برگ بنفشه رایحه‌ای سبز، خیارگونه و کمی تلخ دارد؛ به عطرهای گلی حس تازگی و عمق می‌دهد."
+  },
+  {
+    "slug": "bay-leaf",
+    "name": "برگ بو",
+    "englishName": "Bay Leaf",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "برگ بو رایحه‌ای ادویه‌ای، سبز و کمی تلخ دارد؛ در عطرهای مردانه حس آشپزخانه‌ای و گرم می‌سازد."
+  },
+  {
+    "slug": "birch-leaf",
+    "name": "برگ توس",
+    "englishName": "Birch Leaf",
+    "position": "top",
+    "intensity": 5,
+    "families": ["woody"],
+    "description": "برگ توس رایحه‌ای سبز، چوبی و کمی دودی دارد؛ حس جنگل شمالی را به عطر می‌آورد."
+  },
+  {
+    "slug": "pine-leaf",
+    "name": "برگ کاج",
+    "englishName": "Pine Leaf",
+    "position": "top",
+    "intensity": 5,
+    "families": ["woody"],
+    "description": "برگ کاج رایحه‌ای رزینی، تازه و کمی دارویی دارد؛ حس جنگل کاج و هوای سرد را منتقل می‌کند."
+  },
+  {
+    "slug": "tomato-leaf",
+    "name": "برگ گوجه فرنگی",
+    "englishName": "Tomato Leaf",
+    "position": "top",
+    "intensity": 4,
+    "families": ["fougere"],
+    "description": "برگ گوجه فرنگی رایحه‌ای سبز، تلخ و باغی دارد؛ به عطرهای مدرن حس طبیعی و غیرمنتظره می‌دهد."
+  },
+  {
+    "slug": "blueberry",
+    "name": "بلوبری",
+    "englishName": "Blueberry",
+    "position": "heart",
+    "intensity": 4,
+    "families": ["gourmand"],
+    "description": "بلوبری شیرین، کمی خاکی و آبدار است؛ در عطرهای میوه‌ای حس توت جنگلی و آرامش می‌آورد."
+  },
+  {
+    "slug": "benzoin",
+    "name": "بنزوئین",
+    "englishName": "Benzoin",
+    "position": "base",
+    "intensity": 7,
+    "families": ["oriental"],
+    "description": "بنزوئین رایحه‌ای شیرین، وانیلی و کمی بادامی دارد؛ به عطرهای شرقی گرمی و ماندگاری می‌بخشد."
+  },
+  {
+    "slug": "violet",
+    "name": "بنفشه",
+    "englishName": "Violet",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "بنفشه رایحه‌ای پودری، شیرین و کمی برگ‌مانند دارد؛ حس آرامش و نوستالژی را به عطر اضافه می‌کند."
+  },
+  {
+    "slug": "quince",
+    "name": "به",
+    "englishName": "Quince",
+    "position": "top",
+    "intensity": 4,
+    "families": ["floral"],
+    "description": "به میوه‌ای سخت با رایحه‌ای گل‌دار، کمی ترش و بسیار معطر است؛ در عطرهای کلاسیک حس میوه‌ای نجیب می‌سازد."
+  },
+  {
+    "slug": "petitgrain",
+    "name": "به‌لیمو",
+    "englishName": "Petitgrain",
+    "position": "top",
+    "intensity": 5,
+    "families": ["citrus", "floral"],
+    "description": "به‌لیمو عصاره برگ و شاخه نارنج است؛ سبز، تلخ و کمی گلی که به مرکبات عمق می‌دهد."
+  },
+  {
+    "slug": "biscuit",
+    "name": "بیسکویت",
+    "englishName": "Biscuit",
+    "position": "base",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "بیسکویت رایحه‌ای پخته، کره‌ای و وانیلی دارد؛ حس آشپزخانه و کودکی را به عطر می‌آورد."
+  },
+  {
+    "slug": "papaya",
+    "name": "پاپایا",
+    "englishName": "Papaya",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "پاپایا رایحه‌ای شیرین، گرمسیری و کمی مشک‌گونه دارد؛ عطرهای میوه‌ای را نرم و اغواگر می‌کند."
+  },
+  {
+    "slug": "paprika",
+    "name": "پاپریکا",
+    "englishName": "Paprika",
+    "position": "heart",
+    "intensity": 4,
+    "families": ["spicy"],
+    "description": "پاپریکا رایحه‌ای شیرین، دودی و کمی فلفلی دارد؛ به عطرهای گرمسیری و شرقی رنگ و گرما می‌بخشد."
+  },
+  {
+    "slug": "papyrus",
+    "name": "پاپیروس",
+    "englishName": "Papyrus",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["woody"],
+    "description": "پاپیروس رایحه‌ای خشک، کاغذی و کمی چوبی دارد؛ به عطرهای شرقی حس باستانی و آرام می‌دهد."
+  },
+  {
+    "slug": "patchouli",
+    "name": "پچولی",
+    "englishName": "Patchouli",
+    "position": "base",
+    "intensity": 8,
+    "families": ["woody", "oriental"],
+    "description": "پچولی رایحه‌ای خاکی، مرطوب و کمی کافوری دارد؛ در عطرهای شرقی و گورماند عمق و ماندگاری می‌سازد."
+  },
+  {
+    "slug": "praline",
+    "name": "پرالین",
+    "englishName": "Praline",
+    "position": "base",
+    "intensity": 6,
+    "families": ["gourmand"],
+    "description": "پرالین رایحه‌ای آجیلی، شیرین و کاراملی دارد؛ حس شکلات پر شده با فندق را می‌سازد."
+  },
+  {
+    "slug": "orange",
+    "name": "پرتقال",
+    "englishName": "Orange",
+    "position": "top",
+    "intensity": 5,
+    "families": ["citrus"],
+    "description": "پرتقال رایحه‌ای شیرین، آفتابی و آشناست؛ در ترکیب با گل‌های سفید و وانیل گرمای مطبوعی به عطر اضافه می‌کند."
+  },
+  {
+    "slug": "bitter-orange",
+    "name": "پرتقال تلخ",
+    "englishName": "Bitter Orange",
+    "position": "top",
+    "intensity": 6,
+    "families": ["citrus"],
+    "description": "پرتقال تلخ یا نارنج پوستی معطر و گلی دارد؛ رایحه‌ای تلخ‌شیرین که در کلاسیک‌ها و ترکیب‌های شرقی بسیار پرکاربرد است."
+  },
+  {
+    "slug": "blood-orange",
+    "name": "پرتقال خونی",
+    "englishName": "Blood Orange",
+    "position": "top",
+    "intensity": 6,
+    "families": ["citrus"],
+    "description": "پرتقال خونی رنگی از ترش و شیرین دارد؛ آبدار، کمی توت‌مانند و جسورتر از پرتقال معمولی که به عطر عمق می‌دهد."
+  },
+  {
+    "slug": "pistachio",
+    "name": "پسته",
+    "englishName": "Pistachio",
+    "position": "base",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "پسته رایحه‌ای آجیلی، کرمی و کمی شور دارد؛ در عطرهای گورماند حس دسر و گرمای مطبوع می‌سازد."
+  },
+  {
+    "slug": "pomelo",
+    "name": "پوملو",
+    "englishName": "Pomelo",
+    "position": "top",
+    "intensity": 5,
+    "families": ["citrus"],
+    "description": "پوملو بزرگ‌ترین مرکبات خانواده گریپ‌فروت است؛ ملایم، آبدار و کمی گل‌دار که تازگی نرمی به نت‌های آغازین می‌بخشد."
+  },
+  {
+    "slug": "oregano",
+    "name": "پونه کوهی",
+    "englishName": "Oregano",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "پونه کوهی رایحه‌ای تند، سبز و کمی خاکی دارد؛ به ترکیب‌های گیاهی گرمی و عمق می‌دهد."
+  },
+  {
+    "slug": "toffee",
+    "name": "تافی",
+    "englishName": "Toffee",
+    "position": "base",
+    "intensity": 6,
+    "families": ["gourmand"],
+    "description": "تافی رایحه‌ای کره‌ای، شیرین و کمی شور دارد؛ گرمی و چسبندگی خوشایندی به عطر می‌دهد."
+  },
+  {
+    "slug": "tangelo",
+    "name": "تانژلو",
+    "englishName": "Tangelo",
+    "position": "top",
+    "intensity": 5,
+    "families": ["citrus"],
+    "description": "تانژلو پیوند نارنگی و گریپ‌فروت است؛ شیرینی مرکباتی با ته‌مایه‌ای تلخ که عطر را از یکنواختی بیرون می‌آورد."
+  },
+  {
+    "slug": "truffle",
+    "name": "ترافل",
+    "englishName": "Truffle",
+    "position": "base",
+    "intensity": 6,
+    "families": ["gourmand"],
+    "description": "ترافل رایحه‌ای خاکی، قارچی و کمی شیرین دارد؛ در عطرهای لوکس حس زیرزمینی و مرموز می‌سازد."
+  },
+  {
+    "slug": "tarragon",
+    "name": "ترخون",
+    "englishName": "Tarragon",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "ترخون رایحه‌ای سبز، کمی انیسونی و تلخ دارد؛ در عطرهای کلاسیک حس گیاهی متمایزی می‌سازد."
+  },
+  {
     "slug": "bergamot",
     "name": "ترنج",
     "englishName": "Bergamot",
@@ -10,13 +523,670 @@
     "image": "/notes/bergamot.jpg"
   },
   {
-    "slug": "lavender",
-    "name": "اسطوخدوس",
-    "englishName": "Lavender",
-    "position": "multi",
+    "slug": "raspberry",
+    "name": "تمشک",
+    "englishName": "Raspberry",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "تمشک رایحه‌ای ترش‌وشیرین و شاد دارد؛ در عطرهای زنانه و گورماند حس آبدار و بازیگوشی می‌سازد."
+  },
+  {
+    "slug": "tobacco",
+    "name": "تنباکو",
+    "englishName": "Tobacco",
+    "position": "base",
+    "intensity": 7,
+    "families": ["oriental"],
+    "description": "تنباکو رایحه‌ای شیرین، دودی و کمی عسلی دارد؛ عطرهای زمستانی را گرم و مردانه می‌کند."
+  },
+  {
+    "slug": "strawberry",
+    "name": "توت فرنگی",
+    "englishName": "Strawberry",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "توت فرنگی شیرین، کمی سبز و آشناست؛ در ترکیب با شکلات یا گل‌ها رایحه‌ای دخترانه و شاد می‌سازد."
+  },
+  {
+    "slug": "red-algae",
+    "name": "جلبک قرمز",
+    "englishName": "Red Algae",
+    "position": "base",
+    "intensity": 5,
+    "families": ["aquatic"],
+    "description": "جلبک قرمز رایحه‌ای دریایی، کمی حیوانی و یددار دارد؛ به عطرهای آبی عمق و طبیعی‌بودن می‌دهد."
+  },
+  {
+    "slug": "nutmeg",
+    "name": "جوز هندی",
+    "englishName": "Nutmeg",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["spicy"],
+    "description": "جوز هندی رایحه‌ای گرم، شیرین و کمی چوبی دارد؛ به عطرهای شرقی و مردانه عمق می‌دهد."
+  },
+  {
+    "slug": "suede",
+    "name": "جیر",
+    "englishName": "Suede",
+    "position": "base",
     "intensity": 6,
-    "families": ["fougere", "oriental"],
-    "description": "اسطوخدوس ستون فقرات عطرنویسی مردانه است؛ رایحه‌ای گل‌دار، خنک و دارویی که آرامش و شیک‌بودن را همزمان منتقل می‌کند. از فوژرهای کلاسیک دهه‌های گذشته تا ترکیب‌های جسورانه با وانیل و کهربا در عطرهای مدرن، تقریباً همیشه حاضر است."
+    "families": ["oriental"],
+    "description": "جیر رایحه‌ای نرم، چرمی و کمی پودری دارد؛ حس دستکش و لباس چرمی را به عطر می‌آورد."
+  },
+  {
+    "slug": "tea",
+    "name": "چای",
+    "englishName": "Tea",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "چای رایحه‌ای گرم، کمی دودی و گیاهی دارد؛ به ترکیب‌های گلی و چوبی حس آرامش می‌دهد."
+  },
+  {
+    "slug": "green-tea",
+    "name": "چای سبز",
+    "englishName": "Green Tea",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "چای سبز رایحه‌ای گیاهی، کمی تلخ و آرام دارد؛ عطرهای روزانه را تمیز و سبک می‌کند."
+  },
+  {
+    "slug": "leather",
+    "name": "چرم",
+    "englishName": "Leather",
+    "position": "base",
+    "intensity": 7,
+    "families": ["oriental"],
+    "description": "چرم رایحه‌ای خشک، دودی و کمی حیوانی دارد؛ در عطرهای مردانه حس وقار و قدرت می‌سازد."
+  },
+  {
+    "slug": "green-grass",
+    "name": "چمن سبز",
+    "englishName": "Green Grass",
+    "position": "top",
+    "intensity": 4,
+    "families": ["fougere"],
+    "description": "چمن سبز رایحه‌ای تازه، شیرین و کمی خاکی دارد؛ حس بهار و حیاط را به عطر می‌آورد."
+  },
+  {
+    "slug": "wood",
+    "name": "چوب",
+    "englishName": "Wood",
+    "position": "base",
+    "intensity": 4,
+    "families": ["woody"],
+    "description": "نت چوبی عمومی حس خشکی، گرما و ساختار را به عطر می‌دهد؛ پایه‌ای آشنا برای ترکیب با ادویه، رزین و مشک."
+  },
+  {
+    "slug": "ebony",
+    "name": "چوب آبنوس",
+    "englishName": "Ebony",
+    "position": "base",
+    "intensity": 6,
+    "families": ["woody"],
+    "description": "چوب آبنوس رایحه‌ای تیره، سنگین و کمی دودی دارد؛ به عطرهای شبانه عمق و وقار می‌بخشد."
+  },
+  {
+    "slug": "oak-wood",
+    "name": "چوب بلوط",
+    "englishName": "Oak Wood",
+    "position": "base",
+    "intensity": 6,
+    "families": ["woody"],
+    "description": "چوب بلوط رایحه‌ای خشک، تاننی و کمی دودی دارد؛ حس بشکه چوبی و کهنگی خوشایند را منتقل می‌کند."
+  },
+  {
+    "slug": "plane-wood",
+    "name": "چوب چنار",
+    "englishName": "Plane Wood",
+    "position": "base",
+    "intensity": 5,
+    "families": ["woody"],
+    "description": "چوب چنار رایحه‌ای سبک، خشک و کمی سبز دارد؛ در عطرهای طبیعی و روزانه حس خنکی چوبی می‌سازد."
+  },
+  {
+    "slug": "rosewood",
+    "name": "چوب رز",
+    "englishName": "Rosewood",
+    "position": "base",
+    "intensity": 6,
+    "families": ["woody"],
+    "description": "چوب رز رایحه‌ای گلی، چوبی و کمی فلفلی دارد؛ به عطرهای شرقی گرمی و ظرافت می‌دهد."
+  },
+  {
+    "slug": "blonde-woods",
+    "name": "چوب روشن",
+    "englishName": "Blonde Woods",
+    "position": "base",
+    "intensity": 5,
+    "families": ["woody"],
+    "description": "چوب‌های روشن رایحه‌ای نرم، کرمی و تمیز دارند؛ به عطرهای مدرن حس سبکی و شیکی می‌دهند."
+  },
+  {
+    "slug": "olive-wood",
+    "name": "چوب زیتون",
+    "englishName": "Olive Wood",
+    "position": "base",
+    "intensity": 5,
+    "families": ["woody"],
+    "description": "چوب زیتون رایحه‌ای خشک، روغنی و کمی تلخ دارد؛ حس مدیترانه و درخت کهن را به عطر می‌آورد."
+  },
+  {
+    "slug": "teak",
+    "name": "چوب ساج",
+    "englishName": "Teak",
+    "position": "base",
+    "intensity": 5,
+    "families": ["woody"],
+    "description": "چوب ساج رایحه‌ای خشک، روغنی و کمی شیرین دارد؛ در عطرهای گرمسیری حس چوب کهنه و مقاوم می‌سازد."
+  },
+  {
+    "slug": "cedarwood",
+    "name": "چوب سدر",
+    "englishName": "Cedarwood",
+    "position": "base",
+    "intensity": 6,
+    "families": ["woody"],
+    "description": "چوب سدر رایحه‌ای خشک، مدادی و تمیز دارد؛ در عطرهای مردانه و فوژر حس استحکام و نظم می‌سازد."
+  },
+  {
+    "slug": "cypress",
+    "name": "چوب سرو",
+    "englishName": "Cypress",
+    "position": "base",
+    "intensity": 6,
+    "families": ["woody"],
+    "description": "چوب سرو رایحه‌ای رزینی، تازه و کمی تلخ دارد؛ در عطرهای مردانه حس جنگل و خنکی می‌سازد."
+  },
+  {
+    "slug": "charred-wood",
+    "name": "چوب سوخته",
+    "englishName": "Charred Wood",
+    "position": "base",
+    "intensity": 6,
+    "families": ["woody"],
+    "description": "چوب سوخته رایحه‌ای زغالی، تلخ و کمی رزینی دارد؛ به عطرهای گرم حس آتش و کهنگی می‌دهد."
+  },
+  {
+    "slug": "sandalwood",
+    "name": "چوب صندل",
+    "englishName": "Sandalwood",
+    "position": "base",
+    "intensity": 7,
+    "families": ["woody", "oriental"],
+    "description": "چوب صندل رایحه‌ای شیری، گرم و کمی خامه‌ای دارد؛ یکی از آرام‌بخش‌ترین و لوکس‌ترین چوب‌های عطرسازی است."
+  },
+  {
+    "slug": "pine-wood",
+    "name": "چوب کاج",
+    "englishName": "Pine Wood",
+    "position": "base",
+    "intensity": 6,
+    "families": ["woody"],
+    "description": "چوب کاج رایحه‌ای رزینی، شیرین و کمی دودی دارد؛ به عطرهای زمستانی گرمی و طبیعی‌بودن می‌دهد."
+  },
+  {
+    "slug": "cashmere-wood",
+    "name": "چوب کشمیر",
+    "englishName": "Cashmere Wood",
+    "position": "base",
+    "intensity": 6,
+    "families": ["woody"],
+    "description": "چوب کشمیر رایحه‌ای نرم، پودری و کمی مشک‌گونه دارد؛ حس پارچه کشمیری و آرامش را منتقل می‌کند."
+  },
+  {
+    "slug": "guaiac-wood",
+    "name": "چوب گایاک",
+    "englishName": "Guaiac Wood",
+    "position": "base",
+    "intensity": 7,
+    "families": ["woody"],
+    "description": "چوب گایاک رایحه‌ای دودی، چرمی و کمی وانیلی دارد؛ به عطرهای مردانه گرمی و سنگینی می‌بخشد."
+  },
+  {
+    "slug": "mahogany",
+    "name": "چوب ماهون",
+    "englishName": "Mahogany",
+    "position": "base",
+    "intensity": 5,
+    "families": ["woody"],
+    "description": "چوب ماهون رایحه‌ای گرم، خشک و کمی شیرین دارد؛ به عطرهای چوبی عمق و رنگ می‌دهد."
+  },
+  {
+    "slug": "cream",
+    "name": "خامه",
+    "englishName": "Cream",
+    "position": "base",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "خامه رایحه‌ای شیرین، لبنی و نرم دارد؛ عطرهای شیرین را مخملی و گرد می‌کند."
+  },
+  {
+    "slug": "hibiscus",
+    "name": "ختمی",
+    "englishName": "Hibiscus",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "ختمی رایحه‌ای گلی، میوه‌ای و کمی ترش دارد؛ در عطرهای گرمسیری حس سرزندگی می‌سازد."
+  },
+  {
+    "slug": "melon",
+    "name": "خربزه",
+    "englishName": "Melon",
+    "position": "top",
+    "intensity": 4,
+    "families": ["aquatic"],
+    "description": "خربزه رایحه‌ای آبدار، شیرین و کمی خنک دارد؛ به عطرهای تابستانی حس میوه‌ای تازه و آرام می‌دهد."
+  },
+  {
+    "slug": "oakmoss",
+    "name": "خزه بلوط",
+    "englishName": "Oakmoss",
+    "position": "base",
+    "intensity": 6,
+    "families": ["fougere"],
+    "description": "خزه بلوط رایحه‌ای تلخ، چوبی و کمی جوهرمانند دارد؛ ستون فوژرهای کلاسیک و حس جنگل بارانی است."
+  },
+  {
+    "slug": "tree-moss",
+    "name": "خزه درختی",
+    "englishName": "Tree Moss",
+    "position": "base",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "خزه درختی رایحه‌ای جنگلی، خاکی و کمی دودی دارد؛ به عطرهای فوژر عمق و طبیعی‌بودن می‌دهد."
+  },
+  {
+    "slug": "cucumber",
+    "name": "خیار",
+    "englishName": "Cucumber",
+    "position": "top",
+    "intensity": 4,
+    "families": ["aquatic"],
+    "description": "خیار سبز، خنک و کمی تلخ است؛ رایحه‌ای شفاف که حس آب و آرامش را به عطرهای آبی اضافه می‌کند."
+  },
+  {
+    "slug": "cinnamon",
+    "name": "دارچین",
+    "englishName": "Cinnamon",
+    "position": "heart",
+    "intensity": 7,
+    "families": ["spicy", "oriental"],
+    "description": "دارچین، ادویه‌ای گرم، شیرین و تند؛ حس نان تازه از فر و شب‌های زمستانی را به عطر می‌آورد. در قلب عطرهای شرقی و گورماند، اغواگری را دو برابر می‌کند و با وانیل و تونکا ترکیبی فراموش‌نشدنی می‌سازد."
+  },
+  {
+    "slug": "tonka-bean",
+    "name": "دانه تونکا",
+    "englishName": "Tonka Bean",
+    "position": "base",
+    "intensity": 7,
+    "families": ["gourmand", "oriental"],
+    "description": "دانه تونکا رایحه‌ای شیرین، بادامی و کمی تنباکویی دارد؛ یکی از محبوب‌ترین نت‌های پایه در عطرهای مدرن است."
+  },
+  {
+    "slug": "chrysanthemum",
+    "name": "داودی",
+    "englishName": "Chrysanthemum",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "داودی رایحه‌ای گلی، سبز و کمی تلخ دارد؛ به عطرهای طبیعی و باغی حس تنوع می‌دهد."
+  },
+  {
+    "slug": "fennel",
+    "name": "رازیانه",
+    "englishName": "Fennel",
+    "position": "top",
+    "intensity": 5,
+    "families": ["spicy"],
+    "description": "رازیانه رایحه‌ای سبز، شیرین و کمی انیسونی دارد؛ به عطر حس گیاهی و تازگی آشپزخانه‌ای می‌دهد."
+  },
+  {
+    "slug": "rum",
+    "name": "رام",
+    "englishName": "Rum",
+    "position": "heart",
+    "intensity": 6,
+    "families": ["gourmand"],
+    "description": "رام رایحه‌ای شیرین، تخمیری و گرم دارد؛ حس نوشیدنی شبانه و مهمانی را به عطر می‌آورد."
+  },
+  {
+    "slug": "rosemary",
+    "name": "رزماری",
+    "englishName": "Rosemary",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "رزماری رایحه‌ای گیاهی، کافوری و کمی چوبی دارد؛ در فوژرها حس تمیزی و تمرکز ایجاد می‌کند."
+  },
+  {
+    "slug": "basil",
+    "name": "ریحان",
+    "englishName": "Basil",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "ریحان رایحه‌ای سبز، شیرین و کمی ادویه‌ای دارد؛ به عطرهای مدیترانه‌ای حس تازگی می‌دهد."
+  },
+  {
+    "slug": "rhubarb",
+    "name": "ریواس",
+    "englishName": "Rhubarb",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "ریواس ترش، سبز و کمی میوه‌ای است؛ در عطرهای مدرن زنانه حس تازگی و کمی جسارت ایجاد می‌کند."
+  },
+  {
+    "slug": "hawthorn",
+    "name": "زالزالک",
+    "englishName": "Hawthorn",
+    "position": "top",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "زالزالک رایحه‌ای سبز، گلی و کمی بادامی دارد؛ حس بهار و پرچین‌های وحشی را به عطر می‌آورد."
+  },
+  {
+    "slug": "apricot",
+    "name": "زردآلو",
+    "englishName": "Apricot",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "زردآلو شیرین و کمی خشک‌شده است؛ در ترکیب با مشک و وانیل حس میوه‌ای رسیده و آرامی ایجاد می‌کند."
+  },
+  {
+    "slug": "turmeric",
+    "name": "زردچوبه",
+    "englishName": "Turmeric",
+    "position": "heart",
+    "intensity": 4,
+    "families": ["spicy"],
+    "description": "زردچوبه رایحه‌ای خاکی، تلخ و کمی پرتقالی دارد؛ به ترکیب‌های شرقی حس طبیعی و گرم می‌دهد."
+  },
+  {
+    "slug": "saffron",
+    "name": "زعفران",
+    "englishName": "Saffron",
+    "position": "heart",
+    "intensity": 7,
+    "families": ["oriental", "spicy"],
+    "description": "زعفران رایحه‌ای تلخ، چرمی و کمی فلزی دارد؛ در عطرهای شرقی و مدرن حس ثروت و پیچیدگی می‌سازد."
+  },
+  {
+    "slug": "orris",
+    "name": "زنبق",
+    "englishName": "Orris",
+    "position": "base",
+    "intensity": 6,
+    "families": ["floral"],
+    "description": "زنبق رایحه‌ای پودری، خشک و کمی خاکی دارد؛ ریشه آن یکی از گران‌ترین مواد عطرسازی است و به عطر عمق و ظرافت می‌دهد."
+  },
+  {
+    "slug": "ginger",
+    "name": "زنجبیل",
+    "englishName": "Ginger",
+    "position": "top",
+    "intensity": 6,
+    "families": ["spicy"],
+    "description": "زنجبیل رایحه‌ای تازه، تند و کمی لیمویی دارد؛ به عطر انرژی، گرما و کمی تیزی می‌دهد."
+  },
+  {
+    "slug": "lily-of-the-valley",
+    "name": "زنگ گل",
+    "englishName": "Lily of the Valley",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "زنگ گل رایحه‌ای سفید، تازه و کمی صابونی دارد؛ حس پاکی و سبکی که در عطرهای روزانه بسیار محبوب است."
+  },
+  {
+    "slug": "cumin",
+    "name": "زیره",
+    "englishName": "Cumin",
+    "position": "heart",
+    "intensity": 7,
+    "families": ["oriental", "spicy"],
+    "description": "زیره رایحه‌ای گرم، عرق‌گونه و کمی حیوانی دارد؛ در مقدار کم به عطر عمق و در مقدار زیاد حس پوست می‌دهد."
+  },
+  {
+    "slug": "caraway",
+    "name": "زیره سیاه",
+    "englishName": "Caraway",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["spicy"],
+    "description": "زیره سیاه رایحه‌ای خاکی، کمی نعناگونه و تند دارد؛ به ترکیب‌های شرقی حس گیاهی متمایزی می‌دهد."
+  },
+  {
+    "slug": "juniper",
+    "name": "سرو کوهی",
+    "englishName": "Juniper",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "سرو کوهی رایحه‌ای چوبی، تند و کمی گین‌مانند دارد؛ در عطرهای مردانه حس خنکی و جسارت می‌سازد."
+  },
+  {
+    "slug": "sumac",
+    "name": "سماق",
+    "englishName": "Sumac",
+    "position": "top",
+    "intensity": 4,
+    "families": ["spicy"],
+    "description": "سماق رایحه‌ای ترش، میوه‌ای و کمی ادویه‌ای دارد؛ در عطرهای مدرن حس تازگی خاورمیانه‌ای می‌دهد."
+  },
+  {
+    "slug": "hyacinth",
+    "name": "سنبل",
+    "englishName": "Hyacinth",
+    "position": "top",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "سنبل رایحه‌ای سبز، گلی و کمی تند دارد؛ حس بهار و باغ را به نت‌های آغازین می‌آورد."
+  },
+  {
+    "slug": "sandarac",
+    "name": "سنداراک",
+    "englishName": "Sandarac",
+    "position": "base",
+    "intensity": 5,
+    "families": ["oriental"],
+    "description": "سنداراک رایحه‌ای رزینی، خشک و کمی لیمویی دارد؛ به عطرهای شرقی حس کهنگی و اصالت می‌دهد."
+  },
+  {
+    "slug": "lily",
+    "name": "سوسن",
+    "englishName": "Lily",
+    "position": "heart",
+    "intensity": 6,
+    "families": ["floral"],
+    "description": "سوسن رایحه‌ای سفید، شیرین و کمی سبز دارد؛ عطر را باشکوه و زنانه می‌کند."
+  },
+  {
+    "slug": "apple",
+    "name": "سیب",
+    "englishName": "Apple",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "سیب رایحه‌ای تازه، شیرین و کمی سبز دارد؛ در فوژرهای مدرن و عطرهای روزمره حس تمیزی و جوانی می‌آورد."
+  },
+  {
+    "slug": "civet",
+    "name": "سیوت",
+    "englishName": "Civet",
+    "position": "base",
+    "intensity": 7,
+    "families": ["oriental"],
+    "description": "سیوت رایحه‌ای حیوانی، تند و کمی مدفوعی دارد؛ در مقدار بسیار کم عطر را زنده و ماندگار می‌کند."
+  },
+  {
+    "slug": "sugar",
+    "name": "شکر",
+    "englishName": "Sugar",
+    "position": "base",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "شکر رایحه‌ای شیرین، تمیز و کمی کاراملی دارد؛ شیرینی عطر را کامل و گرد می‌کند."
+  },
+  {
+    "slug": "brown-sugar",
+    "name": "شکر قهوه‌ای",
+    "englishName": "Brown Sugar",
+    "position": "base",
+    "intensity": 6,
+    "families": ["gourmand"],
+    "description": "شکر قهوه‌ای رایحه‌ای شیرین، ملاس‌دار و کمی دودی دارد؛ به عطرهای گورماند گرمی و عمق می‌دهد."
+  },
+  {
+    "slug": "chocolate",
+    "name": "شکلات",
+    "englishName": "Chocolate",
+    "position": "base",
+    "intensity": 7,
+    "families": ["gourmand"],
+    "description": "شکلات رایحه‌ای تلخ‌شیرین، کاکائویی و گرم دارد؛ در عطرهای شبانه حس لذت و آرامش می‌سازد."
+  },
+  {
+    "slug": "dark-chocolate",
+    "name": "شکلات تلخ",
+    "englishName": "Dark Chocolate",
+    "position": "base",
+    "intensity": 7,
+    "families": ["gourmand"],
+    "description": "شکلات تلخ رایحه‌ای خشک، تلخ و کمی دودی دارد؛ به ترکیب‌های گورماند عمق و بزرگسالی می‌دهد."
+  },
+  {
+    "slug": "orange-blossom",
+    "name": "شکوفه پرتقال",
+    "englishName": "Orange Blossom",
+    "position": "heart",
+    "intensity": 6,
+    "families": ["floral"],
+    "description": "شکوفه پرتقال گلی سفید، عسلی و کمی سبز است؛ حس بهار، پاکی و نور را به قلب عطر می‌آورد."
+  },
+  {
+    "slug": "rangoon-creeper",
+    "name": "شکوفه رانگون",
+    "englishName": "Rangoon Creeper",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "شکوفه رانگون گلی گرمسیری با رایحه‌ای شیرین، میوه‌ای و کمی عسلی است؛ در عطرهای شرقی حس عجیب و جذاب می‌سازد."
+  },
+  {
+    "slug": "olive-blossom",
+    "name": "شکوفه زیتون",
+    "englishName": "Olive Blossom",
+    "position": "heart",
+    "intensity": 4,
+    "families": ["floral"],
+    "description": "شکوفه زیتون گلی کوچک با رایحه‌ای سبز، عسلی و کمی تلخ است؛ حس مدیترانه‌ای و طبیعی می‌دهد."
+  },
+  {
+    "slug": "apple-blossom",
+    "name": "شکوفه سیب",
+    "englishName": "Apple Blossom",
+    "position": "heart",
+    "intensity": 4,
+    "families": ["floral"],
+    "description": "شکوفه سیب رایحه‌ای تازه، گلی و کمی عسلی دارد؛ به عطرهای سبک و روزانه حس باغ بهاری می‌دهد."
+  },
+  {
+    "slug": "cherry-blossom",
+    "name": "شکوفه گیلاس",
+    "englishName": "Cherry Blossom",
+    "position": "heart",
+    "intensity": 4,
+    "families": ["floral"],
+    "description": "شکوفه گیلاس رایحه‌ای بسیار لطیف، گلی و کمی بادامی دارد؛ حس بهار ژاپنی و آرامش را می‌آورد."
+  },
+  {
+    "slug": "lemon-blossom",
+    "name": "شکوفه لیمو",
+    "englishName": "Lemon Blossom",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral", "citrus"],
+    "description": "شکوفه لیمو گلی سفید و تازه با ته‌مایه‌ای مرکباتی است؛ سبک، تمیز و کمی عسلی که به قلب عطر روشنایی می‌دهد."
+  },
+  {
+    "slug": "geranium",
+    "name": "شمعدانی",
+    "englishName": "Geranium",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral", "fougere"],
+    "description": "شمعدانی رایحه‌ای گلی، سبز و کمی نعناگونه دارد؛ در فوژرها و عطرهای مردانه حس طراوت و تعادل می‌سازد."
+  },
+  {
+    "slug": "fenugreek",
+    "name": "شنبلیله",
+    "englishName": "Fenugreek",
+    "position": "base",
+    "intensity": 5,
+    "families": ["gourmand", "spicy"],
+    "description": "شنبلیله رایحه‌ای شیرین، کاراملی و کمی تلخ دارد؛ به عطرهای گورماند حس ادویه و شیرینی می‌دهد."
+  },
+  {
+    "slug": "fig-sap",
+    "name": "شیره درخت انجیر",
+    "englishName": "Fig Sap",
+    "position": "base",
+    "intensity": 5,
+    "families": ["woody"],
+    "description": "شیره درخت انجیر رایحه‌ای شیری، سبز و کمی تلخ دارد؛ به عطر حس چوب تازه و باغ مدیترانه‌ای می‌دهد و عمق طبیعی ایجاد می‌کند."
+  },
+  {
+    "slug": "licorice",
+    "name": "شیرین‌بیان",
+    "englishName": "Licorice",
+    "position": "base",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "شیرین‌بیان رایحه‌ای شیرین، گیاهی و کمی انیسونی دارد؛ به عطرهای گورماند حس خاص و متمایز می‌دهد."
+  },
+  {
+    "slug": "fir-resin",
+    "name": "صمغ صنوبر",
+    "englishName": "Fir Resin",
+    "position": "base",
+    "intensity": 6,
+    "families": ["woody"],
+    "description": "صمغ صنوبر رایحه‌ای رزینی، تازه و کمی شیرین دارد؛ حس جنگل سرد و کریسمس را به عطر می‌آورد."
+  },
+  {
+    "slug": "osmanthus",
+    "name": "عثمانتوس",
+    "englishName": "Osmanthus",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "عثمانتوس رایحه‌ای میوه‌ای-گلی شبیه زردآلو و هلو دارد؛ در عطرهای مدرن حس نرم و مخملی ایجاد می‌کند."
+  },
+  {
+    "slug": "honey",
+    "name": "عسل",
+    "englishName": "Honey",
+    "position": "base",
+    "intensity": 7,
+    "families": ["gourmand"],
+    "description": "عسل رایحه‌ای شیرین، گلی و کمی موم‌دار دارد؛ به عطرهای گرم حس طبیعی و اغواگری می‌دهد."
+  },
+  {
+    "slug": "lemongrass",
+    "name": "علف لیمو",
+    "englishName": "Lemongrass",
+    "position": "top",
+    "intensity": 5,
+    "families": ["citrus"],
+    "description": "علف لیمو رایحه‌ای مرکباتی، سبز و کمی تند دارد؛ حس تازگی آسیایی و انرژی می‌سازد."
   },
   {
     "slug": "oud",
@@ -29,6 +1199,240 @@
     "image": "/notes/oud.jpg"
   },
   {
+    "slug": "freesia",
+    "name": "فریزیا",
+    "englishName": "Freesia",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "فریزیا گلی کوچک و خوش‌عطر با رایحه‌ای تازه، کمی میوه‌ای و صابونی است؛ به عطر سبکی و شادابی می‌دهد."
+  },
+  {
+    "slug": "pepper",
+    "name": "فلفل",
+    "englishName": "Pepper",
+    "position": "top",
+    "intensity": 6,
+    "families": ["spicy"],
+    "description": "فلفل رایحه‌ای تند، خشک و کمی چوبی دارد؛ به نت‌های آغازین هیجان و گرما می‌دهد."
+  },
+  {
+    "slug": "white-pepper",
+    "name": "فلفل سفید",
+    "englishName": "White Pepper",
+    "position": "top",
+    "intensity": 5,
+    "families": ["spicy"],
+    "description": "فلفل سفید رایحه‌ای خشک، تند و کمی حیوانی دارد؛ به عطرهای مردانه حس تیزی و تمیزی می‌دهد."
+  },
+  {
+    "slug": "black-pepper",
+    "name": "فلفل سیاه",
+    "englishName": "Black Pepper",
+    "position": "top",
+    "intensity": 6,
+    "families": ["spicy"],
+    "description": "فلفل سیاه رایحه‌ای تند، چوبی و کمی مرکباتی دارد؛ یکی از پرکاربردترین ادویه‌های عطرسازی است."
+  },
+  {
+    "slug": "pink-pepper",
+    "name": "فلفل صورتی",
+    "englishName": "Pink Pepper",
+    "position": "top",
+    "intensity": 6,
+    "families": ["spicy"],
+    "description": "فلفل صورتی رایحه‌ای میوه‌ای، گلی و کمی تند دارد؛ به عطرهای مدرن حس روشنایی و ادویه ملایم می‌دهد."
+  },
+  {
+    "slug": "chili-pepper",
+    "name": "فلفل قرمز",
+    "englishName": "Chili Pepper",
+    "position": "top",
+    "intensity": 5,
+    "families": ["spicy"],
+    "description": "فلفل قرمز رایحه‌ای تند، خشک و کمی دودی دارد؛ در ترکیب‌های شرقی حس آتش و جسارت می‌سازد."
+  },
+  {
+    "slug": "hazelnut",
+    "name": "فندق",
+    "englishName": "Hazelnut",
+    "position": "base",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "فندق رایحه‌ای چرب، شیرین و آجیلی دارد؛ به ترکیب‌های شکلاتی و کاراملی عمق و طبیعی‌بودن می‌دهد."
+  },
+  {
+    "slug": "coffee",
+    "name": "قهوه",
+    "englishName": "Coffee",
+    "position": "heart",
+    "intensity": 7,
+    "families": ["gourmand"],
+    "description": "قهوه رایحه‌ای بو داده، تلخ و بیدارکننده دارد؛ در عطرهای مدرن حس کافه و صبح را منتقل می‌کند."
+  },
+  {
+    "slug": "caramel",
+    "name": "کارامل",
+    "englishName": "Caramel",
+    "position": "base",
+    "intensity": 7,
+    "families": ["gourmand"],
+    "description": "کارامل رایحه‌ای شیرین، کره‌ای و کمی تلخ دارد؛ عطرهای گورماند را خوراکی و دلچسب می‌کند."
+  },
+  {
+    "slug": "castoreum",
+    "name": "کاستوریوم",
+    "englishName": "Castoreum",
+    "position": "base",
+    "intensity": 7,
+    "families": ["oriental"],
+    "description": "کاستوریوم رایحه‌ای چرمی، حیوانی و کمی دودی دارد؛ به عطرهای کلاسیک گرما و واقع‌گرایی می‌دهد."
+  },
+  {
+    "slug": "cassia",
+    "name": "کاسیا",
+    "englishName": "Cassia",
+    "position": "heart",
+    "intensity": 6,
+    "families": ["spicy"],
+    "description": "کاسیا رایحه‌ای شبیه دارچین اما تندتر و کمی تلخ‌تر دارد؛ در عطرهای شرقی گرما و قدرت می‌سازد."
+  },
+  {
+    "slug": "cashmeran",
+    "name": "کاشمران",
+    "englishName": "Cashmeran",
+    "position": "base",
+    "intensity": 6,
+    "families": ["woody"],
+    "description": "کاشمران رایحه‌ای چوبی، مشک‌گونه و کمی پودری دارد؛ حس گرم و نرمی به عطر می‌دهد."
+  },
+  {
+    "slug": "cocoa",
+    "name": "کاکائو",
+    "englishName": "Cocoa",
+    "position": "base",
+    "intensity": 6,
+    "families": ["gourmand"],
+    "description": "کاکائو رایحه‌ای پودری، تلخ و کمی چوبی دارد؛ عطرهای شیرین را از یکنواختی بیرون می‌آورد."
+  },
+  {
+    "slug": "kumquat",
+    "name": "کامکوات",
+    "englishName": "Kumquat",
+    "position": "top",
+    "intensity": 5,
+    "families": ["citrus"],
+    "description": "کامکوات مرکبات کوچک و خوش‌عطری است که پوستش شیرین و گوشتش ترش است؛ ترکیبی شیرین‌ترش که به عطر شادابی می‌دهد."
+  },
+  {
+    "slug": "cranberry",
+    "name": "کرنبری",
+    "englishName": "Cranberry",
+    "position": "heart",
+    "intensity": 4,
+    "families": ["gourmand"],
+    "description": "کرنبری ترش و کمی تلخ است؛ رایحه‌ای سرخ و تازه که شیرینی عطر را متعادل می‌کند."
+  },
+  {
+    "slug": "butter",
+    "name": "کره",
+    "englishName": "Butter",
+    "position": "base",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "کره رایحه‌ای چرب، شیرین و کمی نمکی دارد؛ به عطرهای گورماند حس دسر خانگی می‌دهد."
+  },
+  {
+    "slug": "raisin",
+    "name": "کشمش",
+    "englishName": "Raisin",
+    "position": "base",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "کشمش رایحه‌ای شیرین، خشک و کمی تخمیری دارد؛ به عطرهای شرقی گرمی و حس میوه خشک‌شده می‌بخشد."
+  },
+  {
+    "slug": "frankincense",
+    "name": "کندر",
+    "englishName": "Frankincense",
+    "position": "base",
+    "intensity": 7,
+    "families": ["oriental"],
+    "description": "کندر رایحه‌ای رزینی، لیمویی و کمی دودی دارد؛ حس معنویت و معبد را به عطرهای شرقی می‌آورد."
+  },
+  {
+    "slug": "amber",
+    "name": "کهربا",
+    "englishName": "Amber",
+    "position": "base",
+    "intensity": 8,
+    "families": ["oriental"],
+    "description": "کهربا رایحه‌ای گرم، شیرین و رزینی دارد؛ ترکیبی از لابدانوم، بنزوئین و وانیل که حس آغوش و لوکس‌بودن می‌دهد."
+  },
+  {
+    "slug": "kaffir-lime",
+    "name": "کی لایم",
+    "englishName": "Kaffir Lime",
+    "position": "top",
+    "intensity": 7,
+    "families": ["citrus"],
+    "description": "کی لایم برگ و میوه‌ای با رایحه‌ای تند، سبز و کمی صابونی است؛ در عطرهای آسیایی و سبز حس تازگی متمایزی می‌سازد."
+  },
+  {
+    "slug": "gardenia",
+    "name": "گاردنیا",
+    "englishName": "Gardenia",
+    "position": "heart",
+    "intensity": 7,
+    "families": ["floral"],
+    "description": "گاردنیا گلی سفید و کرمی با رایحه‌ای شیرین، میوه‌ای و کمی حیوانی است؛ عطر را گرم و زنانه می‌کند."
+  },
+  {
+    "slug": "galaxolide",
+    "name": "گالاکسولاید",
+    "englishName": "Galaxolide",
+    "position": "base",
+    "intensity": 6,
+    "families": ["oriental"],
+    "description": "گالاکسولاید رایحه‌ای مشک سفید، پودری و تمیز دارد؛ یکی از پرکاربردترین مشک‌های مصنوعی در عطرسازی است."
+  },
+  {
+    "slug": "galbanum",
+    "name": "گالبانوم",
+    "englishName": "Galbanum",
+    "position": "top",
+    "intensity": 6,
+    "families": ["fougere"],
+    "description": "گالبانوم رایحه‌ای سبز، تلخ و بسیار قوی دارد؛ حتی مقدار کم آن کل عطر را سبز و جسور می‌کند."
+  },
+  {
+    "slug": "walnut",
+    "name": "گردو",
+    "englishName": "Walnut",
+    "position": "base",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "گردو رایحه‌ای تلخ، چوبی و آجیلی دارد؛ در عطرهای گرم و خشک حس خوراکی و کمی خاکی ایجاد می‌کند."
+  },
+  {
+    "slug": "grapefruit",
+    "name": "گریپ فروت",
+    "englishName": "Grapefruit",
+    "position": "top",
+    "intensity": 6,
+    "families": ["citrus", "aquatic"],
+    "description": "گریپ‌فروت، مرکباتِ تلخ‌شیرین مدرن؛ تازه‌تر و تلخ‌تر از پرتقال، با تلخیِ مشخصی که عطرهای امروزی را از کلاسیک‌ها جدا می‌کند. امضای عطرهای تازه و آفتابی دهه اخیر است."
+  },
+  {
+    "slug": "coriander",
+    "name": "گشنیز",
+    "englishName": "Coriander",
+    "position": "top",
+    "intensity": 5,
+    "families": ["spicy"],
+    "description": "گشنیز دانه‌ای رایحه‌ای مرکباتی، کمی ادویه‌ای و خاکی دارد؛ به نت‌های آغازین پیچیدگی می‌دهد."
+  },
+  {
     "slug": "rose",
     "name": "گل رز",
     "englishName": "Rose",
@@ -36,6 +1440,375 @@
     "intensity": 7,
     "families": ["floral", "oriental"],
     "description": "رز، ملکه گل‌ها در عطرنویسی؛ از تازگی گلاب تازه تا عمق تاریک رز دمشقی طیف کاملی از رایحه‌ها را پوشش می‌دهد. گل‌دار، عسلی و کمی تند؛ هم در عطرهای زنانه کلاسیک و هم جسورانه در ترکیب‌های مردانه مدرن استفاده می‌شود."
+  },
+  {
+    "slug": "peony",
+    "name": "گل صدتومنی",
+    "englishName": "Peony",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "گل صدتومنی گلی صورتی، تازه و کمی میوه‌ای است؛ عطرهای زنانه را نرم، شاد و بهاری می‌کند."
+  },
+  {
+    "slug": "damask-rose",
+    "name": "گل محمدی",
+    "englishName": "Damask Rose",
+    "position": "heart",
+    "intensity": 8,
+    "families": ["floral", "oriental"],
+    "description": "گل محمدی رز ایرانی با رایحه‌ای غنی، عسلی و کمی ادویه‌ای است؛ منبع گلاب و ستون عطرهای شرقی و گلی."
+  },
+  {
+    "slug": "tuberose",
+    "name": "گل مریم",
+    "englishName": "Tuberose",
+    "position": "heart",
+    "intensity": 8,
+    "families": ["floral"],
+    "description": "گل مریم از پرحضورترین گل‌های سفید عطرسازی است؛ شیرین، عسلی و کمی حیوانی که عطر را گرم و به‌یادماندنی می‌کند."
+  },
+  {
+    "slug": "lotus",
+    "name": "گل نیلوفر",
+    "englishName": "Lotus",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral", "aquatic"],
+    "description": "گل نیلوفر رایحه‌ای آبی، گلی و آرام دارد؛ حس آب و سکوت را به عطرهای تابستانی می‌آورد."
+  },
+  {
+    "slug": "jasmine",
+    "name": "گل یاس",
+    "englishName": "Jasmine",
+    "position": "heart",
+    "intensity": 7,
+    "families": ["floral", "oriental"],
+    "description": "یاس، گلِ شب و یکی از مهم‌ترین گل‌های عطرنویسی؛ رایحه‌ای گل‌دار، مخملی و کمی حیوانی که قلب عطرهای زنانه را می‌سازد و به ترکیب‌ها عمق و اغواگری می‌دهد. اسانس یاس از گل‌های چیده‌شده در شب برداشت می‌شود."
+  },
+  {
+    "slug": "pear",
+    "name": "گلابی",
+    "englishName": "Pear",
+    "position": "top",
+    "intensity": 4,
+    "families": ["floral"],
+    "description": "گلابی آبدار و کمی گلی است؛ شیرینی ملایم آن قلب عطرهای گلی و میوه‌ای را نرم و مخملی می‌کند."
+  },
+  {
+    "slug": "cherry",
+    "name": "گیلاس",
+    "englishName": "Cherry",
+    "position": "heart",
+    "intensity": 6,
+    "families": ["gourmand"],
+    "description": "گیلاس شیرین، کمی بادامی و اغواگر است؛ ستون عطرهای گورماند و میوه‌ای مدرن که حس لذت و پایان شب را منتقل می‌کند."
+  },
+  {
+    "slug": "labdanum",
+    "name": "لابدانوم",
+    "englishName": "Labdanum",
+    "position": "base",
+    "intensity": 8,
+    "families": ["oriental"],
+    "description": "لابدانوم رایحه‌ای چرمی، شیرین و کمی خاکی دارد؛ یکی از مهم‌ترین اجزای کهربا و عطرهای شرقی است."
+  },
+  {
+    "slug": "lychee",
+    "name": "لیچی",
+    "englishName": "Lychee",
+    "position": "heart",
+    "intensity": 6,
+    "families": ["floral"],
+    "description": "لیچی میوه‌ای گرمسیری با رایحه‌ای گل‌دار، آبدار و کمی گلاب‌گونه است؛ عطرهای زنانه را درخشان می‌کند."
+  },
+  {
+    "slug": "cherry-liqueur",
+    "name": "لیکور گیلاس",
+    "englishName": "Cherry Liqueur",
+    "position": "heart",
+    "intensity": 6,
+    "families": ["gourmand"],
+    "description": "لیکور گیلاس رایحه‌ای شیرین، الکلی و کمی بادامی دارد؛ عطرهای شبانه را گرم و اغواگر می‌کند."
+  },
+  {
+    "slug": "lilac",
+    "name": "لیلاک",
+    "englishName": "Lilac",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "لیلاک رایحه‌ای گلی، پودری و کمی سبز دارد؛ حس بهار و خانه‌های قدیمی را منتقل می‌کند."
+  },
+  {
+    "slug": "lemon",
+    "name": "لیمو",
+    "englishName": "Lemon",
+    "position": "top",
+    "intensity": 6,
+    "families": ["citrus"],
+    "description": "لیمو روشن‌ترین و ترش‌ترین مرکبات عطرسازی است؛ تازه، پرانرژی و کمی تلخ که آغاز بسیاری از عطرهای تابستانی و کلاسیک را می‌سازد."
+  },
+  {
+    "slug": "lime",
+    "name": "لیموترش",
+    "englishName": "Lime",
+    "position": "top",
+    "intensity": 6,
+    "families": ["citrus"],
+    "description": "لیموترش تندتر و تلخ‌تر از لیموست؛ رایحه‌ای برنده و خنک که برای عطرهای ورزشی، تابستانی و نوشیدنی‌گونه استفاده می‌شود."
+  },
+  {
+    "slug": "matcha",
+    "name": "ماتچا",
+    "englishName": "Matcha",
+    "position": "heart",
+    "intensity": 4,
+    "families": ["fougere"],
+    "description": "ماتچا رایحه‌ای چای سبز، پودری و کمی تلخ دارد؛ به عطرهای مدرن حس آرامش ژاپنی می‌دهد."
+  },
+  {
+    "slug": "marshmallow",
+    "name": "مارشمالو",
+    "englishName": "Marshmallow",
+    "position": "heart",
+    "intensity": 6,
+    "families": ["gourmand"],
+    "description": "مارشمالو رایحه‌ای شیرین، پفکی و وانیلی دارد؛ حس کودکی و لطافت را به عطر می‌آورد."
+  },
+  {
+    "slug": "magnolia",
+    "name": "ماگنولیا",
+    "englishName": "Magnolia",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "ماگنولیا گلی بزرگ با رایحه‌ای لیمویی، گلی و کمی شیرین است؛ عطر را روشن و زنانه می‌کند."
+  },
+  {
+    "slug": "myrrh",
+    "name": "مُر",
+    "englishName": "Myrrh",
+    "position": "base",
+    "intensity": 7,
+    "families": ["oriental"],
+    "description": "مُر رایحه‌ای تلخ، رزینی و کمی دارویی دارد؛ در ترکیب با کندر و لابدانوم حس باستانی و گرم می‌سازد."
+  },
+  {
+    "slug": "sage",
+    "name": "مریم گلی",
+    "englishName": "Sage",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "مریم گلی گیاهی تلخ، معطر و کمی خاکی است؛ به عطرهای مردانه حس هوشمندی و طبیعی‌بودن می‌دهد."
+  },
+  {
+    "slug": "musk",
+    "name": "مشک",
+    "englishName": "Musk",
+    "position": "base",
+    "intensity": 6,
+    "families": ["oriental"],
+    "description": "مشک رایحه‌ای گرم، پوستی و آشنا دارد؛ در همه خانواده‌ها استفاده می‌شود تا عطر را به پوست نزدیک کند."
+  },
+  {
+    "slug": "white-musk",
+    "name": "مشک سفید",
+    "englishName": "White Musk",
+    "position": "base",
+    "intensity": 5,
+    "families": ["oriental"],
+    "description": "مشک سفید رایحه‌ای تمیز، پودری و ملایم دارد؛ حس لباس تازه و پوست تمیز را منتقل می‌کند."
+  },
+  {
+    "slug": "banana",
+    "name": "موز",
+    "englishName": "Banana",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "موز رایحه‌ای شیرین، کرمی و گرمسیری دارد؛ در عطرهای گورماند حس خوراکی و آشنا می‌سازد."
+  },
+  {
+    "slug": "clove",
+    "name": "میخک",
+    "englishName": "Clove",
+    "position": "heart",
+    "intensity": 7,
+    "families": ["spicy", "oriental"],
+    "description": "میخک رایحه‌ای تند، شیرین و کمی دارویی دارد؛ در عطرهای کلاسیک و شرقی گرمای قدرتمندی می‌سازد."
+  },
+  {
+    "slug": "dried-fruits",
+    "name": "میوه‌های خشک",
+    "englishName": "Dried Fruits",
+    "position": "base",
+    "intensity": 6,
+    "families": ["gourmand"],
+    "description": "ترکیب میوه‌های خشک رایحه‌ای شیرین، غلیظ و کمی چرمی دارد؛ به عطرهای شرقی و زمستانی گرمی می‌بخشد."
+  },
+  {
+    "slug": "mandarin",
+    "name": "نارنگی",
+    "englishName": "Mandarin",
+    "position": "top",
+    "intensity": 5,
+    "families": ["citrus"],
+    "description": "نارنگی شیرین‌تر و نرم‌تر از پرتقال است؛ رایحه‌ای آبدار و گرم که به نت‌های آغازین حس مهمان‌نوازی و نشاط می‌دهد."
+  },
+  {
+    "slug": "powdery-notes",
+    "name": "نت پودری",
+    "englishName": "Powdery Notes",
+    "position": "heart",
+    "intensity": 4,
+    "families": ["floral"],
+    "description": "نت‌های پودری رایحه‌ای نرم، خشک و کمی گچی دارند؛ حس آرامش و کلاسیک را به عطر می‌آورند."
+  },
+  {
+    "slug": "earthy-notes",
+    "name": "نت خاکی",
+    "englishName": "Earthy Notes",
+    "position": "base",
+    "intensity": 4,
+    "families": ["woody"],
+    "description": "نت‌های خاکی رایحه‌ای مرطوب، ریشه‌ای و آرام دارند؛ حس جنگل پس از باران را منتقل می‌کنند."
+  },
+  {
+    "slug": "smoke",
+    "name": "نت دودی",
+    "englishName": "Smoke",
+    "position": "base",
+    "intensity": 6,
+    "families": ["oriental"],
+    "description": "نت دودی رایحه‌ای سوخته، خشک و مرموز دارد؛ به عطرهای شبانه عمق و هیجان می‌دهد."
+  },
+  {
+    "slug": "soapy-notes",
+    "name": "نت صابونی",
+    "englishName": "Soapy Notes",
+    "position": "heart",
+    "intensity": 4,
+    "families": ["floral"],
+    "description": "نت‌های صابونی رایحه‌ای تمیز، سفید و آشنا دارند؛ حس حمام و نظافت را منتقل می‌کنند."
+  },
+  {
+    "slug": "ambergris",
+    "name": "نت عنبر نهنگ",
+    "englishName": "Ambergris",
+    "position": "base",
+    "intensity": 8,
+    "families": ["oriental"],
+    "description": "عنبر نهنگ رایحه‌ای شور، حیوانی و کمی شیرین دارد؛ در عطرهای لوکس حس عمق اقیانوسی و ماندگاری می‌سازد."
+  },
+  {
+    "slug": "metallic-notes",
+    "name": "نت فلزی",
+    "englishName": "Metallic Notes",
+    "position": "top",
+    "intensity": 4,
+    "families": ["aquatic"],
+    "description": "نت‌های فلزی رایحه‌ای سرد، تیز و مدرن دارند؛ به عطرهای آبی و آینده‌نگر حس تکنولوژی می‌دهند."
+  },
+  {
+    "slug": "coconut",
+    "name": "نت نارگیل",
+    "englishName": "Coconut",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "نارگیل رایحه‌ای شیرین، شیری و گرمسیری دارد؛ حس ساحل و تعطیلات را به عطر می‌آورد و در ترکیب با وانیل و مشک، گرم و مخملی می‌شود."
+  },
+  {
+    "slug": "marine-notes",
+    "name": "نت های دریایی",
+    "englishName": "Marine Notes",
+    "position": "top",
+    "intensity": 6,
+    "families": ["aquatic"],
+    "description": "نت‌های دریایی حس هوای شور، موج و باد ساحلی را می‌سازند؛ ستون عطرهای آبی و تابستانی هستند."
+  },
+  {
+    "slug": "green-notes",
+    "name": "نت های سبز",
+    "englishName": "Green Notes",
+    "position": "top",
+    "intensity": 4,
+    "families": ["fougere"],
+    "description": "نت‌های سبز رایحه‌ای برگ، ساقه و علف تازه دارند؛ حس بهار و سرزندگی را به عطر منتقل می‌کنند."
+  },
+  {
+    "slug": "mineral-notes",
+    "name": "نت های معدنی",
+    "englishName": "Mineral Notes",
+    "position": "base",
+    "intensity": 4,
+    "families": ["aquatic"],
+    "description": "نت‌های معدنی رایحه‌ای سنگی، خشک و کمی فلزی دارند؛ به عطرهای آبی حس عمق و مدرنیته می‌دهند."
+  },
+  {
+    "slug": "narcissus",
+    "name": "نرگس",
+    "englishName": "Narcissus",
+    "position": "heart",
+    "intensity": 6,
+    "families": ["floral"],
+    "description": "نرگس رایحه‌ای گلی، سبز و کمی حیوانی دارد؛ در عطرهای کلاسیک حس بهار و پیچیدگی ایجاد می‌کند."
+  },
+  {
+    "slug": "neroli",
+    "name": "نرولی",
+    "englishName": "Neroli",
+    "position": "top",
+    "intensity": 6,
+    "families": ["floral", "citrus"],
+    "description": "نرولی عصاره گل نارنج است؛ تازه، گلی و کمی تلخ که به نت‌های آغازین روشنایی و ظرافت می‌دهد."
+  },
+  {
+    "slug": "mint",
+    "name": "نعنا",
+    "englishName": "Mint",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "نعنا رایحه‌ای خنک، تند و آشنا دارد؛ در فوژرها و عطرهای تابستانی حس سرزندگی و خنکی می‌سازد."
+  },
+  {
+    "slug": "peppermint",
+    "name": "نعناع فلفلی",
+    "englishName": "Peppermint",
+    "position": "top",
+    "intensity": 6,
+    "families": ["fougere"],
+    "description": "نعناع فلفلی تندتر و خنک‌تر از نعناست؛ رایحه‌ای برنده که عطر را بیدار و پرانرژی می‌کند."
+  },
+  {
+    "slug": "spearmint",
+    "name": "نعناهندی",
+    "englishName": "Spearmint",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "نعناهندی خنک و کمی شیرین است؛ رایحه‌ای تمیز که به عطرهای مردانه و خمیردندانی حس تازگی می‌دهد."
+  },
+  {
+    "slug": "sea-salt",
+    "name": "نمک دریا",
+    "englishName": "Sea Salt",
+    "position": "top",
+    "intensity": 5,
+    "families": ["aquatic"],
+    "description": "نمک دریا رایحه‌ای شور، خشک و کمی فلزی دارد؛ حس پوست پس از شنا در دریا را منتقل می‌کند."
+  },
+  {
+    "slug": "nougat",
+    "name": "نوقا",
+    "englishName": "Nougat",
+    "position": "base",
+    "intensity": 5,
+    "families": ["gourmand"],
+    "description": "نوقا رایحه‌ای شیرین، آجیلی و کمی عسلی دارد؛ به عطرهای گورماند حس شیرینی خانگی می‌دهد."
   },
   {
     "slug": "vanilla",
@@ -48,6 +1821,24 @@
     "image": "/notes/vanilla.jpg"
   },
   {
+    "slug": "vetiver",
+    "name": "وتیور",
+    "englishName": "Vetiver",
+    "position": "base",
+    "intensity": 7,
+    "families": ["woody", "citrus"],
+    "description": "وت‌ایور، ریشه‌ی خاکی و دودی گیاهی از هند و هائیتی؛ خشک، سبز و زمینی. به عطرها عمق، وقار و پایداری می‌دهد و در عطرهای مردانه کلاسیک و مدرن از پرکاربردترین نت‌های پایه محسوب می‌شود."
+  },
+  {
+    "slug": "hedione",
+    "name": "هدیونه",
+    "englishName": "Hedione",
+    "position": "heart",
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "هدیونه رایحه‌ای گلی، شفاف و کمی لیمویی دارد؛ به عطر حس هوا، نور و پخش‌شدگی می‌دهد."
+  },
+  {
     "slug": "cardamom",
     "name": "هل",
     "englishName": "Cardamom",
@@ -57,39 +1848,66 @@
     "description": "هل، ادویه‌ای خنک و تند با ته‌مایه‌ای کاملاً متمایز؛ ترکیبی از تازگی مرکبات و گرمای ادویه که هیجان و جسارت را به نت‌های آغازین می‌دهد. ستاره عطرهای شبانه مدرن و امضای بسیاری از عطرهای محبوب قرارهای آخر هفته است."
   },
   {
-    "slug": "vetiver",
-    "name": "وت‌ایور",
-    "englishName": "Vetiver",
-    "position": "base",
-    "intensity": 7,
-    "families": ["woody", "citrus"],
-    "description": "وت‌ایور، ریشه‌ی خاکی و دودی گیاهی از هند و هائیتی؛ خشک، سبز و زمینی. به عطرها عمق، وقار و پایداری می‌دهد و در عطرهای مردانه کلاسیک و مدرن از پرکاربردترین نت‌های پایه محسوب می‌شود."
-  },
-  {
-    "slug": "cinnamon",
-    "name": "دارچین",
-    "englishName": "Cinnamon",
+    "slug": "peach",
+    "name": "هلو",
+    "englishName": "Peach",
     "position": "heart",
-    "intensity": 7,
-    "families": ["spicy", "oriental"],
-    "description": "دارچین، ادویه‌ای گرم، شیرین و تند؛ حس نان تازه از فر و شب‌های زمستانی را به عطر می‌آورد. در قلب عطرهای شرقی و گورماند، اغواگری را دو برابر می‌کند و با وانیل و تونکا ترکیبی فراموش‌نشدنی می‌سازد."
+    "intensity": 5,
+    "families": ["floral"],
+    "description": "هلو رایحه‌ای شیرین، کرکی و کمی زردآلویی دارد؛ به عطرهای گلی گرمی و حس پوست‌مانند می‌دهد."
   },
   {
-    "slug": "jasmine",
-    "name": "گل یاس",
-    "englishName": "Jasmine",
+    "slug": "heliotrope",
+    "name": "هلیوتروپ",
+    "englishName": "Heliotrope",
     "position": "heart",
-    "intensity": 7,
-    "families": ["floral", "oriental"],
-    "description": "یاس، گلِ شب و یکی از مهم‌ترین گل‌های عطرنویسی؛ رایحه‌ای گل‌دار، مخملی و کمی حیوانی که قلب عطرهای زنانه را می‌سازد و به ترکیب‌ها عمق و اغواگری می‌دهد. اسانس یاس از گل‌های چیده‌شده در شب برداشت می‌شود."
-  },
-  {
-    "slug": "grapefruit",
-    "name": "گریپ‌فروت",
-    "englishName": "Grapefruit",
-    "position": "top",
     "intensity": 6,
-    "families": ["citrus", "aquatic"],
-    "description": "گریپ‌فروت، مرکباتِ تلخ‌شیرین مدرن؛ تازه‌تر و تلخ‌تر از پرتقال، با تلخیِ مشخصی که عطرهای امروزی را از کلاسیک‌ها جدا می‌کند. امضای عطرهای تازه و آفتابی دهه اخیر است."
+    "families": ["floral"],
+    "description": "هلیوتروپ رایحه‌ای پودری، بادامی و وانیلی دارد؛ عطرهای گورماند و کلاسیک را نرم و شیرین می‌کند."
+  },
+  {
+    "slug": "carrot",
+    "name": "هویج",
+    "englishName": "Carrot",
+    "position": "top",
+    "intensity": 4,
+    "families": ["aquatic"],
+    "description": "هویج رایحه‌ای شیرین، خاکی و کمی سبز دارد؛ در عطرهای طبیعی و باغی حس زمین و ریشه می‌دهد."
+  },
+  {
+    "slug": "sambac-jasmine",
+    "name": "یاس سامباک",
+    "englishName": "Sambac Jasmine",
+    "position": "heart",
+    "intensity": 7,
+    "families": ["floral"],
+    "description": "یاس سامباک رایحه‌ای گلی، حیوانی و کمی چای‌مانند دارد؛ از یاس معمولی غلیظ‌تر و گرم‌تر است."
+  },
+  {
+    "slug": "yerba-mate",
+    "name": "یربا ماته",
+    "englishName": "Yerba Mate",
+    "position": "top",
+    "intensity": 5,
+    "families": ["fougere"],
+    "description": "یربا ماته رایحه‌ای گیاهی، دودی و کمی تلخ دارد؛ به عطرهای طبیعی حس انرژی و جنگل می‌دهد."
+  },
+  {
+    "slug": "ylang-ylang",
+    "name": "یلانگ یلانگ",
+    "englishName": "Ylang-Ylang",
+    "position": "heart",
+    "intensity": 7,
+    "families": ["floral"],
+    "description": "یلانگ‌یلانگ گلی گرمسیری با رایحه‌ای شیرین، عسلی و کمی موزی است؛ در عطرهای شرقی حس اغواگری می‌سازد."
+  },
+  {
+    "slug": "yuzu",
+    "name": "یوزو",
+    "englishName": "Yuzu",
+    "position": "top",
+    "intensity": 7,
+    "families": ["citrus"],
+    "description": "یوزو مرکبات ژاپنی با پوست ضخیم و رایحه‌ای بسیار تازه، کمی تلخ و گریپ‌فروت‌گونه است؛ امضای عطرهای مدرن و انرژی‌بخش."
   }
 ]
