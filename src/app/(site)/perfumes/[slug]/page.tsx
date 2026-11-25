@@ -14,6 +14,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import perfumeImageCredits from "@/data/catalog/perfume-image-credits.json";
 import { concentrationLabels, genderLabels, seasonLabels, toFaDigits } from "@/lib/format";
 import { siteConfig } from "@/lib/site-config";
 import { PerfumeVisual } from "@/modules/perfumes/components/perfume-visual";
@@ -25,6 +26,8 @@ import { getAllPerfumeSlugs, getPerfumeBySlug, getRelatedPerfumes } from "@/modu
 import { PerfumeReviews } from "@/modules/reviews/components/perfume-reviews";
 
 type PageProps = { params: Promise<{ slug: string }> };
+
+type ImageCredit = { author: string; license: string; licenseUrl: string; source: string };
 
 export function generateStaticParams() {
   return getAllPerfumeSlugs().map((slug) => ({ slug }));
@@ -55,6 +58,7 @@ export default async function PerfumePage({ params }: PageProps) {
 
   const family = getFamilyById(perfume.familyId);
   const related = getRelatedPerfumes(perfume.slug, 3);
+  const imageCredit = (perfumeImageCredits as Record<string, ImageCredit>)[perfume.slug];
 
   const positions = [
     {
@@ -122,7 +126,31 @@ export default async function PerfumePage({ params }: PageProps) {
       {/* هدر محصول: عکس در سمت راست، مشخصات در سمت چپ */}
       <div className="overflow-hidden rounded-3xl border">
         <div className="grid md:grid-cols-2">
-          <PerfumeVisual perfume={perfume} className="min-h-64 md:min-h-80" />
+          <div className="relative">
+            <PerfumeVisual perfume={perfume} className="min-h-64 md:min-h-80" />
+            {imageCredit ? (
+              <p className="text-muted-foreground absolute right-3 bottom-2 text-[11px]">
+                عکس:{" "}
+                <a
+                  href={imageCredit.source}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="hover:text-foreground underline underline-offset-2"
+                >
+                  {imageCredit.author}
+                </a>{" "}
+                /{" "}
+                <a
+                  href={imageCredit.licenseUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="hover:text-foreground underline underline-offset-2"
+                >
+                  {imageCredit.license}
+                </a>
+              </p>
+            ) : null}
+          </div>
 
           <div className="bg-muted/40 flex flex-col justify-center gap-4 p-6 md:p-8">
             <div>

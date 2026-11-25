@@ -83,6 +83,15 @@ describe("catalog seed", () => {
     }
   });
 
+  it("stores image urls for perfumes that have one", () => {
+    const rows = db.prepare("SELECT slug, image_url FROM perfumes WHERE image_url IS NOT NULL").all();
+    expect(rows).toHaveLength(perfumesCatalog.filter((perfume) => perfume.image).length);
+    const fahrenheit = db.prepare("SELECT image_url FROM perfumes WHERE slug = 'dior-fahrenheit'").get() as {
+      image_url: string;
+    };
+    expect(fahrenheit.image_url).toBe("/perfumes/dior-fahrenheit.webp");
+  });
+
   it("stores every perfume layer and season", () => {
     expect(count("SELECT COUNT(*) AS c FROM perfume_notes WHERE position = 'top'")).toBeGreaterThan(0);
     expect(count("SELECT COUNT(*) AS c FROM perfume_notes WHERE position = 'heart'")).toBeGreaterThan(0);

@@ -1,4 +1,7 @@
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import perfumeImageCredits from "@/data/catalog/perfume-image-credits.json";
 import {
   getAllPerfumes,
   getAllPerfumeSlugs,
@@ -43,6 +46,31 @@ describe("perfume queries", () => {
       expect(perfume.description.length).toBeGreaterThan(40);
       // عکس اختیاری است؛ در نبود آن بلوک گرادیانی نمایش داده می‌شود
       if (perfume.image) expect(perfume.image.startsWith("/perfumes/")).toBe(true);
+    }
+  });
+
+  it("every referenced perfume image exists, is WebP and no asset is orphaned", () => {
+    const referenced = new Set<string>();
+    for (const perfume of getAllPerfumes()) {
+      if (!perfume.image) continue;
+      referenced.add(perfume.image);
+      expect(perfume.image, perfume.slug).toBe(`/perfumes/${perfume.slug}.webp`);
+      expect(existsSync(join(process.cwd(), "public", perfume.image)), perfume.slug).toBe(true);
+    }
+    for (const file of readdirSync(join(process.cwd(), "public", "perfumes"))) {
+      expect(referenced.has(`/perfumes/${file}`), file).toBe(true);
+      expect(file.endsWith(".webp"), file).toBe(true);
+    }
+  });
+
+  it("every perfume image credit points to a catalog perfume", () => {
+    for (const [slug, credit] of Object.entries(perfumeImageCredits)) {
+      const perfume = getPerfumeBySlug(slug);
+      expect(perfume, slug).toBeDefined();
+      expect(perfume?.image, slug).toBe(`/perfumes/${slug}.webp`);
+      expect(credit.author, slug).toBeTruthy();
+      expect(credit.license, slug).toBeTruthy();
+      expect(credit.source, slug).toMatch(/^https:\/\//);
     }
   });
 

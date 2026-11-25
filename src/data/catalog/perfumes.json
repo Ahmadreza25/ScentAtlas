@@ -57,7 +57,7 @@
     "seasons": ["fall", "winter"],
     "longevity": 8,
     "sillage": 8,
-    "image": "/perfumes/tom-ford-fucking-fabulous.jpg",
+    "image": "/perfumes/tom-ford-fucking-fabulous.webp",
     "featured": false
   },
   {
@@ -182,7 +182,7 @@
     "longevity": 8,
     "sillage": 8,
     "perfumer": "آن فیلیپو , دومینیک روپیون , الیویه پولژ",
-    "image": "/perfumes/lancome-la-vie-est-belle.jpg",
+    "image": "/perfumes/lancome-la-vie-est-belle.webp",
     "featured": true
   },
   {
@@ -202,7 +202,7 @@
     "seasons": ["fall", "winter"],
     "longevity": 8,
     "sillage": 8,
-    "image": "/perfumes/rabanne-one-million.jpg",
+    "image": "/perfumes/rabanne-one-million.webp",
     "featured": true
   },
   {
@@ -265,7 +265,7 @@
     "longevity": 6,
     "sillage": 6,
     "perfumer": "ژاک پولژ",
-    "image": "/perfumes/chanel-chance-tendre.jpg",
+    "image": "/perfumes/chanel-chance-tendre.webp",
     "featured": false
   },
   {
@@ -408,7 +408,7 @@
     "longevity": 8,
     "sillage": 8,
     "perfumer": "ژاک کاوالیه-بلترود",
-    "image": "/perfumes/louis-vuitton-nuit-de-feu.jpg",
+    "image": "/perfumes/louis-vuitton-nuit-de-feu.webp",
     "featured": false
   },
   {
@@ -589,6 +589,7 @@
     "longevity": 9,
     "sillage": 8,
     "perfumer": "ژان-لوئی سیوزاک",
+    "image": "/perfumes/dior-fahrenheit.webp",
     "featured": false
   },
   {
