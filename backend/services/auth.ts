@@ -4,7 +4,10 @@ import {
   createUser,
   findUserByEmail,
   findUserById,
+  findUserWithPasswordById,
   normalizeEmail,
+  updateUserName,
+  updateUserPasswordHash,
   updateUserRole,
 } from "../repositories/users";
 import { createSession, findUserBySessionToken } from "../repositories/sessions";
@@ -32,7 +35,8 @@ const KEY_LENGTH = 64;
 
 export class AuthError extends Error {
   constructor(
-    readonly code: "EMAIL_TAKEN" | "INVALID_CREDENTIALS",
+    readonly code:
+      "EMAIL_TAKEN" | "INVALID_CREDENTIALS" | "INVALID_PASSWORD" | "PASSWORD_UNCHANGED" | "USER_NOT_FOUND",
     message: string,
   ) {
     super(message);
@@ -141,4 +145,31 @@ export async function loginUser(input: { email: string; password: string }): Pro
 
 export function getUserBySessionToken(token: string): SessionUser | undefined {
   return findUserBySessionToken(token);
+}
+
+/** ویرایش نام نمایشی و برگرداندن شکل به‌روزشده کاربر */
+export function updateProfileName(userId: number, name: string): SessionUser {
+  updateUserName(userId, name);
+  const user = findUserById(userId);
+  if (!user) throw new AuthError("USER_NOT_FOUND", "حساب کاربری پیدا نشد");
+  return user;
+}
+
+/** تغییر رمز پس از بررسی رمز فعلی؛ رمز جدید باید متفاوت باشد */
+export async function changeUserPassword(input: {
+  userId: number;
+  currentPassword: string;
+  newPassword: string;
+}): Promise<void> {
+  const existing = findUserWithPasswordById(input.userId);
+  if (!existing) throw new AuthError("USER_NOT_FOUND", "حساب کاربری پیدا نشد");
+
+  const valid = await verifyPassword(input.currentPassword, existing.passwordHash);
+  if (!valid) throw new AuthError("INVALID_PASSWORD", "رمز عبور فعلی نادرست است");
+
+  if (await verifyPassword(input.newPassword, existing.passwordHash)) {
+    throw new AuthError("PASSWORD_UNCHANGED", "رمز جدید باید با رمز فعلی متفاوت باشد");
+  }
+
+  updateUserPasswordHash(input.userId, await hashPassword(input.newPassword));
 }

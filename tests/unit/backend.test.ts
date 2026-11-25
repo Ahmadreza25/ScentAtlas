@@ -6,16 +6,19 @@ import { getAllPerfumes } from "@backend/repositories/perfumes";
 import { createReview, getReviewSummary, listReviewsByPerfume } from "@backend/repositories/reviews";
 import { countSessions, deleteSession } from "@backend/repositories/sessions";
 import { createSubmission, listRecentSubmissions } from "@backend/repositories/submissions";
-import { findUserByEmail, listUsers } from "@backend/repositories/users";
+import { findUserByEmail, findUserById, listUsers } from "@backend/repositories/users";
 import {
   AuthError,
+  changeUserPassword,
   getUserBySessionToken,
   hashPassword,
   loginUser,
   registerUser,
   roleForEmail,
+  updateProfileName,
   verifyPassword,
 } from "@backend/services/auth";
+import { countUserSessions, deleteOtherUserSessions } from "@backend/repositories/sessions";
 
 const firstPerfumeSlug = () => getAllPerfumes()[0]!.slug;
 
@@ -124,6 +127,77 @@ describe("registration and login", () => {
     expect(getUserBySessionToken(token)?.id).toBe(user.id);
     deleteSession(token);
     expect(getUserBySessionToken(token)).toBeUndefined();
+  });
+});
+
+describe("account management", () => {
+  it("updates the display name", async () => {
+    const { user } = await registerUser({
+      name: "سارا",
+      email: "sara@example.com",
+      password: "secret-pass-123",
+    });
+
+    const updated = updateProfileName(user.id, "  سارا محمدی  ");
+    expect(updated.name).toBe("سارا محمدی");
+    expect(findUserById(user.id)?.name).toBe("سارا محمدی");
+  });
+
+  it("changes the password only after verifying the current one", async () => {
+    const { user } = await registerUser({
+      name: "سارا",
+      email: "sara@example.com",
+      password: "secret-pass-123",
+    });
+
+    await expect(
+      changeUserPassword({ userId: user.id, currentPassword: "wrong-pass", newPassword: "new-pass-456" }),
+    ).rejects.toMatchObject({ code: "INVALID_PASSWORD" });
+
+    await changeUserPassword({
+      userId: user.id,
+      currentPassword: "secret-pass-123",
+      newPassword: "new-pass-456",
+    });
+
+    await expect(loginUser({ email: "sara@example.com", password: "secret-pass-123" })).rejects.toMatchObject(
+      {
+        code: "INVALID_CREDENTIALS",
+      },
+    );
+    const { user: loggedIn } = await loginUser({ email: "sara@example.com", password: "new-pass-456" });
+    expect(loggedIn.id).toBe(user.id);
+  });
+
+  it("refuses to reuse the current password", async () => {
+    const { user } = await registerUser({
+      name: "سارا",
+      email: "sara@example.com",
+      password: "secret-pass-123",
+    });
+
+    await expect(
+      changeUserPassword({
+        userId: user.id,
+        currentPassword: "secret-pass-123",
+        newPassword: "secret-pass-123",
+      }),
+    ).rejects.toMatchObject({ code: "PASSWORD_UNCHANGED" });
+  });
+
+  it("revokes the other sessions and keeps the current one", async () => {
+    const { user, token: currentToken } = await registerUser({
+      name: "سارا",
+      email: "sara@example.com",
+      password: "secret-pass-123",
+    });
+    const { token: otherToken } = await loginUser({ email: "sara@example.com", password: "secret-pass-123" });
+
+    expect(countUserSessions(user.id)).toBe(2);
+    expect(deleteOtherUserSessions(user.id, currentToken)).toBe(1);
+    expect(countUserSessions(user.id)).toBe(1);
+    expect(getUserBySessionToken(currentToken)?.id).toBe(user.id);
+    expect(getUserBySessionToken(otherToken)).toBeUndefined();
   });
 });
 

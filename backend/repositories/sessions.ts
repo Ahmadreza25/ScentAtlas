@@ -50,6 +50,24 @@ export function deleteUserSessions(userId: number): void {
   getDb().prepare("DELETE FROM sessions WHERE user_id = ?").run(userId);
 }
 
+/** بستن همه نشست‌های کاربر به‌جز نشست جاری (توکن خام کوکی) */
+export function deleteOtherUserSessions(userId: number, currentToken: string): number {
+  const result = getDb()
+    .prepare("DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?")
+    .run(userId, hashToken(currentToken));
+  return Number(result.changes);
+}
+
+export function countUserSessions(userId: number): number {
+  return Number(
+    (
+      getDb()
+        .prepare("SELECT COUNT(*) AS c FROM sessions WHERE user_id = ? AND expires_at > ?")
+        .get(userId, Date.now()) as { c: number }
+    ).c,
+  );
+}
+
 export function countSessions(): number {
   return Number(
     (

@@ -107,6 +107,37 @@ test.describe("حساب کاربری", () => {
     await expect(page).toHaveURL(/\/login\?next=/);
     await expect(page.getByRole("heading", { level: 1, name: "ورود به حساب" })).toBeVisible();
   });
+
+  test("داشبورد حساب برای کاربر مهمان به ورود هدایت می‌شود", async ({ page }) => {
+    await page.goto("/account");
+    await expect(page).toHaveURL(/\/login\?next=(%2F|\/)account/);
+    await expect(page.getByRole("heading", { level: 1, name: "ورود به حساب" })).toBeVisible();
+  });
+
+  test("کاربر نام نمایشی‌اش را از داشبورد حساب ویرایش می‌کند", async ({ page }) => {
+    const stamp = Date.now();
+    const email = `account-${stamp}@example.com`;
+    const name = `کاربر ${stamp}`;
+    const updatedName = `کاربر ویرایش‌شده ${stamp}`;
+
+    await page.goto("/register");
+    await page.getByLabel("نام نمایشی").fill(name);
+    await page.getByLabel("ایمیل").fill(email);
+    await page.getByLabel("رمز عبور", { exact: true }).fill("secret-pass-123");
+    await page.getByLabel("تکرار رمز عبور").fill("secret-pass-123");
+    await page.getByRole("button", { name: "ساخت حساب" }).click();
+    await page.waitForURL("/", { timeout: 15_000 });
+
+    await page.goto("/account");
+    await expect(page.getByRole("heading", { level: 1, name: `سلام، ${name}` })).toBeVisible();
+
+    await page.getByLabel("نام نمایشی").fill(updatedName);
+    await page.getByRole("button", { name: "ذخیره تغییرات" }).click();
+
+    await expect(page.getByText("نام نمایشی به‌روز شد.")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: `سلام، ${updatedName}` })).toBeVisible();
+    await expect(page.getByRole("button", { name: `حساب کاربری ${updatedName}` })).toBeVisible();
+  });
 });
 
 test("عضویت در خبرنامه از فوتر ذخیره می‌شود", async ({ page }) => {

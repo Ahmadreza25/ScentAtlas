@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, LogOut, UserRound } from "lucide-react";
+import { LayoutDashboard, LogOut, Settings, UserRound } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { apiRequest } from "@/lib/api-client";
 import type { MeResponse, SessionUser } from "@/types/auth";
+import { USER_UPDATED_EVENT } from "../lib/events";
 
 /**
  * منوی کاربر در هدر.
@@ -21,15 +22,21 @@ export function UserMenu() {
 
   useEffect(() => {
     let active = true;
-    apiRequest<MeResponse>("/api/auth/me")
-      .then((response) => {
-        if (active) setUser(response.user);
-      })
-      .catch(() => {
-        if (active) setUser(null);
-      });
+    const loadUser = () => {
+      apiRequest<MeResponse>("/api/auth/me")
+        .then((response) => {
+          if (active) setUser(response.user);
+        })
+        .catch(() => {
+          if (active) setUser(null);
+        });
+    };
+
+    loadUser();
+    window.addEventListener(USER_UPDATED_EVENT, loadUser);
     return () => {
       active = false;
+      window.removeEventListener(USER_UPDATED_EVENT, loadUser);
     };
   }, [pathname]);
 
@@ -90,6 +97,13 @@ export function UserMenu() {
             </Link>
           </Button>
         ) : null}
+
+        <Button variant="outline" size="sm" className="w-full justify-start" asChild>
+          <Link href="/account">
+            <Settings aria-hidden />
+            حساب کاربری
+          </Link>
+        </Button>
 
         <Button variant="ghost" size="sm" className="w-full justify-start" onClick={logout}>
           <LogOut aria-hidden />
