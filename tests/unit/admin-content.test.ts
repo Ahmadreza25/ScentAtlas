@@ -117,12 +117,21 @@ describe("admin content workflow", () => {
       startsAt: "2999-01-01",
     });
 
+    const detail = createBanner({
+      title: "بنر صفحه عطر",
+      imageUrl: "/api/media/test.webp",
+      placement: "perfume-detail",
+    });
+
     const visible = listActiveBanners("home-top").map((banner) => banner.id);
     expect(visible).toContain(active.id);
     expect(visible).not.toContain(future.id);
+    expect(visible).not.toContain(detail.id);
+    expect(listActiveBanners("perfume-detail").map((banner) => banner.id)).toContain(detail.id);
 
     deleteBanner(active.id);
     deleteBanner(future.id);
+    deleteBanner(detail.id);
   });
 });
 

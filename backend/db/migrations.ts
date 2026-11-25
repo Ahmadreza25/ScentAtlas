@@ -224,6 +224,40 @@ const migrations: { version: number; sql: string }[] = [
       );
     `,
   },
+  {
+    version: 5,
+    // CHECK placement قابل ALTER نیست؛ جدول با فهرست کامل جایگاه‌ها بازسازی می‌شود
+    sql: `
+      CREATE TABLE banners_new (
+        id INTEGER PRIMARY KEY,
+        title TEXT NOT NULL,
+        image_url TEXT NOT NULL,
+        link_url TEXT,
+        placement TEXT NOT NULL DEFAULT 'home-top' CHECK (placement IN (
+          'home-top',
+          'home-middle',
+          'perfumes-top',
+          'perfume-detail',
+          'articles-top',
+          'article-detail'
+        )),
+        starts_at TEXT,
+        ends_at TEXT,
+        active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1)),
+        sort_order INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+
+      INSERT INTO banners_new (id, title, image_url, link_url, placement, starts_at, ends_at, active, sort_order, created_at)
+      SELECT id, title, image_url, link_url, placement, starts_at, ends_at, active, sort_order, created_at
+      FROM banners;
+
+      DROP TABLE banners;
+      ALTER TABLE banners_new RENAME TO banners;
+
+      CREATE INDEX idx_banners_placement ON banners (placement, active, sort_order);
+    `,
+  },
 ];
 
 export function migrate(db: DatabaseSync) {

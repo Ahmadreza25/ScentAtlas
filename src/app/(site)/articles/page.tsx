@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BannerSlot } from "@/components/banners/banner-slot";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatDateTime, toFaDigits } from "@/lib/format";
@@ -23,6 +24,8 @@ export default function ArticlesPage() {
           {toFaDigits(articles.length)} مقاله درباره شناخت عطر، نت‌ها و انتخاب رایحه؛ نوشته‌شده در پنل مدیریت سایت.
         </p>
       </header>
+
+      <BannerSlot placement="articles-top" className="mb-10" />
 
       {articles.length === 0 ? (
         <p className="text-muted-foreground rounded-2xl border border-dashed p-12 text-center">

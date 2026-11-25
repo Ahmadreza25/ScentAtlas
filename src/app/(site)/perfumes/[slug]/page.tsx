@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Heart, Layers, Sparkles } from "lucide-react";
+import { BannerSlot } from "@/components/banners/banner-slot";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   Breadcrumb,
@@ -247,6 +248,8 @@ export default async function PerfumePage({ params }: PageProps) {
       </div>
 
       <PerfumeReviews perfumeSlug={perfume.slug} perfumeName={perfume.name} />
+
+      <BannerSlot placement="perfume-detail" className="mt-10" />
 
       {related.length > 0 ? (
         <section className="mt-14" aria-label="عطرهای مشابه">

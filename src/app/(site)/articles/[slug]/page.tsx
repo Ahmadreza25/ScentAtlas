@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BannerSlot } from "@/components/banners/banner-slot";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   Breadcrumb,
@@ -112,6 +113,8 @@ export default async function ArticlePage({ params }: PageProps) {
           </p>
         ))}
       </div>
+
+      <BannerSlot placement="article-detail" className="mt-10" />
     </article>
   );
 }
