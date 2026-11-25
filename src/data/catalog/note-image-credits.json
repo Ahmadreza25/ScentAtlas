@@ -1,0 +1,1274 @@
+{
+  "cotton-candy": {
+    "author": "No machine-readable author provided. Carioca assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cotton_candy_brazil.jpg"
+  },
+  "aldehyde": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "plum": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plums_African_Rose_-_whole,_halved_and_slice.jpg"
+  },
+  "prune": {
+    "author": "Emőke Dénes",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosales_-_Dried_Prunus_domestica_d.jpg"
+  },
+  "ambrettolide": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "ambroxan": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "amberwood": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "pineapple": {
+    "author": "Suniltg at Malayalam Wikipedia",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E0%B4%95%E0%B5%88%E0%B4%A4%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%95%E0%B5%8D%E0%B4%95.jpg"
+  },
+  "angelica": {
+    "author": "Robert Flogaus-Faust",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Angelica_archangelica_2_RF.jpg"
+  },
+  "thyme": {
+    "author": "Evan-Amos",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Thyme-Bundle.jpg"
+  },
+  "spices": {
+    "author": "Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mixed_spices_01_Pengo.jpg"
+  },
+  "orchid": {
+    "author": "Rohit Naniwadekar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plant_Orchid_Cymbidium_aloifolium_P1110661_05_-_cropped.jpg"
+  },
+  "black-orchid": {
+    "author": "Cristian V.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Phalaenopsis_Orchid_Flower.jpg"
+  },
+  "lavender": {
+    "author": "User:Fir0002",
+    "license": "GFDL 1.2",
+    "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+    "source": "https://commons.wikimedia.org/wiki/File:Single_lavender_flower02.jpg"
+  },
+  "elemi": {
+    "author": "Zinnmann",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Deutsches_Apothekenmuseum_-_Elemi.jpg"
+  },
+  "pomegranate": {
+    "author": "Augustus Binu : flickr",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_Juice_(2019).jpg"
+  },
+  "mango": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"
+  },
+  "green-mango": {
+    "author": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:GREEN_MANGO_(4).jpg"
+  },
+  "fig": {
+    "author": "Stefan Thiesen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ripe_fig_fruit_on_tree_(Ficus_Carica)_in_Southern_France.JPG"
+  },
+  "black-currant": {
+    "author": "Jerzy Opioła",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ribes_nigrum_a1.JPG"
+  },
+  "anise": {
+    "author": "User:Ben_pcc .",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:AniseSeeds.jpg"
+  },
+  "ozone": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "iso-e-super": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "almond": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg"
+  },
+  "bitter-almond": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg"
+  },
+  "lemon-balm": {
+    "author": "Amitchell125",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lemon_balm_plant.jpg"
+  },
+  "star-anise": {
+    "author": "Jebulon",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Star_aniseed.jpg"
+  },
+  "balsam-of-peru": {
+    "author": "Maša Sinreih in Valentina Vivod",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Balsamum_peruvianum1.JPG"
+  },
+  "balsam-of-tolu": {
+    "author": "Maša Sinreih in Valentina Vivod",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Balsamum_tolutanum1.JPG"
+  },
+  "bamboo": {
+    "author": "Kamakura",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bamboo_forest.jpg"
+  },
+  "fig-leaf": {
+    "author": "Liné1",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ficus_carica_leaf_01_by_Line1.jpg"
+  },
+  "violet-leaf": {
+    "author": "Fritz Geller-Grimm",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Viola_odorata_fg01.JPG"
+  },
+  "bay-leaf": {
+    "author": "Miansari66",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Bay_Leaves.JPG"
+  },
+  "birch-leaf": {
+    "author": "Willow",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Betula_pendula_001.jpg"
+  },
+  "pine-leaf": {
+    "author": "Vlad & Marina Butsky on Flickr",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pinus_jeffreyi_at_Lassen_Volcanic_National_Park.jpg"
+  },
+  "tomato-leaf": {
+    "author": "Softeis",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"
+  },
+  "blueberry": {
+    "author": "The original Uploader was Oven Fresh at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Blueberries.jpg"
+  },
+  "benzoin": {
+    "author": "Wibowo Djatmiko ( Wie146 )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kemenyan_110112-11054_tdp.jpg"
+  },
+  "violet": {
+    "author": "Jörg Hempel",
+    "license": "CC BY-SA 2.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Viola_reichenbachiana_LC0128.jpg"
+  },
+  "quince": {
+    "author": "Golf Bravo",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Quince-israel.jpg"
+  },
+  "petitgrain": {
+    "author": "A. Barra",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Citrus_aurantium.jpg"
+  },
+  "biscuit": {
+    "author": "GOLDIEM J",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Bourbon_and_Custard_Cream.jpeg"
+  },
+  "papaya": {
+    "author": "Maksym Kozlenko",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Papaya_cut_half.jpg"
+  },
+  "paprika": {
+    "author": "Marcosgarrido88",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Piment%C3%B3n_Tap_de_Cort%C3%AD_(cropped).jpg"
+  },
+  "papyrus": {
+    "author": "Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Papyrus.jpg"
+  },
+  "patchouli": {
+    "author": "No machine-readable author provided. Valérie75 assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pogostemon_cablin_001.jpg"
+  },
+  "praline": {
+    "author": "Marek Ślusarczyk ( Tupungato ) Photo portfolio",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:013_Austrian_chocolates_in_Vienna_-_assorted_fancy_chocolate_pralines.jpg"
+  },
+  "orange": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg"
+  },
+  "bitter-orange": {
+    "author": "A. Barra",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Citrus_aurantium.jpg"
+  },
+  "blood-orange": {
+    "author": "Silentcynic",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BloodOrange.jpg"
+  },
+  "pistachio": {
+    "author": "THOR",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pistachio_vera.jpg"
+  },
+  "pomelo": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pomelo_fruit.jpg"
+  },
+  "oregano": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Origanum_vulgare_-_harilik_pune.jpg"
+  },
+  "toffee": {
+    "author": "Stratford490",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thorntonstoffee.jpg"
+  },
+  "tangelo": {
+    "author": "Amada44",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Minneola_fruit_3.jpg"
+  },
+  "truffle": {
+    "author": "moi-même",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Truffe_noire_du_P%C3%A9rigord.jpg"
+  },
+  "tarragon": {
+    "author": "Joanna Boisse",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Artemisia_dracunculus_2997_6393.jpg"
+  },
+  "bergamot": {
+    "author": "Jacopo Werther",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bergamot_orange_cross_section.jpg"
+  },
+  "raspberry": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Raspberries_(Rubus_idaeus).jpg"
+  },
+  "tobacco": {
+    "author": "Pollinator",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Ripe_tobacco_leaf_3037.JPG"
+  },
+  "strawberry": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg"
+  },
+  "red-algae": {
+    "author": "Peter Southwood",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_seaweeds_at_Middelmas_P2199309.JPG"
+  },
+  "nutmeg": {
+    "author": "Herusutimbul",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Biji_Pala_Bubuk.jpg"
+  },
+  "suede": {
+    "author": "Minnesota Historical Society",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Suede_and_mink_trimmed_shoes.jpg"
+  },
+  "tea": {
+    "author": "Patrick Kolencherry",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ceylon_black_tea_leaves.jpg"
+  },
+  "green-tea": {
+    "author": "예향",
+    "license": "CC BY 2.0 kr",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Dried_jakseol_green_tea_leaves.jpg"
+  },
+  "leather": {
+    "author": "Gaz Davidson (user:bitplane)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:LeatherTexture.jpg"
+  },
+  "green-grass": {
+    "author": "Thomas Wolf ( Der Wolf im Wald )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Junges_Gras.jpg"
+  },
+  "wood": {
+    "author": "Martin Vorel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dry_wood_texture.jpg"
+  },
+  "ebony": {
+    "author": "OboeCrack",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%C3%89bano.jpg"
+  },
+  "oak-wood": {
+    "author": "Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Quercus_robur.jpg"
+  },
+  "plane-wood": {
+    "author": "Lokal_Profil",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Platanus_orientalis_fruits,_Thasos.jpg"
+  },
+  "rosewood": {
+    "author": "Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Rio-Palisander,_dunkel_Holz.JPG"
+  },
+  "blonde-woods": {
+    "author": "Georges Grondin",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Light_wood_texture.jpg"
+  },
+  "olive-wood": {
+    "author": "en:User:Nickfraser",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Olivesfromjordan.jpg"
+  },
+  "teak": {
+    "author": "Forest & Kim Starr",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Starr_010304-0485_Tectona_grandis.jpg"
+  },
+  "cedarwood": {
+    "author": "Yhabbouche at en.wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:View_from_the_Barouk_Forest_1.JPG"
+  },
+  "cypress": {
+    "author": "Chneophytou",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cypress_Halefka.JPG"
+  },
+  "charred-wood": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "sandalwood": {
+    "author": "Kowloonese",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Sandalwood.jpg"
+  },
+  "pine-wood": {
+    "author": "Vlad & Marina Butsky on Flickr",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pinus_jeffreyi_at_Lassen_Volcanic_National_Park.jpg"
+  },
+  "cashmere-wood": {
+    "author": "Deavmi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wood_Texture_2.jpg"
+  },
+  "guaiac-wood": {
+    "author": "Forest & Kim Starr",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Starr_070727-7629_Guaiacum_officinale.jpg"
+  },
+  "mahogany": {
+    "author": "G-Lignum",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Genuine_Mahogany_veneer_with_ripple_marks.jpg"
+  },
+  "cream": {
+    "author": "jeffreyw",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:01_Mmm..._Apple_Crisp_with_Whipped_Cream.jpg"
+  },
+  "hibiscus": {
+    "author": "Muhammad Mahdi Karim",
+    "license": "GFDL 1.2",
+    "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+    "source": "https://commons.wikimedia.org/wiki/File:Hibiscus_flower_TZ.jpg"
+  },
+  "melon": {
+    "author": "Atomicbre at English Wikipedia",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cantaloupe_and_canary_melon.jpg"
+  },
+  "oakmoss": {
+    "author": "Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lichen_foliac%C3%A92..JPG"
+  },
+  "tree-moss": {
+    "author": "Björn S...",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tree_Moss_-_Pseudevernia_furfuracea_(44296988541).jpg"
+  },
+  "cucumber": {
+    "author": "Stephen Ausmus, USDA ARS",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg"
+  },
+  "cinnamon": {
+    "author": "Simon A. Eugster",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cinnamomum_verum_spices.jpg"
+  },
+  "tonka-bean": {
+    "author": "Mecredis / Fred Benenson",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tonka_Beans.jpg"
+  },
+  "chrysanthemum": {
+    "author": "WXchaser",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chrysanthemumclose.jpg"
+  },
+  "fennel": {
+    "author": "Jeffery Martin",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Stack_of_fennel.jpg"
+  },
+  "rum": {
+    "author": "My Aching Head",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rum_Manhattan_cocktail_with_Maraschino_caviar.jpg"
+  },
+  "rosemary": {
+    "author": "Margalob",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosemary_in_bloom.JPG"
+  },
+  "basil": {
+    "author": "Photo by David J. Stang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_8zz.jpg"
+  },
+  "rhubarb": {
+    "author": "Cory Doctorow from London, UK",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhubarb_in_Borough_Market.jpg"
+  },
+  "hawthorn": {
+    "author": "Bob Harvey",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hawthorn_berries_-_geograph.org.uk_-_5592016.jpg"
+  },
+  "apricot": {
+    "author": "Fir0002",
+    "license": "GFDL 1.2",
+    "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+    "source": "https://commons.wikimedia.org/wiki/File:Apricot_and_cross_section.jpg"
+  },
+  "turmeric": {
+    "author": "SKsiddhartthan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Turmeric_inflorescence.jpg"
+  },
+  "saffron": {
+    "author": "Shaharbano",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Saffron_-_premium_spice.jpg"
+  },
+  "orris": {
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iris_sanguinea_cultivar,_Wakehurst_Place,_UK_-_Diliff.jpg"
+  },
+  "ginger": {
+    "author": "Friday musa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fresh_ginger_rhizome_01.jpg"
+  },
+  "lily-of-the-valley": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Convallaria_majalis_inflorescence_-_Keila.jpg"
+  },
+  "cumin": {
+    "author": "Sugeesh",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumin_Seeds.jpg"
+  },
+  "caraway": {
+    "author": "Me .",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:CarawaySeeds.jpg"
+  },
+  "juniper": {
+    "author": "Chris Light",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Juniper_berries_1776.jpg"
+  },
+  "sumac": {
+    "author": "Oneconscious at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SumacFruit.JPG"
+  },
+  "hyacinth": {
+    "author": "The wub",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hyacinth_-_Anglesey_Abbey.jpg"
+  },
+  "sandarac": {
+    "author": "Just plain Bill",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sandarac_tears.jpg"
+  },
+  "lily": {
+    "author": "Stan Shebs",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lilium_candidum_1.jpg"
+  },
+  "apple": {
+    "author": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Sigma 150mm f/2.8",
+    "license": "GFDL 1.2",
+    "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+    "source": "https://commons.wikimedia.org/wiki/File:Pink_lady_and_cross_section.jpg"
+  },
+  "civet": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "sugar": {
+    "author": "Romain Behar",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Sucre_blanc_cassonade_complet_rapadura.jpg"
+  },
+  "brown-sugar": {
+    "author": "The original uploader was Genesis12 at English Wikipedia .",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Brown_sugar_crystals.JPG"
+  },
+  "chocolate": {
+    "author": "Lynnereal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Three_Bars_(1).jpg"
+  },
+  "dark-chocolate": {
+    "author": "Mx. Granger",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_2.jpg"
+  },
+  "orange-blossom": {
+    "author": "Alexander Hardin",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Orange_Blossom.JPG"
+  },
+  "rangoon-creeper": {
+    "author": "Prenn",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Combretum_indicum_01.JPG"
+  },
+  "olive-blossom": {
+    "author": "en:User:Nickfraser",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Olivesfromjordan.jpg"
+  },
+  "apple-blossom": {
+    "author": "George Chernilevsky",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple-tree_blossoms_2017_G3.jpg"
+  },
+  "cherry-blossom": {
+    "author": "TANAKA Juuyoh (田中十洋)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sakura_and_Moss_Pink_-_%E6%A1%9C(%E3%81%95%E3%81%8F%E3%82%89)%E3%81%A8%E8%8A%9D%E6%A1%9C(%E3%81%97%E3%81%B0%E3%81%96%E3%81%8F%E3%82%89).jpg"
+  },
+  "lemon-blossom": {
+    "author": "Elena Chochkova",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:P1030323.JPG"
+  },
+  "geranium": {
+    "author": "Andrew massyn",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pelargonium_cucullatum_Contour_Path_Rhodes_Mem.JPG"
+  },
+  "fenugreek": {
+    "author": "Sanjay Acharya",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Fenugreek_seeds.jpg"
+  },
+  "fig-sap": {
+    "author": "Matthew T Rader",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fig_Tree_leaves_(Ficus_carica).jpg"
+  },
+  "licorice": {
+    "author": "Erin Silversmith",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Glycyrrhiza_glabra_(Pile_of_Spanish_wood_chips).jpg"
+  },
+  "fir-resin": {
+    "author": "S. Rae from Scotland, UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Resin_drop_-_Grand_Fir_-_Flickr_-_S._Rae.jpg"
+  },
+  "osmanthus": {
+    "author": "Kurt Stüber [1]",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Osmanthus_heterophyllus1.jpg"
+  },
+  "honey": {
+    "author": "Scott Bauer, USDA ARS",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg"
+  },
+  "lemongrass": {
+    "author": "Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:YosriNov04Pokok_Serai.JPG"
+  },
+  "oud": {
+    "author": "Hafizmuar at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Agarwood.jpg"
+  },
+  "freesia": {
+    "author": "The original uploader was Jeantosti at English Wikipedia .",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Freesia.jpg"
+  },
+  "pepper": {
+    "author": "Xitop753",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_Peppercorns.jpg"
+  },
+  "white-pepper": {
+    "author": "Miansari66",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Four_colors_of_peppercorn.jpg"
+  },
+  "black-pepper": {
+    "author": "Jonathunder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BlackPeppercorns.JPG"
+  },
+  "pink-pepper": {
+    "author": "John Phelan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pink_Peppercorns,_Penzeys_Spices,_Arlington_Heights_MA.jpg"
+  },
+  "chili-pepper": {
+    "author": "Takeaway",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Madame_Jeanette_and_other_chillies.jpg"
+  },
+  "hazelnut": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hazelnuts_(Corylus_avellana)_-_whole_with_kernels_(cropped2).jpg"
+  },
+  "coffee": {
+    "author": "MarkSweep",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg"
+  },
+  "caramel": {
+    "author": "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Caramel-2.jpg"
+  },
+  "castoreum": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "cassia": {
+    "author": "trophygeek from San Francisco",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cassia_bark_-_(2).jpg"
+  },
+  "cashmeran": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "cocoa": {
+    "author": "Photo by Medicaster .",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Cocoa_Pods.JPG"
+  },
+  "kumquat": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kumquat_from_Spain.jpg"
+  },
+  "cranberry": {
+    "author": "Photo by Keith Weller",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Cranberry_bog.jpg"
+  },
+  "butter": {
+    "author": "Matěj Baťha",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%C5%A0v%C3%A9dsk%C3%BD_kol%C3%A1%C4%8D_naruby_904_(cropped).JPG"
+  },
+  "raisin": {
+    "author": "Paweł Kuźniar ( Jojo_1 , Jojo )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Raisins_01.jpg"
+  },
+  "frankincense": {
+    "author": "snotch",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Frankincense_2005-12-31.jpg"
+  },
+  "amber": {
+    "author": "Anders L. Damgaard - www.amber-inclusions.dk - Baltic-amber-beetle",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amber2.jpg"
+  },
+  "kaffir-lime": {
+    "author": "Robyn Jay from Sydney, Australia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Citrus_hystrix_fruit.jpg"
+  },
+  "gardenia": {
+    "author": "Queerbubbles",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gardeniaflower.jpg"
+  },
+  "galaxolide": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "galbanum": {
+    "author": "Maša Sinreih in Valentina Vivod",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Galbanum1.JPG"
+  },
+  "walnut": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Walnuts_-_whole_and_open_with_halved_kernel.jpg"
+  },
+  "grapefruit": {
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grapefruits_-_whole-halved-segments.jpg"
+  },
+  "coriander": {
+    "author": "Amada44",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coriander_seeds.jpg"
+  },
+  "rose": {
+    "author": "Stan Shebs",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosa_rubiginosa_1.jpg"
+  },
+  "peony": {
+    "author": "Taken by Fanghong",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:PaeoniaSuffruticosa7.jpg"
+  },
+  "damask-rose": {
+    "author": "Mostafameraji",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B1%D8%A7%D8%B3%D9%85_%DA%AF%D9%84%D8%A7%D8%A8%DA%AF%DB%8C%D8%B1%DB%8C_%D8%AF%D8%B1_%D9%82%D9%85%D8%B5%D8%B1_%DA%A9%D8%A7%D8%B4%D8%A7%D9%86_Golabgiri_(%22making_Rosewater%22)_-_Ghamsar-_Kashan-_Iran_19.jpg"
+  },
+  "tuberose": {
+    "author": "SKsiddhartthan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tuberose_flower.jpg"
+  },
+  "lotus": {
+    "author": "T.Voekler",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sacred_lotus_Nelumbo_nucifera.jpg"
+  },
+  "jasmine": {
+    "author": "Jim Evans",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Common_Jasmine.jpg"
+  },
+  "pear": {
+    "author": "Keith Weller",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Pears.jpg"
+  },
+  "cherry": {
+    "author": "spurekar",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cherry_season_(48216568227).jpg"
+  },
+  "labdanum": {
+    "author": "Aroma2",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Labdanum_fest.jpg"
+  },
+  "lychee": {
+    "author": "B.navez",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Litchi_chinensis_fruits.JPG"
+  },
+  "cherry-liqueur": {
+    "author": "El Mono Español",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Christmas_Cherry_Bounce.jpg"
+  },
+  "lilac": {
+    "author": "Jjron",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lilac_Flower%26Leaves,_SC,_Vic,_13.10.2007.jpg"
+  },
+  "lemon": {
+    "author": "Elena Chochkova",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:P1030323.JPG"
+  },
+  "lime": {
+    "author": "Prosthetic Head",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lime_Blossom.jpg"
+  },
+  "matcha": {
+    "author": "Evanhoever",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Matcha_Scoop.jpg"
+  },
+  "marshmallow": {
+    "author": "John Morgan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:White_Marshmallows.jpg"
+  },
+  "magnolia": {
+    "author": "William (Ned) Friedman",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Magnolia_sieboldii_flower_1.jpg"
+  },
+  "myrrh": {
+    "author": "derivative work: Photohound ( talk ) IncenseWikiVers.jpg : Transferred from en.wikipedia to Commons by Trengarasu using CommonsHelper . The original uploader was Sjschen at English Wikipedia .",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Commiphora-myrrha-resin-myrrh.jpg"
+  },
+  "sage": {
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(MHNT)_Salvia_officinalis_flowers.jpg"
+  },
+  "musk": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "white-musk": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "banana": {
+    "author": "TimothyPilgrim",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bananavarieties.jpg"
+  },
+  "clove": {
+    "author": "Miansari66",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Cloves_whole.JPG"
+  },
+  "dried-fruits": {
+    "author": "Gilabrand ( talk )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DriedfruitS.jpg"
+  },
+  "mandarin": {
+    "author": "4028mdk09",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Citrus_reticulata_April_2013_Nordbaden.JPG"
+  },
+  "powdery-notes": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "earthy-notes": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "smoke": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "soapy-notes": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "ambergris": {
+    "author": "Wmpearl",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Ambergris,_Skagway_Museum.JPG"
+  },
+  "metallic-notes": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "coconut": {
+    "author": "Amuzujoe",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coconut_fruit.jpg"
+  },
+  "marine-notes": {
+    "author": "Alvesgaspar ( talk )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Waves_July_2009-1.jpg"
+  },
+  "green-notes": {
+    "author": "Krzysztof P. Jasiutowicz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lisc_lipy.jpg"
+  },
+  "mineral-notes": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "narcissus": {
+    "author": "Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Narcissus_poeticus_subsp._radiiflorus.1658.jpg"
+  },
+  "neroli": {
+    "author": "Zeynel Cebeci",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Turun%C3%A7_-_Citrus_aurantium_01.JPG"
+  },
+  "mint": {
+    "author": "C T Johansson",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mentha_spicata-IMG_6186.jpg"
+  },
+  "peppermint": {
+    "author": "Own work",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pfefferminze_natur_peppermint.jpg"
+  },
+  "spearmint": {
+    "author": "Simon Eugster -- Simon 13:07, 2 July 2006 (UTC)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Minze.jpg"
+  },
+  "sea-salt": {
+    "author": "Klára Nováková (Altáriel)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crystals_of_the_salt,_Dead_sea.jpg"
+  },
+  "nougat": {
+    "author": "Lofo7",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plus_gros_nougat_du_monde.jpg"
+  },
+  "vanilla": {
+    "author": "Axel Steenberg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vanilla_Beans.jpg"
+  },
+  "vetiver": {
+    "author": "Copyright © 2005 David Monniaux",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Vetiveria_zizanoides_dsc07810.jpg"
+  },
+  "hedione": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "cardamom": {
+    "author": "Silar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:02017_0119_Kardamom,_Winter_in_den_Beskiden.jpg"
+  },
+  "peach": {
+    "author": "Jack Dykinga, USDA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Autumn_Red_peaches.jpg"
+  },
+  "heliotrope": {
+    "author": "Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Heliotropium_peruvianum.jpg"
+  },
+  "carrot": {
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg"
+  },
+  "sambac-jasmine": {
+    "author": "Habib M'henni",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arabian_jasmin,_Tunisia_2010.jpg"
+  },
+  "yerba-mate": {
+    "author": "ChimaAddicted",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Erva_mate_chimarrao_in_big_cuia.jpg"
+  },
+  "ylang-ylang": {
+    "author": "Vinayaraj",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cananga_odorata_01.JPG"
+  },
+  "yuzu": {
+    "author": "Nikita from Russian Federation",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yuzu_oranges_(6459456959).jpg"
+  }
+}

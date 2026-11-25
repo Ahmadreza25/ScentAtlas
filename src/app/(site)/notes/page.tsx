@@ -120,6 +120,12 @@ export default function NotesPage() {
               </div>
             ))}
         </div>
+        <p className="text-muted-foreground mt-8 text-sm leading-7">
+          تصاویر واقعی این کتابخانه از ویکی‌مدیا گرفته شده‌اند.{" "}
+          <Link href="/notes/image-credits" className="hover:text-primary underline underline-offset-4">
+            منابع و مجوز تصاویر
+          </Link>
+        </p>
       </section>
     </div>
   );

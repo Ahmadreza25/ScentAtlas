@@ -17,7 +17,7 @@ export function NoteCard({ note }: { note: Note }) {
             alt={`نت ${note.name}`}
             width={128}
             height={128}
-            className="size-full rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="size-full scale-[1.12] rounded-full object-cover transition-transform duration-300 group-hover:scale-[1.18]"
           />
         ) : (
           <span className="text-primary text-4xl font-black">{note.name.charAt(0)}</span>

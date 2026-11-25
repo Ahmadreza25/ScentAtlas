@@ -43,6 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `نت ${note.name} — ${note.englishName}`,
       description,
       type: "article",
+      images: note.image ? [{ url: note.image, alt: `نت ${note.name}` }] : undefined,
     },
   };
 }
@@ -62,6 +63,7 @@ export default async function NotePage({ params }: PageProps) {
     description: note.description,
     inLanguage: "fa-IR",
     author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    image: note.image ? `${siteConfig.url}${note.image}` : undefined,
     mainEntityOfPage: `${siteConfig.url}/notes/${note.slug}`,
   };
 
@@ -92,14 +94,14 @@ export default async function NotePage({ params }: PageProps) {
       {/* هدر نت: عکس در سمت راست، مشخصات در سمت چپ */}
       <div className="overflow-hidden rounded-3xl border">
         <div className="grid md:grid-cols-2">
-          <div className="relative flex items-center justify-center overflow-hidden bg-white">
+          <div className="relative aspect-square overflow-hidden bg-[#f4eee5]">
             {note.image ? (
               <Image
                 src={note.image}
                 alt={`نت ${note.name}`}
                 fill
                 sizes="(max-width: 768px) 100vw, 600px"
-                className="object-contain p-8"
+                className="object-cover"
               />
             ) : (
               <div className="from-visual-from to-visual-to absolute inset-0 flex items-center justify-center bg-linear-to-br">

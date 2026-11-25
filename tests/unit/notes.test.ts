@@ -1,4 +1,7 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import credits from "@/data/catalog/note-image-credits.json";
 import { getNotes } from "@/modules/notes/lib/queries";
 import { getAllPerfumes, getPerfumesByNote } from "@/modules/perfumes/lib/queries";
 
@@ -16,11 +19,23 @@ describe("notes data", () => {
     }
   });
 
-  it("notes with images point to public/notes paths", () => {
-    const withImage = getNotes().filter((note) => note.image);
-    expect(withImage.length).toBeGreaterThan(0);
-    for (const note of withImage) {
-      expect(note.image?.startsWith("/notes/")).toBe(true);
+  it("every note has a local WebP image", () => {
+    for (const note of getNotes()) {
+      expect(note.image, note.slug).toBe(`/notes/${note.slug}.webp`);
+      expect(existsSync(join(process.cwd(), "public", note.image ?? "")), note.slug).toBe(true);
+    }
+  });
+
+  it("every photo has a Wikimedia credit and graphics are marked as ours", () => {
+    const creditMap = credits as Record<string, { source: string; license: string }>;
+    for (const note of getNotes()) {
+      const credit = creditMap[note.slug];
+      expect(credit, note.slug).toBeDefined();
+      if (credit.source) {
+        expect(credit.license, note.slug).not.toBe("See source");
+      } else {
+        expect(credit.license, note.slug).toBe("Scent Atlas template");
+      }
     }
   });
 

@@ -13,7 +13,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "db:reset": "node scripts/db/reset.mjs"
+    "db:reset": "node scripts/db/reset.mjs",
+    "notes:images": "node scripts/notes/fetch-images.mjs",
+    "notes:images:attach": "node scripts/notes/attach-images.mjs",
+    "notes:images:credits": "node scripts/notes/refresh-credits.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.8",
@@ -47,6 +50,7 @@
     "jsdom": "^31.0.1",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.5",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.1"

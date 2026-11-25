@@ -75,6 +75,14 @@ describe("catalog seed", () => {
     expect(count("SELECT COUNT(*) AS c FROM brands")).toBeGreaterThan(0);
   });
 
+  it("stores the image path for every editorial note", () => {
+    const rows = db.prepare("SELECT slug, image_url FROM notes WHERE slug IS NOT NULL").all();
+    expect(rows).toHaveLength(notesCatalog.length);
+    for (const row of rows) {
+      expect(row.image_url, String(row.slug)).toBe(`/notes/${row.slug}.webp`);
+    }
+  });
+
   it("stores every perfume layer and season", () => {
     expect(count("SELECT COUNT(*) AS c FROM perfume_notes WHERE position = 'top'")).toBeGreaterThan(0);
     expect(count("SELECT COUNT(*) AS c FROM perfume_notes WHERE position = 'heart'")).toBeGreaterThan(0);
