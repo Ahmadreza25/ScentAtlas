@@ -368,9 +368,17 @@ export function PerfumeEditor({ mode, initial, media }: PerfumeEditorProps) {
           </Field>
           <MediaPicker media={media} onPick={(url) => setValue("image", url, { shouldDirty: true })} />
           {image ? (
-            <p className="text-muted-foreground text-xs" dir="ltr">
-              {image}
-            </p>
+            <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={image}
+                alt="پیش‌نمایش تصویر عطر"
+                className="size-16 shrink-0 rounded-lg border object-cover"
+              />
+              <p className="text-muted-foreground truncate text-xs" dir="ltr">
+                {image}
+              </p>
+            </div>
           ) : null}
 
           <div className="grid gap-4 sm:grid-cols-2">

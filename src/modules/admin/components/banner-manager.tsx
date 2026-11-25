@@ -153,6 +153,14 @@ export function BannerManager({ items, media }: { items: Banner[]; media: MediaO
               <Input id="banner-image" dir="ltr" className="text-start" {...register("imageUrl")} />
               {errors.imageUrl ? <p className="text-destructive text-xs">{errors.imageUrl.message}</p> : null}
               <MediaPicker media={media} onPick={(url) => setValue("imageUrl", url, { shouldDirty: true })} />
+              {imageUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={imageUrl}
+                  alt="پیش‌نمایش بنر"
+                  className="h-24 w-full rounded-xl border object-cover"
+                />
+              ) : null}
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
