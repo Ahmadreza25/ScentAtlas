@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Save, Trash2 } from "lucide-react";
+import { ExternalLink, Save, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -58,6 +59,11 @@ function BrandRowItem({ brand }: { brand: BrandRow }) {
       />
       <div className="flex items-center gap-1.5">
         <span className="text-muted-foreground text-xs tabular-nums">{toFaDigits(brand.perfumes)} عطر</span>
+        <Button size="icon-xs" variant="ghost" asChild>
+          <Link href={`/brands/${brand.slug}`} target="_blank" aria-label={`صفحه برند ${brand.name}`}>
+            <ExternalLink aria-hidden />
+          </Link>
+        </Button>
         {dirty ? (
           <Button type="button" size="xs" disabled={pending !== null} onClick={() => void save()}>
             <Save aria-hidden />

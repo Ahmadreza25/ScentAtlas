@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowLeft, FileText, Images, Megaphone, SprayCan } from "lucide-react";
+import { ArrowLeft, Images, Megaphone, SprayCan, Store } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,9 +10,9 @@ import { AdminSkeleton } from "@/modules/admin/components/admin-skeleton";
 import { WorkflowStrip } from "@/modules/admin/components/workflow-strip";
 import { requireAdminPage } from "@/modules/admin/lib/page-guard";
 import { countPerfumesByStatus } from "@backend/repositories/admin-perfumes";
-import { countArticles } from "@backend/repositories/articles";
 import { countBanners } from "@backend/repositories/banners";
 import { countMedia } from "@backend/repositories/media";
+import { countBrands } from "@backend/repositories/taxonomy";
 import { toFaDigits } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ export default async function AdminPage() {
 async function Content() {
 
   const perfumes = countPerfumesByStatus();
-  const articles = countArticles();
+  const brands = countBrands();
   const banners = countBanners();
   const mediaCount = countMedia();
 
@@ -46,11 +46,11 @@ async function Content() {
       icon: SprayCan,
     },
     {
-      label: "مقالات",
-      value: `${toFaDigits(articles.published)} منتشرشده`,
-      note: `${toFaDigits(articles.draft)} پیش‌نویس`,
+      label: "برندها",
+      value: `${toFaDigits(brands)} برند`,
+      note: "صفحه عمومی /brands",
       href: "/admin/content",
-      icon: FileText,
+      icon: Store,
     },
     {
       label: "بنرها",
@@ -74,7 +74,7 @@ async function Content() {
         <Badge variant="secondary">مدیریت سایت</Badge>
         <h1 className="mt-3 text-3xl font-black">پنل مدیریت اطلس رایحه</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-6">
-          از اینجا عطرها، دسته‌بندی‌ها، بنرها، رسانه، مقالات، کاربران و سئو را مدیریت کنید. هر محتوا از مسیر
+          از اینجا عطرها، برندها، دسته‌بندی‌ها، بنرها، رسانه، کاربران و سئو را مدیریت کنید. هر محتوا از مسیر
           پیش‌نویس ← پیش‌نمایش ← انتشار به سایت می‌رسد.
         </p>
       </header>
@@ -107,7 +107,7 @@ async function Content() {
         </Button>
         <Button asChild size="lg" variant="outline" className="justify-between">
           <Link href="/admin/content">
-            نوشتن مقاله تازه
+            مدیریت برندها
             <ArrowLeft aria-hidden />
           </Link>
         </Button>

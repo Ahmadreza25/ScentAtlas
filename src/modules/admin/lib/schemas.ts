@@ -107,6 +107,18 @@ export const brandSchema = z.object({
 
 export type BrandFormInput = z.infer<typeof brandSchema>;
 
+/** ساخت برند جدید از بخش «برندها» در پنل مدیریت */
+export const brandCreateSchema = brandSchema.extend({
+  slug: z
+    .string()
+    .trim()
+    .min(1, "اسلاگ برند الزامی است")
+    .max(60, "اسلاگ حداکثر ۶۰ حرف")
+    .regex(slugPattern, "اسلاگ فقط حروف لاتین کوچک، عدد و خط تیره"),
+});
+
+export type BrandCreateInput = z.infer<typeof brandCreateSchema>;
+
 /** تبدیل فیلد متنی جداشده با ویرگول به آرایه */
 export function splitList(value: string): string[] {
   return value
