@@ -31,4 +31,14 @@ export interface Perfume {
   image?: string;
   /** نمایش در بخش عطرهای شاخص صفحه اصلی */
   featured?: boolean;
+  /** عنوان سئوی اختصاصی (پنل مدیریت) */
+  seoTitle?: string;
+  /** توضیحات متای اختصاصی (پنل مدیریت) */
+  seoDescription?: string;
+  /** حجم‌های موجود؛ مثلاً ۵۰ و ۱۰۰ میلی‌لیتر */
+  volumes: string[];
+  /** مناسبت‌های پیشنهادی استفاده */
+  occasions: string[];
+  /** تگ‌های محتوایی برای جست‌وجو */
+  tags: string[];
 }

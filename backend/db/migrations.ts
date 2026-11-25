@@ -168,6 +168,62 @@ const migrations: { version: number; sql: string }[] = [
       );
     `,
   },
+  {
+    version: 4,
+    sql: `
+      -- چرخه انتشار محتوا در پنل مدیریت: پیش‌نویس تا انتشار
+      ALTER TABLE perfumes ADD COLUMN status TEXT NOT NULL DEFAULT 'published' CHECK (status IN ('draft', 'published'));
+      ALTER TABLE perfumes ADD COLUMN seo_title TEXT;
+      ALTER TABLE perfumes ADD COLUMN seo_description TEXT;
+      ALTER TABLE perfumes ADD COLUMN volumes TEXT NOT NULL DEFAULT '[]';
+      ALTER TABLE perfumes ADD COLUMN occasions TEXT NOT NULL DEFAULT '[]';
+      ALTER TABLE perfumes ADD COLUMN tags TEXT NOT NULL DEFAULT '[]';
+
+      CREATE INDEX idx_perfumes_status ON perfumes (status);
+
+      -- بنرهای تبلیغاتی صفحه اصلی؛ فقط بنر فعال و در بازه تاریخ نمایش داده می‌شود
+      CREATE TABLE banners (
+        id INTEGER PRIMARY KEY,
+        title TEXT NOT NULL,
+        image_url TEXT NOT NULL,
+        link_url TEXT,
+        placement TEXT NOT NULL DEFAULT 'home-top' CHECK (placement IN ('home-top', 'home-middle')),
+        starts_at TEXT,
+        ends_at TEXT,
+        active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1)),
+        sort_order INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+
+      CREATE INDEX idx_banners_placement ON banners (placement, active, sort_order);
+
+      -- مقالات مدیریت صفحات و محتوا
+      CREATE TABLE articles (
+        id INTEGER PRIMARY KEY,
+        slug TEXT NOT NULL UNIQUE,
+        title TEXT NOT NULL,
+        excerpt TEXT NOT NULL,
+        body TEXT NOT NULL,
+        cover_image TEXT,
+        status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published')),
+        published_at TEXT,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+
+      CREATE INDEX idx_articles_status ON articles (status, published_at DESC);
+
+      -- کتابخانه رسانه: فایل‌های آپلودی پنل مدیریت
+      CREATE TABLE media_assets (
+        id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL,
+        url TEXT NOT NULL UNIQUE,
+        mime_type TEXT NOT NULL,
+        size INTEGER NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+    `,
+  },
 ];
 
 export function migrate(db: DatabaseSync) {

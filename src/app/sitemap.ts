@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
+import { listPublishedArticles } from "@backend/repositories/articles";
 import { getAllPerfumeSlugs } from "@/modules/perfumes/lib/queries";
 import { getNotes } from "@/modules/notes/lib/queries";
 import { getPerfumers } from "@/modules/perfumers/lib/queries";
@@ -14,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.url}/perfumes`, changeFrequency: "weekly", priority: 0.9, lastModified },
     { url: `${siteConfig.url}/perfumes/share`, changeFrequency: "monthly", priority: 0.4, lastModified },
     { url: `${siteConfig.url}/notes`, changeFrequency: "weekly", priority: 0.8, lastModified },
+    { url: `${siteConfig.url}/articles`, changeFrequency: "weekly", priority: 0.7, lastModified },
     { url: `${siteConfig.url}/about`, changeFrequency: "monthly", priority: 0.5, lastModified },
   ];
 
@@ -38,5 +40,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified,
   }));
 
-  return [...staticRoutes, ...perfumeRoutes, ...noteRoutes, ...perfumerRoutes];
+  const articleRoutes: MetadataRoute.Sitemap = listPublishedArticles(200).map((article) => ({
+    url: `${siteConfig.url}/articles/${article.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.6,
+    lastModified: article.publishedAt ? new Date(article.publishedAt) : lastModified,
+  }));
+
+  return [...staticRoutes, ...perfumeRoutes, ...noteRoutes, ...perfumerRoutes, ...articleRoutes];
 }

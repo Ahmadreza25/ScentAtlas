@@ -37,6 +37,31 @@ export async function savePhotoUpload(file: File): Promise<string> {
   return `/api/uploads/${name}`;
 }
 
+export interface SavedMedia {
+  name: string;
+  url: string;
+  mimeType: string;
+  size: number;
+}
+
+/**
+ * آپلود تصویر کتابخانه رسانه؛ مسیر خروجی از `/api/media` سرو می‌شود
+ * (عمومی و کش‌شده، برخلاف عکس معرفی‌ها که فقط برای ادمین است).
+ */
+export async function saveMediaUpload(file: File): Promise<SavedMedia> {
+  const extension = EXTENSIONS[file.type];
+  if (!extension) throw new UploadError("فرمت عکس باید JPG، PNG، WebP یا AVIF باشد");
+  if (file.size === 0) throw new UploadError("فایل عکس خالی است");
+  if (file.size > MAX_PHOTO_BYTES) throw new UploadError("حجم عکس باید کمتر از ۵ مگابایت باشد");
+
+  await mkdir(UPLOAD_DIR, { recursive: true });
+  const name = `${randomUUID()}.${extension}`;
+  const buffer = Buffer.from(await file.arrayBuffer());
+  await writeFile(join(UPLOAD_DIR, name), buffer);
+
+  return { name, url: `/api/media/${name}`, mimeType: file.type, size: buffer.byteLength };
+}
+
 /** خواندن عکس برای نمایش در پنل مدیریت؛ نام فایل اعتبارسنجی می‌شود تا path traversal ممکن نباشد */
 export async function readPhotoUpload(name: string): Promise<{ data: Buffer; contentType: string } | null> {
   if (!NAME_PATTERN.test(name)) return null;

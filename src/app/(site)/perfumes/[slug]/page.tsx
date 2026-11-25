@@ -38,13 +38,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const perfume = getPerfumeBySlug(slug);
   if (!perfume) return { title: "عطر پیدا نشد" };
 
-  const description = perfume.description.slice(0, 155);
+  const description = perfume.seoDescription ?? perfume.description.slice(0, 155);
   return {
-    title: `${perfume.name} — ${perfume.brand}`,
+    title: perfume.seoTitle ?? `${perfume.name} — ${perfume.brand}`,
     description,
     alternates: { canonical: `/perfumes/${perfume.slug}` },
     openGraph: {
-      title: `${perfume.name} — ${perfume.brand}`,
+      title: perfume.seoTitle ?? `${perfume.name} — ${perfume.brand}`,
       description,
       type: "article",
     },
@@ -205,6 +205,28 @@ export default async function PerfumePage({ params }: PageProps) {
                 </Badge>
               ))}
             </div>
+            {perfume.volumes.length > 0 || perfume.occasions.length > 0 || perfume.tags.length > 0 ? (
+              <dl className="grid gap-3 border-t pt-4 text-sm sm:grid-cols-3">
+                {perfume.volumes.length > 0 ? (
+                  <div>
+                    <dt className="text-muted-foreground text-xs">حجم‌ها</dt>
+                    <dd className="mt-1">{perfume.volumes.join("، ")}</dd>
+                  </div>
+                ) : null}
+                {perfume.occasions.length > 0 ? (
+                  <div>
+                    <dt className="text-muted-foreground text-xs">مناسب برای</dt>
+                    <dd className="mt-1">{perfume.occasions.join("، ")}</dd>
+                  </div>
+                ) : null}
+                {perfume.tags.length > 0 ? (
+                  <div>
+                    <dt className="text-muted-foreground text-xs">تگ‌ها</dt>
+                    <dd className="mt-1">{perfume.tags.join("، ")}</dd>
+                  </div>
+                ) : null}
+              </dl>
+            ) : null}
           </CardContent>
         </Card>
 

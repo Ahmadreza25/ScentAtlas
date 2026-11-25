@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Heart, Layers, Rocket, Shapes, Sparkles, SprayCan } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
+import { BannerSlot } from "@/components/banners/banner-slot";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { toFaDigits } from "@/lib/format";
@@ -20,6 +21,7 @@ import {
   getPopularPerfumes,
   getSiteStats,
 } from "@/modules/perfumes/lib/queries";
+import { listPublishedArticles } from "@backend/repositories/articles";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -70,6 +72,7 @@ const positionExamples: PositionExample[] = [
 export default function HomePage() {
   const featured = getFeaturedPerfumes(6);
   const stats = getSiteStats();
+  const articles = listPublishedArticles(3);
 
   const statItems: StatItem[] = [
     { icon: SprayCan, label: "عطر منتخب", value: stats.perfumes },
@@ -98,6 +101,8 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={jsonLd} />
+
+      <BannerSlot placement="home-top" />
 
       <section className="relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -190,6 +195,8 @@ export default function HomePage() {
         <PerfumersSlider />
       </section>
 
+      <BannerSlot placement="home-middle" />
+
       <section className="w-full px-6 py-14">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
@@ -237,6 +244,39 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {articles.length > 0 ? (
+        <section className="w-full px-6 py-14" aria-label="مقالات">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-black sm:text-3xl">مقالات</h2>
+              <p className="text-muted-foreground mt-2">راهنماها و مقاله‌های تازه درباره شناخت عطر.</p>
+            </div>
+            <Button variant="ghost" asChild>
+              <Link href="/articles">
+                همه مقالات
+                <ArrowLeft aria-hidden />
+              </Link>
+            </Button>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {articles.map((article) => (
+              <Link
+                key={article.id}
+                href={`/articles/${article.slug}`}
+                className="group focus-visible:ring-ring block h-full rounded-2xl outline-none focus-visible:ring-2"
+              >
+                <Card className="h-full transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
+                  <CardContent className="space-y-2 p-5">
+                    <h3 className="leading-7 font-bold">{article.title}</h3>
+                    <p className="text-muted-foreground line-clamp-3 text-sm leading-6">{article.excerpt}</p>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="w-full px-6 pb-16">
         <Card className="overflow-hidden">

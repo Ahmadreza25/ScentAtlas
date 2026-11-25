@@ -67,11 +67,27 @@ export function updateUserRole(id: number, role: UserRole): void {
   getDb().prepare("UPDATE users SET role = ? WHERE id = ?").run(role, id);
 }
 
+/** تغییر نقش از پنل مدیریت؛ false یعنی چنین کاربری وجود ندارد */
+export function setUserRole(id: number, role: UserRole): boolean {
+  const result = getDb().prepare("UPDATE users SET role = ? WHERE id = ?").run(role, id);
+  return Number(result.changes) > 0;
+}
+
+export function countAdmins(): number {
+  return Number(
+    (getDb().prepare("SELECT COUNT(*) AS c FROM users WHERE role = 'admin'").get() as { c: number }).c,
+  );
+}
+
 export function listUsers(limit = 50): SessionUser[] {
   const rows = getDb()
     .prepare(`SELECT ${publicColumns} FROM users ORDER BY id DESC LIMIT ?`)
     .all(limit) as unknown as UserRow[];
   return rows.map(toUser);
+}
+
+export function getUserById(id: number): SessionUser | undefined {
+  return findUserById(id);
 }
 
 export function countUsers(): number {
