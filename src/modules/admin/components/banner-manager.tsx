@@ -29,6 +29,10 @@ const emptyBanner: BannerFormInput = {
 const placementLabels: Record<BannerFormInput["placement"], string> = {
   "home-top": "بالای صفحه اصلی",
   "home-middle": "میانه صفحه اصلی",
+  "perfumes-top": "بالای صفحه فهرست عطرها",
+  "perfume-detail": "داخل صفحه هر عطر",
+  "articles-top": "بالای صفحه مقالات",
+  "article-detail": "داخل صفحه هر مقاله",
 };
 
 function toForm(banner: Banner): BannerFormInput {

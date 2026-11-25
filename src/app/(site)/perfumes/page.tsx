@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BannerSlot } from "@/components/banners/banner-slot";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/lib/site-config";
 import { fragranceFamilies } from "@/modules/notes/data/families";
@@ -30,6 +31,7 @@ export default function PerfumesPage() {
   return (
     <div className="w-full px-6 py-12">
       <JsonLd data={jsonLd} />
+      <BannerSlot placement="perfumes-top" className="mb-8" />
       <header className="mb-10">
         <h1 className="text-3xl font-black sm:text-4xl">عطرها</h1>
         <p className="text-muted-foreground mt-3 max-w-2xl leading-7">

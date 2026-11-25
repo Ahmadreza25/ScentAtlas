@@ -1,6 +1,13 @@
 import { getDb } from "../db";
 
-export type BannerPlacement = "home-top" | "home-middle";
+/** جایگاه‌های نمایش بنر در سایت؛ هر جایگاه در یک بخش عمومی رندر می‌شود */
+export type BannerPlacement =
+  | "home-top"
+  | "home-middle"
+  | "perfumes-top"
+  | "perfume-detail"
+  | "articles-top"
+  | "article-detail";
 
 export interface Banner {
   id: number;

@@ -6,6 +6,15 @@ import { isSameOrigin, readJson } from "@backend/http/validation";
 import { createBanner, deleteBanner, listBanners, updateBanner } from "@backend/repositories/banners";
 import { bannerSchema } from "@/modules/admin/lib/schemas";
 
+/** بنرها در چند صفحه دیده می‌شوند؛ با هر تغییر همه مسیرهای اثرپذیر تازه می‌شوند */
+function revalidateBannerSurfaces() {
+  revalidatePath("/");
+  revalidatePath("/perfumes");
+  revalidatePath("/perfumes/[slug]", "page");
+  revalidatePath("/articles");
+  revalidatePath("/articles/[slug]", "page");
+}
+
 export async function GET() {
   const guard = await requireAdmin();
   if (!guard.ok) return guard.response;
@@ -23,7 +32,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const banner = createBanner(parsed.data);
-    revalidatePath("/");
+    revalidateBannerSurfaces();
     return created({ banner });
   } catch (error) {
     console.error("POST /api/admin/banners failed", error);
@@ -55,7 +64,7 @@ export async function PATCH(request: NextRequest) {
 
   const banner = updateBanner(idNumber, parsed.data);
   if (!banner) return notFound("بنر پیدا نشد");
-  revalidatePath("/");
+  revalidateBannerSurfaces();
   return ok({ banner });
 }
 
@@ -68,6 +77,6 @@ export async function DELETE(request: NextRequest) {
   if (!Number.isInteger(id) || id <= 0) return apiError(422, "شناسه بنر معتبر نیست");
   if (!deleteBanner(id)) return notFound("بنر پیدا نشد");
 
-  revalidatePath("/");
+  revalidateBannerSurfaces();
   return noContent();
 }

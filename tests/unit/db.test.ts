@@ -58,7 +58,7 @@ describe("catalog database schema", () => {
       .prepare("SELECT version FROM schema_migrations ORDER BY version")
       .all()
       .map((row) => Number(row.version));
-    expect(versions).toEqual([1, 2, 3, 4]);
+    expect(versions).toEqual([1, 2, 3, 4, 5]);
 
     // اجرای دوباره مهاجرت‌ها نباید خطا بدهد یا نسخه تکراری بسازد
     migrate(db);
