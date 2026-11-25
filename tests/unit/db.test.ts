@@ -30,8 +30,11 @@ describe("catalog database schema", () => {
       .map((row) => String(row.name));
 
     for (const table of [
+      "articles",
+      "banners",
       "brands",
       "families",
+      "media_assets",
       "feedback_messages",
       "meta",
       "newsletter_subscribers",
@@ -55,7 +58,7 @@ describe("catalog database schema", () => {
       .prepare("SELECT version FROM schema_migrations ORDER BY version")
       .all()
       .map((row) => Number(row.version));
-    expect(versions).toEqual([1, 2, 3]);
+    expect(versions).toEqual([1, 2, 3, 4]);
 
     // اجرای دوباره مهاجرت‌ها نباید خطا بدهد یا نسخه تکراری بسازد
     migrate(db);

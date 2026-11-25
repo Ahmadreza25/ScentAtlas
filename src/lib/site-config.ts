@@ -9,6 +9,7 @@ export const siteConfig = {
     { title: "عطرها", href: "/perfumes" },
     { title: "معرفی عطر", href: "/perfumes/share" },
     { title: "نت‌ها و رایحه‌ها", href: "/notes" },
+    { title: "مقالات", href: "/articles" },
     { title: "درباره ما", href: "/about" },
   ],
 } as const;

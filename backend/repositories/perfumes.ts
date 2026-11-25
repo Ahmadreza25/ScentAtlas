@@ -20,6 +20,20 @@ interface PerfumeRow {
   perfumer_name: string | null;
   image_url: string | null;
   featured: number;
+  seo_title: string | null;
+  seo_description: string | null;
+  volumes: string;
+  occasions: string;
+  tags: string;
+}
+
+function parseJsonList(value: string): string[] {
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : [];
+  } catch {
+    return [];
+  }
 }
 
 interface NoteRow {
@@ -51,7 +65,12 @@ const perfumeSelect = `
     p.sillage,
     p.perfumer_name,
     p.image_url,
-    p.featured
+    p.featured,
+    p.seo_title,
+    p.seo_description,
+    p.volumes,
+    p.occasions,
+    p.tags
   FROM perfumes p
   JOIN brands b ON b.id = p.brand_id
 `;
@@ -119,26 +138,33 @@ function toPerfumes(rows: PerfumeRow[]): Perfume[] {
       ...(row.perfumer_name ? { perfumer: row.perfumer_name } : {}),
       ...(row.image_url ? { image: row.image_url } : {}),
       featured: row.featured === 1,
+      ...(row.seo_title ? { seoTitle: row.seo_title } : {}),
+      ...(row.seo_description ? { seoDescription: row.seo_description } : {}),
+      volumes: parseJsonList(row.volumes),
+      occasions: parseJsonList(row.occasions),
+      tags: parseJsonList(row.tags),
     };
   });
 }
 
 export function getAllPerfumes(): Perfume[] {
   const rows = getDb()
-    .prepare(`${perfumeSelect} ORDER BY p.sort_order, p.id`)
+    .prepare(`${perfumeSelect} WHERE p.status = 'published' ORDER BY p.sort_order, p.id`)
     .all() as unknown as PerfumeRow[];
   return toPerfumes(rows);
 }
 
-export function getPerfumeBySlug(slug: string): Perfume | undefined {
-  const row = getDb().prepare(`${perfumeSelect} WHERE p.slug = ?`).get(slug) as unknown as
+/** یک عطر؛ پیش‌نویس‌ها فقط با includeDrafts (پیش‌نمایش پنل) دیده می‌شوند */
+export function getPerfumeBySlug(slug: string, options: { includeDrafts?: boolean } = {}): Perfume | undefined {
+  const statusFilter = options.includeDrafts ? "" : " AND p.status = 'published'";
+  const row = getDb().prepare(`${perfumeSelect} WHERE p.slug = ?${statusFilter}`).get(slug) as unknown as
     PerfumeRow | undefined;
   return row ? toPerfumes([row])[0] : undefined;
 }
 
 export function getFeaturedPerfumes(limit = 6): Perfume[] {
   const rows = getDb()
-    .prepare(`${perfumeSelect} WHERE p.featured = 1 ORDER BY p.sort_order, p.id LIMIT ?`)
+    .prepare(`${perfumeSelect} WHERE p.featured = 1 AND p.status = 'published' ORDER BY p.sort_order, p.id LIMIT ?`)
     .all(limit) as unknown as PerfumeRow[];
   return toPerfumes(rows);
 }
@@ -154,6 +180,7 @@ export function getPerfumesByNote(noteName: string): Perfume[] {
          JOIN notes n ON n.id = pn.note_id
          WHERE pn.perfume_id = p.id AND n.name LIKE '%' || ? || '%'
        )
+       AND p.status = 'published'
        ORDER BY p.sort_order, p.id`,
     )
     .all(noteName) as unknown as PerfumeRow[];
@@ -177,7 +204,7 @@ const POPULAR_SLUGS = [
 export function getPopularPerfumes(): Perfume[] {
   const placeholders = POPULAR_SLUGS.map(() => "?").join(", ");
   const rows = getDb()
-    .prepare(`${perfumeSelect} WHERE p.slug IN (${placeholders})`)
+    .prepare(`${perfumeSelect} WHERE p.status = 'published' AND p.slug IN (${placeholders})`)
     .all(...POPULAR_SLUGS) as unknown as PerfumeRow[];
   const bySlug = new Map(toPerfumes(rows).map((perfume) => [perfume.slug, perfume]));
   return POPULAR_SLUGS.map((slug) => bySlug.get(slug)).filter((perfume): perfume is Perfume =>
@@ -188,13 +215,17 @@ export function getPopularPerfumes(): Perfume[] {
 /** جدیدترین عطرهای کاتالوگ بر اساس سال عرضه — برای اسلایدر «جدیدترین‌ها» */
 export function getNewestPerfumes(limit = 10): Perfume[] {
   const rows = getDb()
-    .prepare(`${perfumeSelect} ORDER BY p.release_year DESC, p.sort_order, p.id LIMIT ?`)
+    .prepare(
+      `${perfumeSelect} WHERE p.status = 'published' ORDER BY p.release_year DESC, p.sort_order, p.id LIMIT ?`,
+    )
     .all(limit) as unknown as PerfumeRow[];
   return toPerfumes(rows);
 }
 
 export function getAllPerfumeSlugs(): string[] {
-  const rows = getDb().prepare("SELECT slug FROM perfumes ORDER BY id").all() as unknown as {
+  const rows = getDb()
+    .prepare("SELECT slug FROM perfumes WHERE status = 'published' ORDER BY id")
+    .all() as unknown as {
     slug: string;
   }[];
   return rows.map((row) => row.slug);
@@ -202,7 +233,7 @@ export function getAllPerfumeSlugs(): string[] {
 
 export function getPerfumesByFamily(familyId: FragranceFamilyId): Perfume[] {
   const rows = getDb()
-    .prepare(`${perfumeSelect} WHERE p.family_id = ? ORDER BY p.sort_order, p.id`)
+    .prepare(`${perfumeSelect} WHERE p.family_id = ? AND p.status = 'published' ORDER BY p.sort_order, p.id`)
     .all(familyId) as unknown as PerfumeRow[];
   return toPerfumes(rows);
 }
@@ -216,7 +247,7 @@ export function getRelatedPerfumes(slug: string, limit = 3): Perfume[] {
   const rows = getDb()
     .prepare(
       `${perfumeSelect}
-       WHERE p.slug != ?
+       WHERE p.slug != ? AND p.status = 'published'
        ORDER BY CASE WHEN p.family_id = ? THEN 0 ELSE 1 END, p.sort_order, p.id
        LIMIT ?`,
     )
@@ -228,7 +259,11 @@ export function getRelatedPerfumes(slug: string, limit = 3): Perfume[] {
 export function getSiteStats(): { perfumes: number; families: number; notes: number } {
   const db = getDb();
   const perfumes = Number(
-    (db.prepare("SELECT COUNT(*) AS count FROM perfumes").get() as { count: number }).count,
+    (
+      db.prepare("SELECT COUNT(*) AS count FROM perfumes WHERE status = 'published'").get() as {
+        count: number;
+      }
+    ).count,
   );
   const families = Number(
     (db.prepare("SELECT COUNT(*) AS count FROM families").get() as { count: number }).count,
@@ -266,7 +301,7 @@ const perfumeFrom = "FROM perfumes p JOIN brands b ON b.id = p.brand_id";
 /** جست‌وجوی صفحه‌بندی‌شده برای API عمومی عطرها */
 export function searchPerfumes(params: PerfumeSearchParams = {}): PerfumeSearchResult {
   const db = getDb();
-  const conditions: string[] = [];
+  const conditions: string[] = ["p.status = 'published'"];
   const values: (string | number)[] = [];
 
   const query = params.query?.trim();
