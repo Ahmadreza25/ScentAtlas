@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  FileText,
   Images,
   LayoutDashboard,
   Megaphone,
   SearchCheck,
   Shapes,
   SprayCan,
+  Store,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -33,7 +33,7 @@ export const adminSections: NavItem[] = [
   },
   { href: "/admin/banners", label: "تبلیغات و بنرها", description: "جایگاه و بازه نمایش", icon: Megaphone },
   { href: "/admin/media", label: "کتابخانه رسانه", description: "آپلود و مدیریت تصویر", icon: Images },
-  { href: "/admin/content", label: "صفحات و محتوا", description: "مقالات و درباره ما", icon: FileText },
+  { href: "/admin/content", label: "برندها", description: "ساخت، ویرایش، صفحه برند", icon: Store },
   { href: "/admin/users", label: "کاربران و دسترسی‌ها", description: "نقش‌ها و مدیران", icon: Users },
   { href: "/admin/seo", label: "تنظیمات سئو", description: "عنوان، توضیحات، تصویر", icon: SearchCheck },
 ];

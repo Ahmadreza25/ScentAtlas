@@ -231,6 +231,14 @@ export function getAllPerfumeSlugs(): string[] {
   return rows.map((row) => row.slug);
 }
 
+/** عطرهای منتشرشده یک برند — برای صفحه /brands/[slug] */
+export function getPerfumesByBrandSlug(slug: string): Perfume[] {
+  const rows = getDb()
+    .prepare(`${perfumeSelect} WHERE b.slug = ? AND p.status = 'published' ORDER BY p.sort_order, p.id`)
+    .all(slug) as unknown as PerfumeRow[];
+  return toPerfumes(rows);
+}
+
 export function getPerfumesByFamily(familyId: FragranceFamilyId): Perfume[] {
   const rows = getDb()
     .prepare(`${perfumeSelect} WHERE p.family_id = ? AND p.status = 'published' ORDER BY p.sort_order, p.id`)

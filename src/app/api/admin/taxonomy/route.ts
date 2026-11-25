@@ -1,10 +1,34 @@
 import { revalidatePath } from "next/cache";
-import { apiError, forbidden, notFound, ok } from "@backend/http/responses";
+import { apiError, conflict, created, forbidden, notFound, ok } from "@backend/http/responses";
 import { requireAdmin } from "@backend/http/guards";
-import { isSameOrigin } from "@backend/http/validation";
-import { deleteBrand, renameBrand } from "@backend/repositories/taxonomy";
-import { brandSchema } from "@/modules/admin/lib/schemas";
+import { isSameOrigin, readJson } from "@backend/http/validation";
+import { createBrand, deleteBrand, renameBrand } from "@backend/repositories/taxonomy";
+import { brandCreateSchema, brandSchema } from "@/modules/admin/lib/schemas";
 import type { NextRequest } from "next/server";
+
+/** برندها در صفحه برندها، فهرست عطرها و صفحه اصلی دیده می‌شوند */
+function revalidateBrandSurfaces() {
+  revalidatePath("/");
+  revalidatePath("/perfumes");
+  revalidatePath("/brands");
+  revalidatePath("/brands/[slug]", "page");
+}
+
+/** ساخت برند جدید — بخش «برندها» */
+export async function POST(request: NextRequest) {
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+  if (!isSameOrigin(request)) return forbidden("درخواست از منبع نامعتبر رد شد");
+
+  const parsed = await readJson(request, brandCreateSchema);
+  if (!parsed.ok) return parsed.response;
+
+  const brand = createBrand(parsed.data);
+  if (brand === "taken") return conflict("این اسلاگ قبلاً برای برند دیگری ثبت شده است");
+
+  revalidateBrandSurfaces();
+  return created({ brand });
+}
 
 /** تغییر نام برند — بخش «دسته‌ها و ویژگی‌ها» */
 export async function PATCH(request: NextRequest) {
@@ -31,8 +55,7 @@ export async function PATCH(request: NextRequest) {
   if (!renameBrand(idNumber, parsed.data.name, parsed.data.englishName)) {
     return notFound("برند پیدا نشد");
   }
-  revalidatePath("/");
-  revalidatePath("/perfumes");
+  revalidateBrandSurfaces();
   return ok({ ok: true });
 }
 
@@ -48,5 +71,6 @@ export async function DELETE(request: NextRequest) {
   const result = deleteBrand(id);
   if (result === "in-use") return apiError(409, "این برند عطر دارد؛ اول عطرهایش را جابه‌جا یا حذف کنید");
   if (result === "missing") return notFound("برند پیدا نشد");
+  revalidateBrandSurfaces();
   return ok({ ok: true });
 }

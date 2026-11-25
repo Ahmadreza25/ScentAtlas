@@ -28,6 +28,69 @@ export function listBrandsWithCounts(): BrandRow[] {
   }));
 }
 
+/** برندهای دارای عطر منتشرشده — برای صفحه عمومی /brands و سایت‌مپ */
+export function listPublicBrands(): BrandRow[] {
+  const rows = getDb()
+    .prepare(
+      `SELECT b.id, b.slug, b.name, b.english_name, COUNT(p.id) AS perfumes
+       FROM brands b
+       JOIN perfumes p ON p.brand_id = b.id AND p.status = 'published'
+       GROUP BY b.id
+       ORDER BY perfumes DESC, b.name`,
+    )
+    .all() as unknown as { id: number; slug: string; name: string; english_name: string; perfumes: number }[];
+
+  return rows.map((row) => ({
+    id: Number(row.id),
+    slug: row.slug,
+    name: row.name,
+    englishName: row.english_name,
+    perfumes: Number(row.perfumes),
+  }));
+}
+
+export function getBrandBySlug(slug: string): BrandRow | undefined {
+  const row = getDb()
+    .prepare(
+      `SELECT b.id, b.slug, b.name, b.english_name, COUNT(p.id) AS perfumes
+       FROM brands b
+       LEFT JOIN perfumes p ON p.brand_id = b.id AND p.status = 'published'
+       WHERE b.slug = ?
+       GROUP BY b.id`,
+    )
+    .get(slug) as unknown as
+    | { id: number; slug: string; name: string; english_name: string; perfumes: number }
+    | undefined;
+
+  if (!row) return undefined;
+  return {
+    id: Number(row.id),
+    slug: row.slug,
+    name: row.name,
+    englishName: row.english_name,
+    perfumes: Number(row.perfumes),
+  };
+}
+
+/** ساخت برند جدید از پنل مدیریت؛ اسلاگ یکتا است و در نشانی صفحه برند می‌آید */
+export function createBrand(input: { slug: string; name: string; englishName: string }): BrandRow | "taken" {
+  const db = getDb();
+  const taken = db.prepare("SELECT id FROM brands WHERE slug = ?").get(input.slug.trim());
+  if (taken) return "taken";
+
+  const result = db
+    .prepare("INSERT INTO brands (slug, name, english_name) VALUES (?, ?, ?)")
+    .run(input.slug.trim(), input.name.trim(), input.englishName.trim());
+
+  return {
+    id: Number(result.lastInsertRowid),
+    slug: input.slug.trim(),
+    name: input.name.trim(),
+    englishName: input.englishName.trim(),
+    perfumes: 0,
+  };
+}
+
 export function renameBrand(id: number, name: string, englishName: string): boolean {
   const result = getDb()
     .prepare("UPDATE brands SET name = ?, english_name = ? WHERE id = ?")

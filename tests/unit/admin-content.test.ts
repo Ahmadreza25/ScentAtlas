@@ -11,6 +11,7 @@ import {
 import { createArticle, deleteArticle, getPublishedArticle, setArticleStatus } from "@backend/repositories/articles";
 import { createBanner, deleteBanner, listActiveBanners } from "@backend/repositories/banners";
 import { getAllPerfumes, getPerfumeBySlug } from "@backend/repositories/perfumes";
+import { createBrand, deleteBrand, getBrandBySlug, listPublicBrands } from "@backend/repositories/taxonomy";
 import {
   articleSchema,
   bannerSchema,
@@ -106,6 +107,18 @@ describe("admin content workflow", () => {
     expect(getPublishedArticle(slug)?.title).toBe("مقاله آزمایشی");
 
     deleteArticle(article.id);
+  });
+
+  it("creates a brand and lists only brands that have published perfumes", () => {
+    const slug = `test-brand-${Math.random().toString(36).slice(2, 8)}`;
+    const created = createBrand({ slug, name: "برند آزمایشی", englishName: "Test Brand" });
+    expect(created).not.toBe("taken");
+
+    expect(getBrandBySlug(slug)?.name).toBe("برند آزمایشی");
+    expect(listPublicBrands().some((brand) => brand.slug === slug)).toBe(false);
+    expect(createBrand({ slug, name: "برند تکراری", englishName: "Duplicate Brand" })).toBe("taken");
+
+    if (created !== "taken") expect(deleteBrand(created.id)).toBe("deleted");
   });
 
   it("only shows banners that are active and inside their date range", () => {
