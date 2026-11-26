@@ -47,6 +47,7 @@ describe("catalog database schema", () => {
       "reviews",
       "schema_migrations",
       "sessions",
+      "site_pages",
       "users",
     ]) {
       expect(tables).toContain(table);
@@ -58,7 +59,7 @@ describe("catalog database schema", () => {
       .prepare("SELECT version FROM schema_migrations ORDER BY version")
       .all()
       .map((row) => Number(row.version));
-    expect(versions).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(versions).toEqual([1, 2, 3, 4, 5, 6, 7]);
 
     // اجرای دوباره مهاجرت‌ها نباید خطا بدهد یا نسخه تکراری بسازد
     migrate(db);
