@@ -13,6 +13,19 @@ const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** فیلد متنی آزاد که خالی‌بودنش مجاز است */
 const optionalText = (max: number) => z.string().trim().max(max, "مقدار واردشده بیش از حد طولانی است");
 
+/** لینک بنر: مسیر داخلی (با /) یا نشانی کامل http(s)؛ جلوگیری از جاوااسکریپت و پروتکل‌های ناامن */
+const safeBannerLink = optionalText(300).refine(
+  (value) =>
+    value === "" || (value.startsWith("/") && !value.startsWith("//")) || /^https?:\/\/[^\s]+$/i.test(value),
+  "لینک باید مسیر داخلی (مثل /perfumes) یا نشانی کامل http(s) باشد",
+);
+
+/** تاریخ بنر به شکل YYYY-MM-DD یا خالی */
+const bannerDate = optionalText(10).refine(
+  (value) => value === "" || /^\d{4}-\d{2}-\d{2}$/.test(value),
+  "تاریخ باید به شکل YYYY-MM-DD باشد",
+);
+
 /** فرم کامل «اطلاعات هر عطر» در پنل مدیریت */
 export const perfumeFormSchema = z.object({
   slug: z
@@ -23,7 +36,11 @@ export const perfumeFormSchema = z.object({
   name: z.string().trim().min(2, "نام عطر باید حداقل ۲ حرف باشد").max(80, "نام عطر حداکثر ۸۰ حرف"),
   englishName: z.string().trim().min(2, "نام انگلیسی الزامی است").max(120, "نام انگلیسی حداکثر ۱۲۰ حرف"),
   brand: z.string().trim().min(2, "نام برند باید حداقل ۲ حرف باشد").max(60, "نام برند حداکثر ۶۰ حرف"),
-  englishBrand: z.string().trim().min(2, "نام انگلیسی برند الزامی است").max(80, "نام برند انگلیسی حداکثر ۸۰ حرف"),
+  englishBrand: z
+    .string()
+    .trim()
+    .min(2, "نام انگلیسی برند الزامی است")
+    .max(80, "نام برند انگلیسی حداکثر ۸۰ حرف"),
   familyId: z.enum(familyIds, { error: "خانواده رایحه را انتخاب کنید" }),
   gender: z.enum(genderIds, { error: "جنسیت را انتخاب کنید" }),
   concentration: z.enum(concentrationIds, { error: "غلظت را انتخاب کنید" }),
@@ -60,19 +77,24 @@ export type PerfumeFormInput = z.infer<typeof perfumeFormSchema>;
 export const bannerSchema = z.object({
   title: z.string().trim().min(2, "عنوان بنر حداقل ۲ حرف").max(80, "عنوان حداکثر ۸۰ حرف"),
   imageUrl: z.string().trim().min(1, "تصویر بنر را انتخاب کنید").max(300, "آدرس تصویر بیش از حد طولانی است"),
-  linkUrl: optionalText(300),
+  linkUrl: safeBannerLink,
   placement: z.enum([
     "home-top",
     "home-middle",
+    "home-bottom",
     "perfumes-top",
     "perfume-detail",
     "articles-top",
     "article-detail",
   ]),
-  startsAt: optionalText(10),
-  endsAt: optionalText(10),
+  startsAt: bannerDate,
+  endsAt: bannerDate,
   active: z.boolean(),
-  sortOrder: z.number({ error: "ترتیب را عددی وارد کنید" }).int().min(0, "ترتیب نمی‌تواند منفی باشد").max(999),
+  sortOrder: z
+    .number({ error: "ترتیب را عددی وارد کنید" })
+    .int()
+    .min(0, "ترتیب نمی‌تواند منفی باشد")
+    .max(999),
 });
 
 export type BannerFormInput = z.infer<typeof bannerSchema>;

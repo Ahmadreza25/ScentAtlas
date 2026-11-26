@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type DragEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Images, Upload } from "lucide-react";
+import { ImagePlus, Images, Upload, UploadCloud } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ApiError, apiRequest } from "@/lib/api-client";
@@ -12,34 +12,40 @@ export interface MediaOption {
   name: string;
 }
 
+interface MediaPickerProps {
+  media: MediaOption[];
+  onPick: (url: string) => void;
+  /** inline: فشرده برای فرم‌های معمولی؛ dropzone: کادر بزرگ کشیدن‌ورهاکردن برای بنر */
+  variant?: "inline" | "dropzone";
+  /** راهنمای کوتاه زیر عنوان کادر آپلود */
+  hint?: string;
+}
+
 /**
  * انتخاب تصویر از کتابخانه رسانه یا آپلود مستقیم فایل.
  * آپلود به `/api/admin/media` می‌رود و آدرس فایل بلافاصله در فیلد تصویر قرار می‌گیرد.
  */
-export function MediaPicker({
-  media,
-  onPick,
-}: {
-  media: MediaOption[];
-  onPick: (url: string) => void;
-}) {
+export function MediaPicker({ media, onPick, variant = "inline", hint }: MediaPickerProps) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const fileId = useId();
   const [open, setOpen] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
   const [uploaded, setUploaded] = useState<MediaOption[]>([]);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
   // فایل‌های تازه‌آپلودشده تا پیش از رفرش سرور هم در همین فهرست دیده می‌شوند
-  const items = [
-    ...uploaded.filter((item) => !media.some((asset) => asset.url === item.url)),
-    ...media,
-  ];
+  const items = [...uploaded.filter((item) => !media.some((asset) => asset.url === item.url)), ...media];
+
+  const chooseFile = (selected: File | null) => {
+    setFile(selected);
+    setError(null);
+    setMessage(null);
+  };
 
   const upload = async () => {
-    const file = inputRef.current?.files?.[0];
     if (!file) {
       setError("اول یک فایل انتخاب کنید");
       return;
@@ -57,6 +63,7 @@ export function MediaPicker({
       });
       setUploaded((current) => [{ url: result.asset.url, name: result.asset.name }, ...current]);
       onPick(result.asset.url);
+      chooseFile(null);
       if (inputRef.current) inputRef.current.value = "";
       setMessage("تصویر آپلود شد و در فیلد تصویر قرار گرفت.");
       router.refresh();
@@ -67,33 +74,25 @@ export function MediaPicker({
     }
   };
 
-  return (
-    <div className="space-y-2">
-      <div className="flex flex-wrap items-end gap-2">
-        <div className="min-w-48 flex-1 space-y-1.5">
-          <label htmlFor={fileId} className="text-muted-foreground text-xs">
-            آپلود مستقیم تصویر (JPG، PNG، WebP یا AVIF — حداکثر ۵ مگابایت)
-          </label>
-          <Input
-            id={fileId}
-            ref={inputRef}
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/avif"
-            className="h-9 py-1.5 text-xs"
-          />
-        </div>
-        <Button type="button" variant="outline" size="sm" disabled={uploading} onClick={() => void upload()}>
-          <Upload aria-hidden />
-          {uploading ? "در حال آپلود…" : "آپلود"}
-        </Button>
-        {items.length > 0 ? (
-          <Button type="button" variant="ghost" size="sm" onClick={() => setOpen((value) => !value)}>
-            <Images aria-hidden />
-            {open ? "بستن کتابخانه" : `انتخاب از کتابخانه (${items.length})`}
-          </Button>
-        ) : null}
-      </div>
+  const onDrop = (event: DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    const dropped = event.dataTransfer.files?.[0];
+    if (dropped) chooseFile(dropped);
+  };
 
+  const fileInput = (
+    <input
+      id={fileId}
+      ref={inputRef}
+      type="file"
+      accept="image/jpeg,image/png,image/webp,image/avif"
+      className="sr-only"
+      onChange={(event) => chooseFile(event.target.files?.[0] ?? null)}
+    />
+  );
+
+  const feedback = (
+    <>
       {error ? (
         <p role="alert" className="text-destructive text-xs">
           {error}
@@ -104,7 +103,11 @@ export function MediaPicker({
           {message}
         </p>
       ) : null}
+    </>
+  );
 
+  const library = (
+    <>
       {open && items.length > 0 ? (
         <ul className="grid max-h-52 grid-cols-4 gap-2 overflow-y-auto rounded-xl border p-2">
           {items.map((item) => (
@@ -125,6 +128,91 @@ export function MediaPicker({
           ))}
         </ul>
       ) : null}
+    </>
+  );
+
+  if (variant === "dropzone") {
+    return (
+      <div className="space-y-2">
+        {fileInput}
+        <div
+          onDragOver={(event) => event.preventDefault()}
+          onDrop={onDrop}
+          className="hover:border-primary/50 hover:bg-muted/30 rounded-2xl border-2 border-dashed p-4 transition-colors"
+        >
+          <div className="flex items-start gap-3">
+            <span className="bg-primary/10 text-primary flex size-11 shrink-0 items-center justify-center rounded-xl">
+              <UploadCloud className="size-5" aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-medium">تصویر تبلیغ را اینجا رها کنید</p>
+              <p className="text-muted-foreground mt-0.5 text-xs">
+                {hint ?? "JPG، PNG، WebP یا AVIF — حداکثر ۵ مگابایت"}
+              </p>
+              <p className="text-muted-foreground mt-1 truncate text-[11px]" dir="ltr">
+                {file?.name ?? "هنوز فایلی انتخاب نشده است"}
+              </p>
+            </div>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Button type="button" variant="outline" size="sm" onClick={() => inputRef.current?.click()}>
+              <ImagePlus aria-hidden />
+              انتخاب فایل
+            </Button>
+            <Button type="button" size="sm" disabled={!file || uploading} onClick={() => void upload()}>
+              <Upload aria-hidden />
+              {uploading ? "در حال آپلود…" : "آپلود تصویر"}
+            </Button>
+            {items.length > 0 ? (
+              <Button type="button" variant="ghost" size="sm" onClick={() => setOpen((value) => !value)}>
+                <Images aria-hidden />
+                {open ? "بستن کتابخانه" : `انتخاب از کتابخانه (${items.length})`}
+              </Button>
+            ) : null}
+          </div>
+        </div>
+        {feedback}
+        {library}
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-end gap-2">
+        <div className="min-w-48 flex-1 space-y-1.5">
+          <label htmlFor={fileId} className="text-muted-foreground text-xs">
+            آپلود مستقیم تصویر (JPG، PNG، WebP یا AVIF — حداکثر ۵ مگابایت)
+          </label>
+          <Input
+            id={fileId}
+            ref={inputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/avif"
+            className="h-9 py-1.5 text-xs"
+            onChange={(event) => chooseFile(event.target.files?.[0] ?? null)}
+          />
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={!file || uploading}
+          onClick={() => void upload()}
+        >
+          <Upload aria-hidden />
+          {uploading ? "در حال آپلود…" : "آپلود"}
+        </Button>
+        {items.length > 0 ? (
+          <Button type="button" variant="ghost" size="sm" onClick={() => setOpen((value) => !value)}>
+            <Images aria-hidden />
+            {open ? "بستن کتابخانه" : `انتخاب از کتابخانه (${items.length})`}
+          </Button>
+        ) : null}
+      </div>
+
+      {feedback}
+      {library}
     </div>
   );
 }

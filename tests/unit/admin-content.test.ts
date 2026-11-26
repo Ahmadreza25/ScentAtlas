@@ -8,16 +8,17 @@ import {
   setPerfumeStatus,
   type PerfumeFormValues,
 } from "@backend/repositories/admin-perfumes";
-import { createArticle, deleteArticle, getPublishedArticle, setArticleStatus } from "@backend/repositories/articles";
+import {
+  createArticle,
+  deleteArticle,
+  getPublishedArticle,
+  setArticleStatus,
+} from "@backend/repositories/articles";
 import { createBanner, deleteBanner, listActiveBanners } from "@backend/repositories/banners";
 import { getAllPerfumes, getPerfumeBySlug } from "@backend/repositories/perfumes";
 import { createBrand, deleteBrand, getBrandBySlug, listPublicBrands } from "@backend/repositories/taxonomy";
-import {
-  articleSchema,
-  bannerSchema,
-  perfumeFormSchema,
-  splitList,
-} from "@/modules/admin/lib/schemas";
+import { articleSchema, bannerSchema, perfumeFormSchema, splitList } from "@/modules/admin/lib/schemas";
+import { bannerPlacements } from "@/modules/admin/lib/banner-placements";
 
 beforeAll(() => {
   getDb();
@@ -122,7 +123,11 @@ describe("admin content workflow", () => {
   });
 
   it("only shows banners that are active and inside their date range", () => {
-    const active = createBanner({ title: "بنر تست فعال", imageUrl: "/api/media/test.webp", placement: "home-top" });
+    const active = createBanner({
+      title: "بنر تست فعال",
+      imageUrl: "/api/media/test.webp",
+      placement: "home-top",
+    });
     const future = createBanner({
       title: "بنر تست آینده",
       imageUrl: "/api/media/test.webp",
@@ -136,15 +141,23 @@ describe("admin content workflow", () => {
       placement: "perfume-detail",
     });
 
+    const bottom = createBanner({
+      title: "بنر پایین صفحه اصلی",
+      imageUrl: "/api/media/test.webp",
+      placement: "home-bottom",
+    });
+
     const visible = listActiveBanners("home-top").map((banner) => banner.id);
     expect(visible).toContain(active.id);
     expect(visible).not.toContain(future.id);
     expect(visible).not.toContain(detail.id);
     expect(listActiveBanners("perfume-detail").map((banner) => banner.id)).toContain(detail.id);
+    expect(listActiveBanners("home-bottom").map((banner) => banner.id)).toContain(bottom.id);
 
     deleteBanner(active.id);
     deleteBanner(future.id);
     deleteBanner(detail.id);
+    deleteBanner(bottom.id);
   });
 });
 
@@ -214,18 +227,26 @@ describe("admin form schemas", () => {
   });
 
   it("validates banner and article payloads", () => {
-    expect(
-      bannerSchema.safeParse({
-        title: "بنر",
-        imageUrl: "/api/media/x.webp",
-        linkUrl: "",
-        placement: "home-middle",
-        startsAt: "",
-        endsAt: "",
-        active: true,
-        sortOrder: 1,
-      }).success,
-    ).toBe(true);
+    const banner = {
+      title: "بنر",
+      imageUrl: "/api/media/x.webp",
+      linkUrl: "",
+      placement: "home-middle",
+      startsAt: "",
+      endsAt: "",
+      active: true,
+      sortOrder: 1,
+    };
+
+    expect(bannerSchema.safeParse(banner).success).toBe(true);
+    expect(bannerSchema.safeParse({ ...banner, placement: "home-bottom" }).success).toBe(true);
+    expect(bannerSchema.safeParse({ ...banner, linkUrl: "https://example.com/campaign" }).success).toBe(true);
+    expect(bannerSchema.safeParse({ ...banner, linkUrl: "javascript:alert(1)" }).success).toBe(false);
+    expect(bannerSchema.safeParse({ ...banner, endsAt: "1403/01/01" }).success).toBe(false);
+
+    for (const placement of bannerPlacements) {
+      expect(bannerSchema.safeParse({ ...banner, placement: placement.value }).success).toBe(true);
+    }
 
     expect(
       articleSchema.safeParse({

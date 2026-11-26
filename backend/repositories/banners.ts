@@ -4,6 +4,7 @@ import { getDb } from "../db";
 export type BannerPlacement =
   | "home-top"
   | "home-middle"
+  | "home-bottom"
   | "perfumes-top"
   | "perfume-detail"
   | "articles-top"

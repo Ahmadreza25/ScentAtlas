@@ -1,7 +1,67 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ExternalLink } from "lucide-react";
 import { cn } from "cn";
-import { listActiveBanners, type BannerPlacement } from "@backend/repositories/banners";
+import { listActiveBanners, type Banner, type BannerPlacement } from "@backend/repositories/banners";
+
+const placementLabels: Record<BannerPlacement, string> = {
+  "home-top": "تبلیغ بالای صفحه اصلی",
+  "home-middle": "تبلیغ میانه صفحه اصلی",
+  "home-bottom": "تبلیغ پایین صفحه اصلی",
+  "perfumes-top": "تبلیغ بالای فهرست عطرها",
+  "perfume-detail": "تبلیغ صفحه عطر",
+  "articles-top": "تبلیغ بالای فهرست مقالات",
+  "article-detail": "تبلیغ صفحه مقاله",
+};
+
+/** قاب بنر: حاشیه گرادیانی، برچسب «تبلیغ» و واکنش ملایم هنگام هاور */
+function BannerCard({ banner, compact }: { banner: Banner; compact: boolean }) {
+  const external = banner.linkUrl ? /^https?:\/\//i.test(banner.linkUrl) : false;
+
+  const body = (
+    <div className="bg-card relative overflow-hidden rounded-[calc(1.5rem-1px)]">
+      <div className={cn("relative w-full", compact ? "aspect-[16/10]" : "aspect-[16/9] sm:aspect-[21/8]")}>
+        <Image
+          src={banner.imageUrl}
+          alt={banner.title}
+          fill
+          sizes={compact ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 1024px) 100vw, 1200px"}
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          unoptimized={banner.imageUrl.startsWith("/api/")}
+        />
+        <span className="absolute start-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-sm">
+          تبلیغ
+        </span>
+        {banner.linkUrl ? (
+          <span className="text-cocoa absolute end-3 bottom-3 flex size-9 items-center justify-center rounded-full bg-white/90 shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5">
+            <ExternalLink className="size-4" aria-hidden />
+          </span>
+        ) : null}
+      </div>
+    </div>
+  );
+
+  const shell = cn(
+    "group from-brand-from/45 via-peach-light/35 to-gold/35 relative block rounded-3xl bg-linear-to-br p-px shadow-sm transition-shadow duration-300",
+    banner.linkUrl && "focus-visible:ring-ring outline-none hover:shadow-xl focus-visible:ring-2",
+  );
+
+  if (!banner.linkUrl) {
+    return <div className={shell}>{body}</div>;
+  }
+
+  return (
+    <Link
+      href={banner.linkUrl}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      title={banner.title}
+      className={shell}
+    >
+      {body}
+    </Link>
+  );
+}
 
 /**
  * بنرهای فعال و داخل بازه تاریخ یک جایگاه؛ در نبود بنر چیزی رندر نمی‌شود.
@@ -12,39 +72,12 @@ export function BannerSlot({ placement, className }: { placement: BannerPlacemen
   if (banners.length === 0) return null;
 
   return (
-    <section aria-label="بنر تبلیغاتی" className={cn("w-full space-y-4", className ?? "px-6 pt-6")}>
-      {banners.map((banner) => {
-        const image = (
-          <span className="relative block aspect-[3/1] w-full overflow-hidden rounded-2xl border bg-white">
-            <Image
-              src={banner.imageUrl}
-              alt={banner.title}
-              fill
-              sizes="100vw"
-              className="object-cover"
-              unoptimized={banner.imageUrl.startsWith("/api/media/")}
-            />
-            <span className="sr-only">{banner.title}</span>
-          </span>
-        );
-
-        if (!banner.linkUrl) {
-          return <div key={banner.id}>{image}</div>;
-        }
-
-        const external = /^https?:\/\//.test(banner.linkUrl);
-        return (
-          <Link
-            key={banner.id}
-            href={banner.linkUrl}
-            target={external ? "_blank" : undefined}
-            rel={external ? "noopener noreferrer" : undefined}
-            className="focus-visible:ring-ring block rounded-2xl outline-none focus-visible:ring-2"
-          >
-            {image}
-          </Link>
-        );
-      })}
+    <section aria-label={placementLabels[placement]} className={cn("w-full", className ?? "px-6 py-6")}>
+      <div className={cn(banners.length > 1 && "grid gap-4 md:grid-cols-2")}>
+        {banners.map((banner) => (
+          <BannerCard key={banner.id} banner={banner} compact={banners.length > 1} />
+        ))}
+      </div>
     </section>
   );
 }
