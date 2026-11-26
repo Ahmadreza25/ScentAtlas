@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  FileText,
   Images,
   LayoutDashboard,
   Megaphone,
@@ -34,6 +35,7 @@ export const adminSections: NavItem[] = [
   { href: "/admin/banners", label: "تبلیغات و بنرها", description: "جایگاه و بازه نمایش", icon: Megaphone },
   { href: "/admin/media", label: "کتابخانه رسانه", description: "آپلود و مدیریت تصویر", icon: Images },
   { href: "/admin/content", label: "برندها", description: "ساخت، ویرایش، صفحه برند", icon: Store },
+  { href: "/admin/pages/about", label: "صفحه درباره ما", description: "متن، نقشه راه و سئو", icon: FileText },
   { href: "/admin/users", label: "کاربران و دسترسی‌ها", description: "نقش‌ها و مدیران", icon: Users },
   { href: "/admin/seo", label: "تنظیمات سئو", description: "عنوان، توضیحات، تصویر", icon: SearchCheck },
 ];
@@ -72,7 +74,9 @@ export function AdminNav({ draftCount }: { draftCount: number }) {
                   <span
                     className={cn(
                       "ms-auto rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums",
-                      active ? "bg-primary-foreground/20" : "bg-amber-500/15 text-amber-700 dark:text-amber-400",
+                      active
+                        ? "bg-primary-foreground/20"
+                        : "bg-amber-500/15 text-amber-700 dark:text-amber-400",
                     )}
                     aria-label={`${draftCount} پیش‌نویس`}
                   >

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { concentrationLabels, genderLabels, seasonLabels } from "@/lib/format";
+import { aboutContentSchema, type AboutContent } from "@/modules/about/lib/content";
 import { fragranceFamilies } from "@/modules/notes/data/families";
 import type { Concentration, PerfumeGender, Season } from "@/types/common";
 
@@ -140,6 +141,28 @@ export const brandCreateSchema = brandSchema.extend({
 });
 
 export type BrandCreateInput = z.infer<typeof brandCreateSchema>;
+
+/**
+ * فرم ویرایش صفحه «درباره ما»؛ فهرست فناوری‌ها در فرم به شکل متن جداشده با ویرگول
+ * نگه داشته می‌شود و پیش از ارسال به آرایه تبدیل می‌شود.
+ */
+export const aboutPageFormSchema = aboutContentSchema
+  .omit({ currentStack: true, upcomingStack: true })
+  .extend({
+    currentStack: z.string().trim().max(1000, "فهرست فناوری‌ها بیش از حد طولانی است"),
+    upcomingStack: z.string().trim().max(1000, "فهرست فناوری‌ها بیش از حد طولانی است"),
+  });
+
+export type AboutPageFormInput = z.infer<typeof aboutPageFormSchema>;
+
+/** تبدیل مقادیر فرم درباره ما به محتوای ساختاریافته برای ذخیره در دیتابیس */
+export function toAboutContent(values: AboutPageFormInput): AboutContent {
+  return {
+    ...values,
+    currentStack: splitList(values.currentStack),
+    upcomingStack: splitList(values.upcomingStack),
+  };
+}
 
 /** تبدیل فیلد متنی جداشده با ویرگول به آرایه */
 export function splitList(value: string): string[] {

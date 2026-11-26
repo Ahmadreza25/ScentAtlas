@@ -293,6 +293,17 @@ const migrations: { version: number; sql: string }[] = [
       CREATE INDEX idx_banners_placement ON banners (placement, active, sort_order);
     `,
   },
+  {
+    version: 7,
+    // محتوای ویرایش‌پذیر صفحه‌های ثابت سایت (فعلاً صفحه درباره ما)
+    sql: `
+      CREATE TABLE site_pages (
+        key TEXT PRIMARY KEY,
+        content TEXT NOT NULL,
+        updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+    `,
+  },
 ];
 
 export function migrate(db: DatabaseSync) {

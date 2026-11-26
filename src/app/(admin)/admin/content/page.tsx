@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Pencil } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { AdminSkeleton } from "@/modules/admin/components/admin-skeleton";
 import { BrandManager } from "@/modules/admin/components/brand-manager";
@@ -47,10 +48,16 @@ async function Content() {
             صفحه «درباره ما»
           </CardTitle>
           <CardDescription>
-            این صفحه در کد سایت ثابت است؛ برای ویرایش متن آن فایل about را تغییر دهید.
+            متن معرفی، نقشه راه، فناوری‌ها و تنظیمات سئوی این صفحه حالا از پنل مدیریت قابل ویرایش است.
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex flex-wrap items-center gap-3">
+          <Button size="sm" asChild>
+            <Link href="/admin/pages/about">
+              <Pencil aria-hidden />
+              ویرایش صفحه درباره ما
+            </Link>
+          </Button>
           <Link href="/about" className="text-primary text-sm underline underline-offset-4" target="_blank">
             مشاهده صفحه درباره ما
           </Link>
