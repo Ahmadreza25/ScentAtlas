@@ -258,6 +258,41 @@ const migrations: { version: number; sql: string }[] = [
       CREATE INDEX idx_banners_placement ON banners (placement, active, sort_order);
     `,
   },
+  {
+    version: 6,
+    // افزودن جایگاه «پایین صفحه اصلی»؛ CHECK placement قابل ALTER نیست و جدول بازسازی می‌شود
+    sql: `
+      CREATE TABLE banners_new (
+        id INTEGER PRIMARY KEY,
+        title TEXT NOT NULL,
+        image_url TEXT NOT NULL,
+        link_url TEXT,
+        placement TEXT NOT NULL DEFAULT 'home-top' CHECK (placement IN (
+          'home-top',
+          'home-middle',
+          'home-bottom',
+          'perfumes-top',
+          'perfume-detail',
+          'articles-top',
+          'article-detail'
+        )),
+        starts_at TEXT,
+        ends_at TEXT,
+        active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1)),
+        sort_order INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+
+      INSERT INTO banners_new (id, title, image_url, link_url, placement, starts_at, ends_at, active, sort_order, created_at)
+      SELECT id, title, image_url, link_url, placement, starts_at, ends_at, active, sort_order, created_at
+      FROM banners;
+
+      DROP TABLE banners;
+      ALTER TABLE banners_new RENAME TO banners;
+
+      CREATE INDEX idx_banners_placement ON banners (placement, active, sort_order);
+    `,
+  },
 ];
 
 export function migrate(db: DatabaseSync) {
@@ -280,6 +315,16 @@ export function migrate(db: DatabaseSync) {
 
     db.exec("BEGIN IMMEDIATE");
     try {
+      // چند پردازه Next (مثلاً هنگام build) هم‌زمان مهاجرت می‌کنند؛ بعد از گرفتن قفل
+      // دوباره بررسی می‌شود تا نسخه‌ای که پردازه دیگر ثبت کرده دوباره اجرا نشود.
+      const alreadyApplied = db
+        .prepare("SELECT 1 AS applied FROM schema_migrations WHERE version = ?")
+        .get(migration.version);
+      if (alreadyApplied) {
+        db.exec("COMMIT");
+        continue;
+      }
+
       db.exec(migration.sql);
       db.prepare("INSERT INTO schema_migrations (version) VALUES (?)").run(migration.version);
       db.exec("COMMIT");

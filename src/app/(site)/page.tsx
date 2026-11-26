@@ -278,6 +278,8 @@ export default function HomePage() {
         </section>
       ) : null}
 
+      <BannerSlot placement="home-bottom" />
+
       <section className="w-full px-6 pb-16">
         <Card className="overflow-hidden">
           <CardContent className="flex flex-col items-center gap-4 p-10 text-center">
