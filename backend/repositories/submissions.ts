@@ -122,3 +122,14 @@ export function countSubmissions(status?: SubmissionStatus): number {
     : (db.prepare("SELECT COUNT(*) AS c FROM perfume_submissions").get() as { c: number });
   return Number(row.c);
 }
+
+/** معرفی‌های ثبت‌شده توسط یک کاربر (برای صفحه حساب کاربری) */
+export function listSubmissionsByAuthor(authorName: string, limit = 50): Submission[] {
+  const rows = getDb()
+    .prepare(
+      `SELECT id, name, brand, family_id, gender, concentration, release_year, description, experience, author_name, photo_url, status, created_at
+       FROM perfume_submissions WHERE author_name = ? ORDER BY created_at DESC LIMIT ?`,
+    )
+    .all(authorName, limit) as unknown as SubmissionRow[];
+  return rows.map(toSubmission);
+}
