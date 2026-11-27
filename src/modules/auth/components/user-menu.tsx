@@ -89,14 +89,14 @@ export function UserMenu() {
               پنل مدیریت
             </Link>
           </Button>
-        ) : null}
-
-        <Button variant="ghost" size="sm" className="w-full justify-start" asChild>
-          <Link href="/account">
-            <UserRound aria-hidden />
-            حساب کاربری
-          </Link>
-        </Button>
+        ) : (
+          <Button variant="ghost" size="sm" className="w-full justify-start" asChild>
+            <Link href="/account">
+              <UserRound aria-hidden />
+              حساب کاربری
+            </Link>
+          </Button>
+        )}
 
         <Button variant="ghost" size="sm" className="w-full justify-start" onClick={logout}>
           <LogOut aria-hidden />
