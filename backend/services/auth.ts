@@ -142,3 +142,8 @@ export async function loginUser(input: { email: string; password: string }): Pro
 export function getUserBySessionToken(token: string): SessionUser | undefined {
   return findUserBySessionToken(token);
 }
+
+/** آیا این ایمیل طبق ADMIN_EMAILS ادمین است؟ — منبع حقیقت نقش ادمین همین متغیر است */
+export function isEmailAdmin(email: string): boolean {
+  return getAdminEmails().includes(normalizeEmail(email));
+}
