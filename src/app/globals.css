@@ -47,14 +47,13 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* ---------- پالت برند اطلس رایحه ---------- */
+  /* ---------- پالت برند اطلس رایحه — طلایی و سبز تیره ---------- */
   /* توکن‌های ثابت برند (در هر دو تم یکسان) */
-  --color-brand-from: #d39a86;
-  --color-brand-to: #9c6656;
-  --color-peach-light: #e8c1b1;
-  --color-peach-soft: #f2ddd3;
-  --color-cocoa: #3b2924;
-  --color-gold: #f5c323;
+  --color-brand-from: #c6a15b;
+  --color-brand-to: #174c4b;
+  --color-peach-light: #d8bd82;
+  --color-peach-soft: #f1e7d2;
+  --color-cocoa: #292725;
 
   /* توکن‌های وابسته به تم */
   --color-primary-hover: var(--primary-hover);
@@ -69,101 +68,104 @@
   --color-category-card: var(--category-card);
   --color-category-border: var(--category-border);
   --color-footer: var(--footer);
+  --color-gold: var(--gold);
 }
 
-/* ---------- تم لایت: کرم و بژ گرم ---------- */
+/* ---------- تم لایت: کرم گرم با طلایی کلاسیک ---------- */
 :root {
-  --background: #f8f7f3;
-  --foreground: #111827;
+  --background: #f7f3ea;
+  --foreground: #171717;
   --card: #ffffff;
-  --card-foreground: #111827;
-  --popover: #ffffff;
-  --popover-foreground: #111827;
-  --primary: #d39a86;
-  --primary-foreground: #351d18;
-  --primary-hover: #bc7f6c;
-  --primary-active: #a96856;
-  --secondary: #efe5de;
-  --secondary-foreground: #704a3e;
-  --muted: #f1efeb;
-  --muted-foreground: #6b6f73;
-  --accent: #efe5de;
-  --accent-foreground: #704a3e;
+  --card-foreground: #171717;
+  --popover: #fffdf8;
+  --popover-foreground: #171717;
+  --primary: #b28a3e;
+  --primary-foreground: #171717;
+  --primary-hover: #9c7a35;
+  --primary-active: #8a6c2c;
+  --secondary: #292725;
+  --secondary-foreground: #fffdf8;
+  --muted: #f1ede2;
+  --muted-foreground: #6f6a61;
+  --accent: #ece5d6;
+  --accent-foreground: #171717;
   --destructive: #b85c56;
-  --border: #d8d1c9;
-  --input: #d8d1c9;
-  --ring: #b87e6b;
-  --chart-1: #d39a86;
-  --chart-2: #9c6656;
-  --chart-3: #e8c1b1;
-  --chart-4: #f5c323;
-  --chart-5: #53606a;
-  --rose-brown: #9c6656;
+  --border: #e5ded1;
+  --input: #e5ded1;
+  --ring: #b28a3e;
+  --chart-1: #b28a3e;
+  --chart-2: #287a73;
+  --chart-3: #d8bd82;
+  --chart-4: #174c4b;
+  --chart-5: #6f6a61;
+  --rose-brown: #b28a3e;
   --success: #6f9873;
   --warning: #d9a441;
-  --visual-from: #e7ddd0;
-  --visual-to: #cbbbaa;
-  --visual-icon: #80604c;
-  --on-visual: #3b2924;
-  --category-card: #faf8f5;
-  --category-border: #d9b4a5;
-  --footer: #f1efeb;
+  --visual-from: #f7f3ea;
+  --visual-to: #eae3d3;
+  --visual-icon: #b28a3e;
+  --on-visual: #171717;
+  --category-card: #fffdf8;
+  --category-border: #e5ded1;
+  --footer: #f1ede2;
+  --gold: #b28a3e;
   --radius: 0.625rem;
-  --sidebar: #f1efeb;
-  --sidebar-foreground: #111827;
-  --sidebar-primary: #d39a86;
-  --sidebar-primary-foreground: #351d18;
-  --sidebar-accent: #efe5de;
-  --sidebar-accent-foreground: #704a3e;
-  --sidebar-border: #d8d1c9;
-  --sidebar-ring: #b87e6b;
+  --sidebar: #fffdf8;
+  --sidebar-foreground: #171717;
+  --sidebar-primary: #b28a3e;
+  --sidebar-primary-foreground: #171717;
+  --sidebar-accent: #ece5d6;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #e5ded1;
+  --sidebar-ring: #b28a3e;
 }
 
-/* ---------- تم دارک: سرمه‌ای عمیق ---------- */
+/* ---------- تم دارک: سبز تیره لوکس با طلایی ---------- */
 .dark {
-  --background: #0d1b34;
-  --foreground: #f7f4ef;
-  --card: #17345c;
-  --card-foreground: #f3f1ec;
-  --popover: #122747;
-  --popover-foreground: #f7f4ef;
-  --primary: #d39a86;
-  --primary-foreground: #321c18;
-  --primary-hover: #e0aa94;
-  --primary-active: #b87d6b;
-  --secondary: #27466f;
-  --secondary-foreground: #e9edf2;
-  --muted: #17345d;
-  --muted-foreground: #aeb8c6;
-  --accent: #1d416f;
-  --accent-foreground: #f3f1ec;
+  --background: #101a17;
+  --foreground: #f8f6f0;
+  --card: #1d3028;
+  --card-foreground: #f8f6f0;
+  --popover: #1d3028;
+  --popover-foreground: #f8f6f0;
+  --primary: #c6a15b;
+  --primary-foreground: #101a17;
+  --primary-hover: #e4c982;
+  --primary-active: #b18f43;
+  --secondary: #174c4b;
+  --secondary-foreground: #f8f6f0;
+  --muted: #18271f;
+  --muted-foreground: #b9c4bd;
+  --accent: #174c4b;
+  --accent-foreground: #f8f6f0;
   --destructive: #c96b63;
-  --border: #294363;
-  --input: #294363;
-  --ring: #c08a76;
-  --chart-1: #d39a86;
-  --chart-2: #e8c1b1;
-  --chart-3: #c08a76;
-  --chart-4: #f5c323;
-  --chart-5: #78869a;
-  --rose-brown: #e7b09b;
-  --success: #7ead87;
+  --border: #385047;
+  --input: #385047;
+  --ring: #c6a15b;
+  --chart-1: #c6a15b;
+  --chart-2: #287a73;
+  --chart-3: #e4c982;
+  --chart-4: #174c4b;
+  --chart-5: #b9c4bd;
+  --gold: #c6a15b;
+  --rose-brown: #e4c982;
+  --success: #7ea884;
   --warning: #e4b34b;
-  --visual-from: #202326;
-  --visual-to: #0a1728;
-  --visual-icon: #d39a86;
-  --on-visual: #f4efe7;
-  --category-card: #142b4c;
-  --category-border: #80685f;
-  --footer: #0a172d;
-  --sidebar: #122747;
-  --sidebar-foreground: #f7f4ef;
-  --sidebar-primary: #d39a86;
-  --sidebar-primary-foreground: #321c18;
-  --sidebar-accent: #1d416f;
-  --sidebar-accent-foreground: #f3f1ec;
-  --sidebar-border: #294363;
-  --sidebar-ring: #c08a76;
+  --visual-from: #1d3028;
+  --visual-to: #101a17;
+  --visual-icon: #e4c982;
+  --on-visual: #f8f6f0;
+  --category-card: #1d3028;
+  --category-border: #385047;
+  --footer: #0c1411;
+  --sidebar: #1d3028;
+  --sidebar-foreground: #f8f6f0;
+  --sidebar-primary: #c6a15b;
+  --sidebar-primary-foreground: #101a17;
+  --sidebar-accent: #174c4b;
+  --sidebar-accent-foreground: #f8f6f0;
+  --sidebar-border: #385047;
+  --sidebar-ring: #c6a15b;
 }
 
 @layer base {

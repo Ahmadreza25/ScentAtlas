@@ -169,7 +169,7 @@ export default async function PerfumePage({ params }: PageProps) {
                   family ? (
                     <Link
                       href={`/notes#family-${family.id}`}
-                      className="text-amber-600 underline-offset-4 hover:underline dark:text-amber-400"
+                      className="text-rose-brown underline-offset-4 hover:underline"
                     >
                       {family.name}
                     </Link>

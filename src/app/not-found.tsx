@@ -10,7 +10,7 @@ export default async function NotFound() {
   return (
     <SiteShell faYear={faYear} searchItems={getSearchItems()}>
       <main className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center">
-        <p dir="ltr" className="text-8xl font-black text-amber-500/80">
+        <p dir="ltr" className="text-gold text-8xl font-black opacity-80">
           ۴۰۴
         </p>
         <h1 className="text-2xl font-black">صفحه‌ای که دنبالش بودید پیدا نشد</h1>

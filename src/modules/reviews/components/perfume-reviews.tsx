@@ -49,7 +49,7 @@ export function PerfumeReviews({ perfumeSlug, perfumeName }: { perfumeSlug: stri
                     key={star}
                     className={
                       average !== null && star <= Math.round(average)
-                        ? "size-4 fill-current text-amber-500"
+                        ? "text-gold size-4 fill-current"
                         : "text-muted-foreground/30 size-4"
                     }
                   />
@@ -76,7 +76,7 @@ export function PerfumeReviews({ perfumeSlug, perfumeName }: { perfumeSlug: stri
                           className="text-muted-foreground flex items-center gap-1 text-xs"
                           aria-label={`${toFaDigits(review.rating)} از ۵`}
                         >
-                          <Star className="size-3 fill-current text-amber-500" aria-hidden />
+                          <Star className="text-gold size-3 fill-current" aria-hidden />
                           {toFaDigits(review.rating)}
                         </span>
                       </div>
