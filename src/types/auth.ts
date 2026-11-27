@@ -13,6 +13,8 @@ export interface SessionUser {
 /** پاسخ `/api/auth/me` */
 export interface MeResponse {
   user: SessionUser | null;
+  /** نقش ادمین بر اساس ADMIN_EMAILS محاسبه می‌شود (منبع حقیقت متغیر محیطی است) */
+  isAdmin: boolean;
 }
 
 /** پاسخ ثبت‌نام و ورود */

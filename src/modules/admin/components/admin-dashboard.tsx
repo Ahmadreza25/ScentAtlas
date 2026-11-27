@@ -5,6 +5,7 @@ import { BookOpen, Layers, Mail, MessageSquare, Sparkles, Star, UserRound, Users
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getSessionUser } from "@backend/http/session";
+import { isEmailAdmin } from "@backend/services/auth";
 import { getAllPerfumes } from "@backend/repositories/perfumes";
 import { getAdminOverview } from "@backend/repositories/stats";
 import type { SubmissionStatus } from "@backend/repositories/submissions";
@@ -31,7 +32,8 @@ export async function AdminDashboard() {
 
   const user = await getSessionUser();
   if (!user) redirect("/login?next=/admin");
-  if (user.role !== "admin") redirect("/");
+  // دسترسی ادمین از ADMIN_EMAILS محاسبه می‌شود؛ نقش ذخیره‌شده منبع حقیقت نیست
+  if (!isEmailAdmin(user.email)) redirect("/");
 
   const overview = getAdminOverview();
   const perfumes = getAllPerfumes();

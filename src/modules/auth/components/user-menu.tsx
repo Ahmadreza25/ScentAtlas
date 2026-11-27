@@ -18,12 +18,16 @@ export function UserMenu() {
   const router = useRouter();
   const pathname = usePathname();
   const [user, setUser] = useState<SessionUser | null | undefined>(undefined);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     let active = true;
     apiRequest<MeResponse>("/api/auth/me")
       .then((response) => {
-        if (active) setUser(response.user);
+        if (active) {
+          setUser(response.user);
+          setIsAdmin(response.isAdmin);
+        }
       })
       .catch(() => {
         if (active) setUser(null);
@@ -75,14 +79,14 @@ export function UserMenu() {
           <p dir="ltr" className="text-muted-foreground truncate text-start text-xs">
             {user.email}
           </p>
-          {user.role === "admin" ? (
+          {isAdmin ? (
             <Badge variant="secondary" className="mt-1">
               مدیر
             </Badge>
           ) : null}
         </div>
 
-        {user.role === "admin" ? (
+        {isAdmin ? (
           <Button variant="outline" size="sm" className="w-full justify-start" asChild>
             <Link href="/admin">
               <LayoutDashboard aria-hidden />
