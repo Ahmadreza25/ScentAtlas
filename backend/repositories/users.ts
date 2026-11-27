@@ -77,3 +77,9 @@ export function listUsers(limit = 50): SessionUser[] {
 export function countUsers(): number {
   return Number((getDb().prepare("SELECT COUNT(*) AS c FROM users").get() as { c: number }).c);
 }
+
+/** به‌روزرسانی نام نمایشی کاربر (ویرایش پروفایل) */
+export function updateUserProfile(id: number, name: string): SessionUser | undefined {
+  getDb().prepare("UPDATE users SET name = ? WHERE id = ?").run(name, id);
+  return findUserById(id);
+}

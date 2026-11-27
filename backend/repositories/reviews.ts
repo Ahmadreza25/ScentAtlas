@@ -98,3 +98,14 @@ export function listRecentReviews(limit = 10): (Review & { perfumeName: string }
 export function countReviews(): number {
   return Number((getDb().prepare("SELECT COUNT(*) AS c FROM reviews").get() as { c: number }).c);
 }
+
+/** نظرهای ثبت‌شده توسط یک نویسنده (برای صفحه حساب کاربری) */
+export function listReviewsByAuthor(authorName: string, limit = 50): Review[] {
+  const rows = getDb()
+    .prepare(
+      `SELECT id, perfume_slug, author_name, rating, comment, created_at
+       FROM reviews WHERE author_name = ? ORDER BY created_at DESC LIMIT ?`,
+    )
+    .all(authorName, limit) as unknown as ReviewRow[];
+  return rows.map(toReview);
+}
