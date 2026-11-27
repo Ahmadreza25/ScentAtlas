@@ -178,6 +178,10 @@
   html {
     @apply font-sans;
   }
+  /* عنوان بخش‌ها در تم دارک طلایی می‌شوند */
+  .dark h2 {
+    color: var(--gold);
+  }
 }
 
 html {
