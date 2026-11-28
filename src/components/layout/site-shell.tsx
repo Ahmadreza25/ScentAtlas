@@ -33,13 +33,13 @@ export function SiteShell({ children, faYear, searchItems }: SiteShellProps) {
           onClick={() => setIsMenuOpen(false)}
         />
       ) : null}
-      <div className="flex min-h-svh flex-col md:ps-16">
+      <div className="flex min-h-svh flex-col">
         <SiteHeader
           isMenuOpen={isMenuOpen}
           onMenuToggle={() => setIsMenuOpen((open) => !open)}
           searchItems={searchItems}
         />
-        <div className="flex flex-1 flex-col">
+        <div className="flex flex-1 flex-col md:ps-16">
           <main className="flex-1">{children}</main>
           <SiteFooter faYear={faYear} />
         </div>
