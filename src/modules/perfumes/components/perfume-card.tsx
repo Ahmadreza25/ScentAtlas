@@ -5,16 +5,16 @@ import { concentrationLabels, genderLabels, toFaDigits } from "@/lib/format";
 import { PerfumeVisual } from "./perfume-visual";
 import type { Perfume } from "../types";
 
-/** کارت خلاصه عطر — در صفحه اصلی، لیست عطرها و عطرهای مشابه استفاده می‌شود */
+/** کارت خلاصه عطر — پهنای ثابت ۳۲۰ پیکسل؛ در صفحه اصلی، لیست عطرها و عطرهای مشابه استفاده می‌شود */
 export function PerfumeCard({ perfume }: { perfume: Perfume }) {
   return (
     <Link
       href={`/perfumes/${perfume.slug}`}
-      className="group focus-visible:ring-ring block h-full rounded-2xl outline-none focus-visible:ring-2"
+      className="group focus-visible:ring-ring mx-auto block h-full w-full max-w-[320px] rounded-2xl outline-none focus-visible:ring-2"
     >
       <Card className="h-full overflow-hidden transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
         <PerfumeVisual perfume={perfume} className="h-40" />
-        <CardContent className="space-y-3 p-5">
+        <CardContent className="space-y-3 px-5 py-0">
           <div className="flex items-start justify-between gap-2">
             <div>
               <h3 className="leading-7 font-bold">{perfume.name}</h3>
