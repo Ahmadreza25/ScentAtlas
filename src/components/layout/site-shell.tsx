@@ -25,13 +25,21 @@ export function SiteShell({ children, faYear, searchItems }: SiteShellProps) {
   return (
     <>
       <SiteSidebar isOpen={isMenuOpen} onNavigate={() => setIsMenuOpen(false)} />
-      <div className="flex min-h-svh flex-col">
+      {/* پرده تیره پشت کشوی منو — فقط در موبایل که سایدبار اورلی است */}
+      {isMenuOpen ? (
+        <div
+          className="bg-black/50 fixed inset-0 z-30 md:hidden"
+          aria-hidden
+          onClick={() => setIsMenuOpen(false)}
+        />
+      ) : null}
+      <div className="flex min-h-svh flex-col md:ps-16">
         <SiteHeader
           isMenuOpen={isMenuOpen}
           onMenuToggle={() => setIsMenuOpen((open) => !open)}
           searchItems={searchItems}
         />
-        <div className="flex flex-1 flex-col ps-16">
+        <div className="flex flex-1 flex-col">
           <main className="flex-1">{children}</main>
           <SiteFooter faYear={faYear} />
         </div>
