@@ -304,6 +304,14 @@ const migrations: { version: number; sql: string }[] = [
       );
     `,
   },
+  {
+    version: 8,
+    // متن‌های روی کارت بنر: زیرعنوان و برچسب فراخوان (CTA) — روی تصویر بنر نمایش داده می‌شوند
+    sql: `
+      ALTER TABLE banners ADD COLUMN subtitle TEXT;
+      ALTER TABLE banners ADD COLUMN cta_label TEXT;
+    `,
+  },
 ];
 
 export function migrate(db: DatabaseSync) {
