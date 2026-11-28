@@ -14,7 +14,7 @@ export function PerfumeCard({ perfume }: { perfume: Perfume }) {
     >
       <Card className="h-full overflow-hidden transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
         <PerfumeVisual perfume={perfume} className="h-40" />
-        <CardContent className="space-y-3 p-5">
+        <CardContent className="space-y-3 px-5 py-0">
           <div className="flex items-start justify-between gap-2">
             <div>
               <h3 className="leading-7 font-bold">{perfume.name}</h3>
