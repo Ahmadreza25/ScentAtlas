@@ -6,11 +6,21 @@ import {
 } from "@/modules/perfumers/lib/queries";
 
 describe("perfumers data", () => {
-  it("contains exactly 10 perfumers with unique slugs", () => {
+  it("contains exactly 50 perfumers with unique slugs", () => {
     const perfumers = getPerfumers();
-    expect(perfumers).toHaveLength(10);
+    expect(perfumers).toHaveLength(50);
     const slugs = perfumers.map((perfumer) => perfumer.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("wires an existing portrait file for every declared image", () => {
+    const { existsSync } = require("node:fs");
+    const { join } = require("node:path");
+    for (const perfumer of getPerfumers()) {
+      if (perfumer.image) {
+        expect(existsSync(join(process.cwd(), "public", perfumer.image))).toBe(true);
+      }
+    }
   });
 
   it("every perfumer has complete identity and biography", () => {
