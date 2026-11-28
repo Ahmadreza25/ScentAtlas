@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { toFaDigits } from "@/lib/format";
 import { siteConfig } from "@/lib/site-config";
+import { BottleHero } from "@/components/three/bottle-hero";
 import { notePositionTiles, PositionCard } from "@/modules/notes/components/position-card";
 import { NotesSlider } from "@/modules/notes/components/notes-slider";
 import { getNotes } from "@/modules/notes/lib/queries";
@@ -110,33 +111,38 @@ export default function HomePage() {
           <div className="bg-primary/25 dark:bg-peach-light/10 absolute end-0 top-10 size-80 rounded-full blur-3xl" />
           <div className="bg-gold/20 dark:bg-gold/10 absolute start-0 bottom-0 size-72 rounded-full blur-3xl" />
         </div>
-        <div className="flex w-full flex-col items-center gap-4 px-6 py-12 text-center md:py-16">
-          <h1 className="max-w-3xl text-3xl leading-[1.3] font-black text-balance sm:text-4xl md:text-5xl">
-            دنیای عطر و رایحه را فارسی کشف کنید
-          </h1>
-          <p className="text-muted-foreground max-w-2xl leading-7 text-pretty">{siteConfig.description}</p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button size="lg" asChild>
-              <Link href="/perfumes">
-                مشاهده عطرها
-                <ArrowLeft aria-hidden />
-              </Link>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <Link href="/notes">آشنایی با نت‌ها</Link>
-            </Button>
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-6 px-6 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)]">
+          <div className="flex flex-col items-center gap-4 text-center">
+            <h1 className="max-w-3xl text-3xl leading-[1.3] font-black text-balance sm:text-4xl md:text-5xl">
+              دنیای عطر و رایحه را فارسی کشف کنید
+            </h1>
+            <p className="text-muted-foreground max-w-2xl leading-7 text-pretty">{siteConfig.description}</p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Button size="lg" asChild>
+                <Link href="/perfumes">
+                  مشاهده عطرها
+                  <ArrowLeft aria-hidden />
+                </Link>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <Link href="/notes">آشنایی با نت‌ها</Link>
+              </Button>
+            </div>
+            <div className="mt-2 grid w-full max-w-md grid-cols-3 gap-3 text-center">
+              {statItems.map(({ icon: Icon, label, value }) => (
+                <div
+                  key={label}
+                  className="bg-card/60 flex flex-col items-center gap-0.5 rounded-2xl border p-3 backdrop-blur"
+                >
+                  <Icon className="text-rose-brown size-5" aria-hidden />
+                  <span className="text-xl font-black">{toFaDigits(value)}</span>
+                  <span className="text-muted-foreground text-xs">{label}</span>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="mt-2 grid grid-cols-3 gap-3 text-center">
-            {statItems.map(({ icon: Icon, label, value }) => (
-              <div
-                key={label}
-                className="bg-card/60 flex flex-col items-center gap-0.5 rounded-2xl border p-3 backdrop-blur"
-              >
-                <Icon className="text-rose-brown size-5" aria-hidden />
-                <span className="text-xl font-black">{toFaDigits(value)}</span>
-                <span className="text-muted-foreground text-xs">{label}</span>
-              </div>
-            ))}
+          <div className="relative h-[320px] sm:h-[400px] lg:h-[470px]">
+            <BottleHero />
           </div>
         </div>
       </section>
