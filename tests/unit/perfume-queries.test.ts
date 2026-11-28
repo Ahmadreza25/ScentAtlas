@@ -93,7 +93,7 @@ describe("perfume queries", () => {
   it("site stats are consistent with data", () => {
     const stats = getSiteStats();
     expect(stats.perfumes).toBe(getAllPerfumes().length);
-    expect(stats.families).toBe(8);
+    expect(stats.families).toBe(16);
     expect(stats.notes).toBeGreaterThan(40);
   });
 });
