@@ -229,6 +229,8 @@ describe("admin form schemas", () => {
   it("validates banner and article payloads", () => {
     const banner = {
       title: "بنر",
+      subtitle: "مجموعه تازه رایحه‌های تابستانی",
+      ctaLabel: "مشاهده عطرها",
       imageUrl: "/api/media/x.webp",
       linkUrl: "",
       placement: "home-middle",
@@ -239,6 +241,8 @@ describe("admin form schemas", () => {
     };
 
     expect(bannerSchema.safeParse(banner).success).toBe(true);
+    expect(bannerSchema.safeParse({ ...banner, subtitle: "", ctaLabel: "" }).success).toBe(true);
+    expect(bannerSchema.safeParse({ ...banner, subtitle: "ط".repeat(141) }).success).toBe(false);
     expect(bannerSchema.safeParse({ ...banner, placement: "home-bottom" }).success).toBe(true);
     expect(bannerSchema.safeParse({ ...banner, linkUrl: "https://example.com/campaign" }).success).toBe(true);
     expect(bannerSchema.safeParse({ ...banner, linkUrl: "javascript:alert(1)" }).success).toBe(false);

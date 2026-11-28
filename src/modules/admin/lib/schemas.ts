@@ -77,6 +77,10 @@ export type PerfumeFormInput = z.infer<typeof perfumeFormSchema>;
 /** بنر تبلیغاتی صفحه اصلی */
 export const bannerSchema = z.object({
   title: z.string().trim().min(2, "عنوان بنر حداقل ۲ حرف").max(80, "عنوان حداکثر ۸۰ حرف"),
+  /** زیرعنوان اختیاری که روی تصویر بنر نمایش داده می‌شود */
+  subtitle: optionalText(140),
+  /** برچسب فراخوان اختیاری (متن دکمه روی بنر) */
+  ctaLabel: optionalText(30),
   imageUrl: z.string().trim().min(1, "تصویر بنر را انتخاب کنید").max(300, "آدرس تصویر بیش از حد طولانی است"),
   linkUrl: safeBannerLink,
   placement: z.enum([

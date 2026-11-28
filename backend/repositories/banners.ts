@@ -13,6 +13,10 @@ export type BannerPlacement =
 export interface Banner {
   id: number;
   title: string;
+  /** زیرعنوان روی کارت بنر — اختیاری */
+  subtitle: string | null;
+  /** برچسب فراخوان (CTA) — اختیاری؛ فقط با لینک معنا دارد */
+  ctaLabel: string | null;
   imageUrl: string;
   linkUrl: string | null;
   placement: BannerPlacement;
@@ -24,6 +28,8 @@ export interface Banner {
 
 export interface BannerInput {
   title: string;
+  subtitle?: string | null;
+  ctaLabel?: string | null;
   imageUrl: string;
   linkUrl?: string | null;
   placement: BannerPlacement;
@@ -36,6 +42,8 @@ export interface BannerInput {
 interface BannerRow {
   id: number;
   title: string;
+  subtitle: string | null;
+  cta_label: string | null;
   image_url: string;
   link_url: string | null;
   placement: BannerPlacement;
@@ -46,7 +54,7 @@ interface BannerRow {
 }
 
 const bannerSelect = `
-  SELECT id, title, image_url, link_url, placement, starts_at, ends_at, active, sort_order
+  SELECT id, title, subtitle, cta_label, image_url, link_url, placement, starts_at, ends_at, active, sort_order
   FROM banners
 `;
 
@@ -54,6 +62,8 @@ function toBanner(row: BannerRow): Banner {
   return {
     id: Number(row.id),
     title: row.title,
+    subtitle: row.subtitle,
+    ctaLabel: row.cta_label,
     imageUrl: row.image_url,
     linkUrl: row.link_url,
     placement: row.placement,
@@ -89,11 +99,13 @@ export function listActiveBanners(placement: BannerPlacement): Banner[] {
 export function createBanner(input: BannerInput): Banner {
   const result = getDb()
     .prepare(
-      `INSERT INTO banners (title, image_url, link_url, placement, starts_at, ends_at, active, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO banners (title, subtitle, cta_label, image_url, link_url, placement, starts_at, ends_at, active, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(
       input.title.trim(),
+      input.subtitle?.trim() || null,
+      input.ctaLabel?.trim() || null,
       input.imageUrl.trim(),
       input.linkUrl?.trim() || null,
       input.placement,
@@ -115,6 +127,8 @@ export function updateBanner(id: number, input: Partial<BannerInput>): Banner | 
 
   const next = {
     title: input.title?.trim() ?? current.title,
+    subtitle: input.subtitle === undefined ? current.subtitle : input.subtitle?.trim() || null,
+    ctaLabel: input.ctaLabel === undefined ? current.cta_label : input.ctaLabel?.trim() || null,
     imageUrl: input.imageUrl?.trim() ?? current.image_url,
     linkUrl: input.linkUrl === undefined ? current.link_url : input.linkUrl?.trim() || null,
     placement: input.placement ?? current.placement,
@@ -126,11 +140,13 @@ export function updateBanner(id: number, input: Partial<BannerInput>): Banner | 
 
   getDb()
     .prepare(
-      `UPDATE banners SET title = ?, image_url = ?, link_url = ?, placement = ?,
+      `UPDATE banners SET title = ?, subtitle = ?, cta_label = ?, image_url = ?, link_url = ?, placement = ?,
         starts_at = ?, ends_at = ?, active = ?, sort_order = ? WHERE id = ?`,
     )
     .run(
       next.title,
+      next.subtitle,
+      next.ctaLabel,
       next.imageUrl,
       next.linkUrl,
       next.placement,

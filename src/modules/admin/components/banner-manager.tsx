@@ -30,6 +30,8 @@ import { bannerSchema, type BannerFormInput } from "../lib/schemas";
 
 const emptyBanner: BannerFormInput = {
   title: "",
+  subtitle: "",
+  ctaLabel: "",
   imageUrl: "",
   linkUrl: "",
   placement: "home-top",
@@ -42,6 +44,8 @@ const emptyBanner: BannerFormInput = {
 function toForm(banner: Banner): BannerFormInput {
   return {
     title: banner.title,
+    subtitle: banner.subtitle ?? "",
+    ctaLabel: banner.ctaLabel ?? "",
     imageUrl: banner.imageUrl,
     linkUrl: banner.linkUrl ?? "",
     placement: banner.placement,
@@ -272,6 +276,30 @@ export function BannerManager({ items, media }: { items: Banner[]; media: MediaO
                   aria-invalid={Boolean(errors.title)}
                 />
                 {errors.title ? <p className="text-destructive text-xs">{errors.title.message}</p> : null}
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="banner-subtitle" className="text-sm font-medium">
+                  زیرعنوان (روی بنر نمایش داده می‌شود)
+                </label>
+                <Input
+                  id="banner-subtitle"
+                  placeholder="مثلاً مجموعه تازه رایحه‌های تابستانی با تخفیف ویژه"
+                  {...register("subtitle")}
+                  aria-invalid={Boolean(errors.subtitle)}
+                />
+                {errors.subtitle ? <p className="text-destructive text-xs">{errors.subtitle.message}</p> : null}
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="banner-cta" className="text-sm font-medium">
+                  متن دکمه فراخوان (اختیاری)
+                </label>
+                <Input
+                  id="banner-cta"
+                  placeholder="مثلاً مشاهده عطرها"
+                  {...register("ctaLabel")}
+                  aria-invalid={Boolean(errors.ctaLabel)}
+                />
+                {errors.ctaLabel ? <p className="text-destructive text-xs">{errors.ctaLabel.message}</p> : null}
               </div>
               <div className="space-y-1.5">
                 <label htmlFor="banner-link" className="text-sm font-medium">
