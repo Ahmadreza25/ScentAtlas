@@ -1,3 +1,5 @@
+import { join } from "node:path";
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   getCatalogPerfumesByPerfumer,
@@ -14,8 +16,6 @@ describe("perfumers data", () => {
   });
 
   it("wires an existing portrait file for every declared image", () => {
-    const { existsSync } = require("node:fs");
-    const { join } = require("node:path");
     for (const perfumer of getPerfumers()) {
       if (perfumer.image) {
         expect(existsSync(join(process.cwd(), "public", perfumer.image))).toBe(true);
