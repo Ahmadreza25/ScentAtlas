@@ -62,7 +62,8 @@ export const perfumers: Perfumer[] = [
       { name: "سی‌کی وان", year: 1994, house: "کالوین کلاین" },
       { name: "گل کِنزو", year: 2000, house: "کِنزو" },
     ],
-    catalogSlugs: ["giorgio-armani-acqua-di-gio"],
+        image: "/perfumers/alberto-morillas.jpg",
+catalogSlugs: ["giorgio-armani-acqua-di-gio"],
   },
   {
     slug: "jacques-cavallier-belletrud",
@@ -259,7 +260,8 @@ export const perfumers: Perfumer[] = [
     signaturePerfumes: [
       { name: "فوژر رویال", year: 1882, house: "اوبیگه‌تان" },
     ],
-    catalogSlugs: [],
+        image: "/perfumers/paul-parquet.jpg",
+catalogSlugs: [],
   },
   {
     slug: "paul-vacher",
@@ -379,7 +381,8 @@ export const perfumers: Perfumer[] = [
       { name: "سی", year: 2013, house: "جورجیو آرمانی" },
       { name: "گالوپ د ارمس", year: 2016, house: "ارمس" },
     ],
-    catalogSlugs: [],
+        image: "/perfumers/christine-nagel.jpg",
+catalogSlugs: [],
   },
   {
     slug: "olivier-polge",
