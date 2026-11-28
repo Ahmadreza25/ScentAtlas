@@ -1270,5 +1270,125 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Yuzu_oranges_(6459456959).jpg"
+  },
+  "mimosa": {
+    "author": "Minja Klarić",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Honey_bee_on_Acacia_dealbata_blossom-bs.jpg"
+  },
+  "linden-blossom": {
+    "author": "No machine-readable author provided. Grondin assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Tilleul_en_fleur_03.jpg"
+  },
+  "carnation": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "immortelle": {
+    "author": "Iurie",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Helichrysum_italicum_flowers_(not_sure_about_this).jpg"
+  },
+  "chamomile": {
+    "author": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dülmen,_Brachliegendes_Feld_mit_Wildblumen_--_2021_--_9774.jpg"
+  },
+  "hay": {
+    "author": "Fir0002",
+    "license": "GFDL 1.2",
+    "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+    "source": "https://commons.wikimedia.org/wiki/File:Field_of_hay_bales_-_omeo.jpg"
+  },
+  "ambrette": {
+    "author": "Steffen Bauer (www.saatpilot.de)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Abelmoschus_sagittifolius_(arrowleaf_abelmoschus),_seeds_(SaatPilot).jpg"
+  },
+  "opoponax": {
+    "author": "Maša Sinreih in Valentina Vivod",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Opoponax1.JPG"
+  },
+  "styrax": {
+    "author": "Dick Culbert from Gibsons, B.C., Canada",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Styrax_officinalis--_the_Snowdrop_Bush_(27289259664).jpg"
+  },
+  "calone": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "solar-notes": {
+    "author": "Scent Atlas",
+    "license": "Scent Atlas template",
+    "licenseUrl": "",
+    "source": ""
+  },
+  "passion-fruit": {
+    "author": "Path slopu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Passion_fruit_shell.jpg"
+  },
+  "watermelon": {
+    "author": "Funmoring46",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Slices_of_watermelon.jpg"
+  },
+  "date": {
+    "author": "Mona Hassan Abo-Abda",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dates_harvest.jpg"
+  },
+  "chestnut": {
+    "author": "Benjamin Gimmel, BenHur",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Frucht_der_Edelkastanie.jpg"
+  },
+  "mulberry": {
+    "author": "Magdalena Šajinovićová",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Morus_nigra_fruits_MS.JPG"
+  },
+  "beeswax": {
+    "author": "Plantsurfer at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Beeswax_foundation.jpg"
+  },
+  "cognac": {
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cognac_glass.jpg"
+  },
+  "guava": {
+    "author": "PattayaPatrol",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DFC_3945_A_pile_of_glossy_green_guavas_with_one_sliced_open_to_reveal_its_bright_pink_seed-speckled_interior.jpg"
+  },
+  "szechuan-pepper": {
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zanthoxylum_piperitum.jpg"
   }
 }
