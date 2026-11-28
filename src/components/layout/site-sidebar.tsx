@@ -40,10 +40,10 @@ export function SiteSidebar({ isOpen, onNavigate }: SiteSidebarProps) {
       id="site-sidebar"
       aria-label="منوی کناری"
       className={cn(
-        "bg-background fixed start-0 top-16 bottom-0 z-40 flex flex-col border-e",
+        "bg-background fixed start-0 top-16 bottom-0 z-40 hidden flex-col border-e md:flex",
         "transition-[width] duration-300 ease-in-out",
-        // موبایل: ریل مخفی و فقط به‌صورت کشوی بازشونده؛ دسکتاپ: ریل آیکونی همیشگی
-        isOpen ? "flex w-64 shadow-xl" : "hidden md:flex w-16",
+        // موبایل: کاملاً حذف شده (ناوبری با نوار پایین)؛ دسکتاپ: ریل آیکونی / حالت باز
+        isOpen ? "w-64" : "w-16",
       )}
     >
       <nav className="flex flex-1 flex-col gap-1 overflow-hidden p-2" aria-label="ناوبری اصلی">
