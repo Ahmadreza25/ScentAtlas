@@ -142,50 +142,42 @@ export default function HomePage() {
       </section>
 
       <section className="w-full px-6 py-14" aria-label="محبوب‌ترین عطرها">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-black sm:text-3xl">محبوب‌ترین‌ها</h2>
-            <p className="text-muted-foreground mt-2">
-              ده عطر پرطرفدار بین کاربران اطلس رایحه؛ با کشیدن یا فلش‌ها ببینید.
-            </p>
-          </div>
+        <div className="mb-8 flex flex-col items-center gap-2 text-center">
+          <h2 className="text-2xl font-black sm:text-3xl">محبوب‌ترین‌ها</h2>
+          <p className="text-muted-foreground max-w-2xl leading-7 text-pretty">
+            ده عطر پرطرفدار بین کاربران اطلس رایحه؛ با کشیدن یا فلش‌ها ببینید.
+          </p>
         </div>
         <PopularSlider perfumes={getPopularPerfumes()} />
       </section>
 
       <section className="w-full px-6 py-14" aria-label="جدیدترین‌ها">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-black sm:text-3xl">جدیدترین‌ها</h2>
-            <p className="text-muted-foreground mt-2">
-              تازه‌ترین ریزش‌های دنیای عطر؛ جدیدترین عطرهایی که به اطلس رایحه اضافه شده‌اند را ببینید.
-            </p>
-          </div>
+        <div className="mb-8 flex flex-col items-center gap-2 text-center">
+          <h2 className="text-2xl font-black sm:text-3xl">جدیدترین‌ها</h2>
+          <p className="text-muted-foreground max-w-2xl leading-7 text-pretty">
+            تازه‌ترین ریزش‌های دنیای عطر؛ جدیدترین عطرهایی که به اطلس رایحه اضافه شده‌اند را ببینید.
+          </p>
         </div>
         <NewestSlider perfumes={getNewestPerfumes()} />
       </section>
 
       <section className="w-full px-6 py-14" aria-label="نت‌های عطری">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-black sm:text-3xl">نت‌ها</h2>
-            <p className="text-muted-foreground mt-2">
-              اجزای اصلی دنیای عطر؛ ده رایحه‌ای که هر عطرنوشی باید بشناسد.
-            </p>
-          </div>
+        <div className="mb-8 flex flex-col items-center gap-2 text-center">
+          <h2 className="text-2xl font-black sm:text-3xl">نت‌ها</h2>
+          <p className="text-muted-foreground max-w-2xl leading-7 text-pretty">
+            اجزای اصلی دنیای عطر؛ ده رایحه‌ای که هر عطرنوشی باید بشناسد.
+          </p>
         </div>
         <NotesSlider notes={getNotes()} />
       </section>
 
       <section className="w-full px-6 py-14" aria-label="سازندگان مطرح">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-black sm:text-3xl">سازندگان مطرح</h2>
-            <p className="text-muted-foreground mt-2">
-              افسانه‌سازان دنیای عطر؛ بیوگرافی و شاهکارهایشان را بشناسید.
-            </p>
-          </div>
-          <Button variant="ghost" asChild>
+        <div className="mb-8 flex flex-col items-center gap-2 text-center">
+          <h2 className="text-2xl font-black sm:text-3xl">سازندگان مطرح</h2>
+          <p className="text-muted-foreground max-w-2xl leading-7 text-pretty">
+            افسانه‌سازان دنیای عطر؛ بیوگرافی و شاهکارهایشان را بشناسید.
+          </p>
+          <Button variant="ghost" asChild className="mt-1">
             <Link href="/perfumers">
               مشاهده همه
               <ArrowLeft aria-hidden />
@@ -198,12 +190,12 @@ export default function HomePage() {
       <BannerSlot placement="home-middle" />
 
       <section className="w-full px-6 py-14">
-        <div className="mb-8 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-black sm:text-3xl">عطرهای شاخص</h2>
-            <p className="text-muted-foreground mt-2">شناخته‌شده‌ترین رایحه‌های دنیا را از نزدیک بشناسید.</p>
-          </div>
-          <Button variant="ghost" asChild>
+        <div className="mb-8 flex flex-col items-center gap-2 text-center">
+          <h2 className="text-2xl font-black sm:text-3xl">عطرهای شاخص</h2>
+          <p className="text-muted-foreground max-w-2xl leading-7 text-pretty">
+            شناخته‌شده‌ترین رایحه‌های دنیا را از نزدیک بشناسید.
+          </p>
+          <Button variant="ghost" asChild className="mt-1">
             <Link href="/perfumes">
               مشاهده همه
               <ArrowLeft aria-hidden />
@@ -218,13 +210,13 @@ export default function HomePage() {
       </section>
 
       <section className="bg-muted/30 border-y">
-        <div className="flex w-full flex-col items-center gap-4 px-6 py-14 text-center">
+        <div className="flex w-full flex-col items-center gap-2 px-6 py-14 text-center">
           <h2 className="text-2xl font-black sm:text-3xl">خانواده‌های رایحه</h2>
           <p className="text-muted-foreground max-w-2xl leading-7 text-pretty">
             هر عطر به یکی از خانواده‌های رایحه تعلق دارد؛ از گلی و مرکباتی تا چوبی و شرقی. با شخصیت، نت‌ها و
             شاهکارهای هر خانواده آشنا شوید.
           </p>
-          <Button size="lg" asChild>
+          <Button size="lg" asChild className="mt-1">
             <Link href="/notes">
               مشاهده خانواده‌های رایحه
               <ArrowLeft aria-hidden />
@@ -234,10 +226,12 @@ export default function HomePage() {
       </section>
 
       <section className="w-full px-6 py-14">
-        <h2 className="text-2xl font-black sm:text-3xl">آناتومی یک عطر</h2>
-        <p className="text-muted-foreground mt-2">
-          هر عطر روی پوست در سه لایه باز می‌شود؛ رایحه‌اش در طول زمان تغییر می‌کند.
-        </p>
+        <div className="mb-8 flex flex-col items-center gap-2 text-center">
+          <h2 className="text-2xl font-black sm:text-3xl">آناتومی یک عطر</h2>
+          <p className="text-muted-foreground max-w-2xl leading-7 text-pretty">
+            هر عطر روی پوست در سه لایه باز می‌شود؛ رایحه‌اش در طول زمان تغییر می‌کند.
+          </p>
+        </div>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {positionExamples.map((position) => (
             <PositionCard key={position.position} {...position} />
@@ -247,12 +241,12 @@ export default function HomePage() {
 
       {articles.length > 0 ? (
         <section className="w-full px-6 py-14" aria-label="مقالات">
-          <div className="mb-8 flex items-end justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-black sm:text-3xl">مقالات</h2>
-              <p className="text-muted-foreground mt-2">راهنماها و مقاله‌های تازه درباره شناخت عطر.</p>
-            </div>
-            <Button variant="ghost" asChild>
+          <div className="mb-8 flex flex-col items-center gap-2 text-center">
+            <h2 className="text-2xl font-black sm:text-3xl">مقالات</h2>
+            <p className="text-muted-foreground max-w-2xl leading-7 text-pretty">
+              راهنماها و مقاله‌های تازه درباره شناخت عطر.
+            </p>
+            <Button variant="ghost" asChild className="mt-1">
               <Link href="/articles">
                 همه مقالات
                 <ArrowLeft aria-hidden />
