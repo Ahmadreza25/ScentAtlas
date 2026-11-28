@@ -140,7 +140,7 @@ export default async function PerfumerPage({ params }: PageProps) {
         {catalogPerfumes.length > 0 ? (
           <section aria-label="عطرهای این عطرساز در کاتالوگ اطلس رایحه">
             <h2 className="mb-6 text-xl font-black">عطرهای این عطرساز در اطلس رایحه</h2>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {catalogPerfumes.map((perfume) => (
                 <PerfumeCard key={perfume.slug} perfume={perfume} />
               ))}
