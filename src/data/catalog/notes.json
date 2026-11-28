@@ -18,7 +18,8 @@
     "position": "top",
     "intensity": 6,
     "families": [
-      "floral"
+      "floral",
+      "aldehyde"
     ],
     "description": "آلدئید رایحه‌ای صابونی، فلزی و درخشان دارد؛ در عطرهای کلاسیک حس تمیزی و شکوه می‌سازد.",
     "image": "/notes/aldehyde.webp"
@@ -54,7 +55,8 @@
     "position": "base",
     "intensity": 6,
     "families": [
-      "oriental"
+      "oriental",
+      "musk"
     ],
     "description": "آمبرت رایحه‌ای مشک‌گونه، میوه‌ای و کمی گلی دارد؛ به عطر حس پوست و نزدیکی می‌دهد.",
     "image": "/notes/ambrettolide.webp"
@@ -115,7 +117,8 @@
     "position": "top",
     "intensity": 5,
     "families": [
-      "fougere"
+      "fougere",
+      "aromatic"
     ],
     "description": "آویشن رایحه‌ای گیاهی، خاکی و کمی کافوری دارد؛ در فوژرها و ترکیب‌های مردانه حس طبیعی می‌سازد.",
     "image": "/notes/thyme.webp"
@@ -165,7 +168,8 @@
     "intensity": 6,
     "families": [
       "fougere",
-      "oriental"
+      "oriental",
+      "aromatic"
     ],
     "description": "اسطوخدوس ستون فقرات عطرنویسی مردانه است؛ رایحه‌ای گل‌دار، خنک و دارویی که آرامش و شیک‌بودن را همزمان منتقل می‌کند. از فوژرهای کلاسیک دهه‌های گذشته تا ترکیب‌های جسورانه با وانیل و کهربا در عطرهای مدرن، تقریباً همیشه حاضر است.",
     "image": "/notes/lavender.webp"
@@ -237,7 +241,8 @@
     "position": "top",
     "intensity": 5,
     "families": [
-      "floral"
+      "floral",
+      "fruity"
     ],
     "description": "انگور فرنگی سیاه رایحه‌ای ترش، برگ‌مانند و کمی توت‌دار دارد؛ به عطرهای مدرن عمق میوه‌ای و سبز می‌دهد.",
     "image": "/notes/black-currant.webp"
@@ -370,7 +375,8 @@
     "intensity": 5,
     "families": [
       "woody",
-      "aquatic"
+      "aquatic",
+      "green"
     ],
     "description": "برگ انجیر رایحه‌ای سبز، شیری و کمی تلخ دارد؛ حس باغ مدیترانه‌ای را زنده می‌کند.",
     "image": "/notes/fig-leaf.webp"
@@ -382,7 +388,8 @@
     "position": "top",
     "intensity": 5,
     "families": [
-      "floral"
+      "floral",
+      "green"
     ],
     "description": "برگ بنفشه رایحه‌ای سبز، خیارگونه و کمی تلخ دارد؛ به عطرهای گلی حس تازگی و عمق می‌دهد.",
     "image": "/notes/violet-leaf.webp"
@@ -430,7 +437,8 @@
     "position": "top",
     "intensity": 4,
     "families": [
-      "fougere"
+      "fougere",
+      "green"
     ],
     "description": "برگ گوجه فرنگی رایحه‌ای سبز، تلخ و باغی دارد؛ به عطرهای مدرن حس طبیعی و غیرمنتظره می‌دهد.",
     "image": "/notes/tomato-leaf.webp"
@@ -466,7 +474,8 @@
     "position": "heart",
     "intensity": 5,
     "families": [
-      "floral"
+      "floral",
+      "powdery"
     ],
     "description": "بنفشه رایحه‌ای پودری، شیرین و کمی برگ‌مانند دارد؛ حس آرامش و نوستالژی را به عطر اضافه می‌کند.",
     "image": "/notes/violet.webp"
@@ -552,7 +561,8 @@
     "intensity": 8,
     "families": [
       "woody",
-      "oriental"
+      "oriental",
+      "chypre"
     ],
     "description": "پچولی رایحه‌ای خاکی، مرطوب و کمی کافوری دارد؛ در عطرهای شرقی و گورماند عمق و ماندگاری می‌سازد.",
     "image": "/notes/patchouli.webp"
@@ -697,7 +707,8 @@
     "intensity": 7,
     "families": [
       "citrus",
-      "fougere"
+      "fougere",
+      "chypre"
     ],
     "description": "ترنج، مرکباتِ ایتالیای جنوبی، امضای تقریباً تمام عطرهای کلاسیک و مدرن است؛ رایحه‌ای ترش، تلخِ ملایم و در عین حال میوه‌ای که انرژی و درخشندگی را به نت‌های آغازین می‌دهد. تقریباً هیچ عطر تازه‌ای بدون ترنج ساخته نمی‌شود و وجود آن تفاوت اصلی عطرهای امروزی با کلاسیک‌های قدیمی است.",
     "image": "/notes/bergamot.webp"
@@ -721,7 +732,8 @@
     "position": "base",
     "intensity": 7,
     "families": [
-      "oriental"
+      "oriental",
+      "leather"
     ],
     "description": "تنباکو رایحه‌ای شیرین، دودی و کمی عسلی دارد؛ عطرهای زمستانی را گرم و مردانه می‌کند.",
     "image": "/notes/tobacco.webp"
@@ -769,7 +781,8 @@
     "position": "base",
     "intensity": 6,
     "families": [
-      "oriental"
+      "oriental",
+      "leather"
     ],
     "description": "جیر رایحه‌ای نرم، چرمی و کمی پودری دارد؛ حس دستکش و لباس چرمی را به عطر می‌آورد.",
     "image": "/notes/suede.webp"
@@ -805,7 +818,8 @@
     "position": "base",
     "intensity": 7,
     "families": [
-      "oriental"
+      "oriental",
+      "leather"
     ],
     "description": "چرم رایحه‌ای خشک، دودی و کمی حیوانی دارد؛ در عطرهای مردانه حس وقار و قدرت می‌سازد.",
     "image": "/notes/leather.webp"
@@ -817,7 +831,8 @@
     "position": "top",
     "intensity": 4,
     "families": [
-      "fougere"
+      "fougere",
+      "green"
     ],
     "description": "چمن سبز رایحه‌ای تازه، شیرین و کمی خاکی دارد؛ حس بهار و حیاط را به عطر می‌آورد.",
     "image": "/notes/green-grass.webp"
@@ -1058,7 +1073,8 @@
     "position": "base",
     "intensity": 6,
     "families": [
-      "fougere"
+      "fougere",
+      "chypre"
     ],
     "description": "خزه بلوط رایحه‌ای تلخ، چوبی و کمی جوهرمانند دارد؛ ستون فوژرهای کلاسیک و حس جنگل بارانی است.",
     "image": "/notes/oakmoss.webp"
@@ -1156,7 +1172,8 @@
     "position": "top",
     "intensity": 5,
     "families": [
-      "fougere"
+      "fougere",
+      "aromatic"
     ],
     "description": "رزماری رایحه‌ای گیاهی، کافوری و کمی چوبی دارد؛ در فوژرها حس تمیزی و تمرکز ایجاد می‌کند.",
     "image": "/notes/rosemary.webp"
@@ -1168,7 +1185,8 @@
     "position": "top",
     "intensity": 5,
     "families": [
-      "fougere"
+      "fougere",
+      "aromatic"
     ],
     "description": "ریحان رایحه‌ای سبز، شیرین و کمی ادویه‌ای دارد؛ به عطرهای مدیترانه‌ای حس تازگی می‌دهد.",
     "image": "/notes/basil.webp"
@@ -1241,7 +1259,8 @@
     "position": "base",
     "intensity": 6,
     "families": [
-      "floral"
+      "floral",
+      "powdery"
     ],
     "description": "زنبق رایحه‌ای پودری، خشک و کمی خاکی دارد؛ ریشه آن یکی از گران‌ترین مواد عطرسازی است و به عطر عمق و ظرافت می‌دهد.",
     "image": "/notes/orris.webp"
@@ -1362,7 +1381,8 @@
     "position": "top",
     "intensity": 5,
     "families": [
-      "fougere"
+      "fougere",
+      "fruity"
     ],
     "description": "سیب رایحه‌ای تازه، شیرین و کمی سبز دارد؛ در فوژرهای مدرن و عطرهای روزمره حس تمیزی و جوانی می‌آورد.",
     "image": "/notes/apple.webp"
@@ -1870,7 +1890,8 @@
     "position": "base",
     "intensity": 6,
     "families": [
-      "oriental"
+      "oriental",
+      "musk"
     ],
     "description": "گالاکسولاید رایحه‌ای مشک سفید، پودری و تمیز دارد؛ یکی از پرکاربردترین مشک‌های مصنوعی در عطرسازی است.",
     "image": "/notes/galaxolide.webp"
@@ -1882,7 +1903,8 @@
     "position": "top",
     "intensity": 6,
     "families": [
-      "fougere"
+      "fougere",
+      "green"
     ],
     "description": "گالبانوم رایحه‌ای سبز، تلخ و بسیار قوی دارد؛ حتی مقدار کم آن کل عطر را سبز و جسور می‌کند.",
     "image": "/notes/galbanum.webp"
@@ -1932,7 +1954,8 @@
     "intensity": 7,
     "families": [
       "floral",
-      "oriental"
+      "oriental",
+      "chypre"
     ],
     "description": "رز، ملکه گل‌ها در عطرنویسی؛ از تازگی گلاب تازه تا عمق تاریک رز دمشقی طیف کاملی از رایحه‌ها را پوشش می‌دهد. گل‌دار، عسلی و کمی تند؛ هم در عطرهای زنانه کلاسیک و هم جسورانه در ترکیب‌های مردانه مدرن استفاده می‌شود.",
     "image": "/notes/rose.webp"
@@ -2031,7 +2054,8 @@
     "position": "base",
     "intensity": 8,
     "families": [
-      "oriental"
+      "oriental",
+      "chypre"
     ],
     "description": "لابدانوم رایحه‌ای چرمی، شیرین و کمی خاکی دارد؛ یکی از مهم‌ترین اجزای کهربا و عطرهای شرقی است.",
     "image": "/notes/labdanum.webp"
@@ -2043,7 +2067,8 @@
     "position": "heart",
     "intensity": 6,
     "families": [
-      "floral"
+      "floral",
+      "fruity"
     ],
     "description": "لیچی میوه‌ای گرمسیری با رایحه‌ای گل‌دار، آبدار و کمی گلاب‌گونه است؛ عطرهای زنانه را درخشان می‌کند.",
     "image": "/notes/lychee.webp"
@@ -2151,7 +2176,8 @@
     "position": "top",
     "intensity": 5,
     "families": [
-      "fougere"
+      "fougere",
+      "aromatic"
     ],
     "description": "مریم گلی گیاهی تلخ، معطر و کمی خاکی است؛ به عطرهای مردانه حس هوشمندی و طبیعی‌بودن می‌دهد.",
     "image": "/notes/sage.webp"
@@ -2163,7 +2189,8 @@
     "position": "base",
     "intensity": 6,
     "families": [
-      "oriental"
+      "oriental",
+      "musk"
     ],
     "description": "مشک رایحه‌ای گرم، پوستی و آشنا دارد؛ در همه خانواده‌ها استفاده می‌شود تا عطر را به پوست نزدیک کند.",
     "image": "/notes/musk.webp"
@@ -2175,7 +2202,8 @@
     "position": "base",
     "intensity": 5,
     "families": [
-      "oriental"
+      "oriental",
+      "musk"
     ],
     "description": "مشک سفید رایحه‌ای تمیز، پودری و ملایم دارد؛ حس لباس تازه و پوست تمیز را منتقل می‌کند.",
     "image": "/notes/white-musk.webp"
@@ -2236,7 +2264,8 @@
     "position": "heart",
     "intensity": 4,
     "families": [
-      "floral"
+      "floral",
+      "powdery"
     ],
     "description": "نت‌های پودری رایحه‌ای نرم، خشک و کمی گچی دارند؛ حس آرامش و کلاسیک را به عطر می‌آورند.",
     "image": "/notes/powdery-notes.webp"
@@ -2260,7 +2289,8 @@
     "position": "base",
     "intensity": 6,
     "families": [
-      "oriental"
+      "oriental",
+      "leather"
     ],
     "description": "نت دودی رایحه‌ای سوخته، خشک و مرموز دارد؛ به عطرهای شبانه عمق و هیجان می‌دهد.",
     "image": "/notes/smoke.webp"
@@ -2272,7 +2302,8 @@
     "position": "heart",
     "intensity": 4,
     "families": [
-      "floral"
+      "floral",
+      "aldehyde"
     ],
     "description": "نت‌های صابونی رایحه‌ای تمیز، سفید و آشنا دارند؛ حس حمام و نظافت را منتقل می‌کنند.",
     "image": "/notes/soapy-notes.webp"
@@ -2332,7 +2363,8 @@
     "position": "top",
     "intensity": 4,
     "families": [
-      "fougere"
+      "fougere",
+      "green"
     ],
     "description": "نت‌های سبز رایحه‌ای برگ، ساقه و علف تازه دارند؛ حس بهار و سرزندگی را به عطر منتقل می‌کنند.",
     "image": "/notes/green-notes.webp"
@@ -2492,7 +2524,8 @@
     "position": "heart",
     "intensity": 5,
     "families": [
-      "floral"
+      "floral",
+      "fruity"
     ],
     "description": "هلو رایحه‌ای شیرین، کرکی و کمی زردآلویی دارد؛ به عطرهای گلی گرمی و حس پوست‌مانند می‌دهد.",
     "image": "/notes/peach.webp"
@@ -2504,7 +2537,8 @@
     "position": "heart",
     "intensity": 6,
     "families": [
-      "floral"
+      "floral",
+      "powdery"
     ],
     "description": "هلیوتروپ رایحه‌ای پودری، بادامی و وانیلی دارد؛ عطرهای گورماند و کلاسیک را نرم و شیرین می‌کند.",
     "image": "/notes/heliotrope.webp"
@@ -2641,7 +2675,8 @@
     "position": "top",
     "intensity": 4,
     "families": [
-      "fougere"
+      "fougere",
+      "aromatic"
     ],
     "description": "بابونه عطری گیاهی، سیب‌مانند و آرامش‌بخش دارد؛ در نت‌های آغازین تازگی ملایم گیاهی می‌آورد.",
     "queries": [
@@ -2673,7 +2708,8 @@
     "position": "base",
     "intensity": 5,
     "families": [
-      "oriental"
+      "oriental",
+      "musk"
     ],
     "description": "دانه عنبرت، مشک گیاهی نرم و کمی گل‌مانند است؛ جایگزین طبیعی مشک در عطرهای لطیف امروزی است.",
     "queries": [
@@ -2705,7 +2741,8 @@
     "position": "base",
     "intensity": 7,
     "families": [
-      "oriental"
+      "oriental",
+      "leather"
     ],
     "description": "استیراکس صمغی بلسامی و کمی دودی دارد؛ چسبندگی و عمق چرمی به پایه‌های شرقی می‌افزاید.",
     "queries": [
@@ -2748,7 +2785,8 @@
     "position": "heart",
     "intensity": 6,
     "families": [
-      "gourmand"
+      "gourmand",
+      "fruity"
     ],
     "description": "پشن فروت میوه‌ای استوایی با ترشی گرم و عطری تند و شیرین است؛ در گورماندهای میوه‌ای پرانرژی است.",
     "queries": [
@@ -2764,7 +2802,8 @@
     "position": "top",
     "intensity": 4,
     "families": [
-      "aquatic"
+      "aquatic",
+      "fruity"
     ],
     "description": "هندوانه آبدار و تازه است؛ در عطرهای تابستانی و آبی حس خنکی شیرین می‌سازد.",
     "queries": [
@@ -2813,7 +2852,8 @@
     "position": "heart",
     "intensity": 5,
     "families": [
-      "gourmand"
+      "gourmand",
+      "fruity"
     ],
     "description": "توت شیرین و تارِ سبز دارد؛ در عطرهای میوه‌ای حس باغ تابستانی می‌دهد.",
     "queries": [
@@ -2862,7 +2902,8 @@
     "position": "heart",
     "intensity": 5,
     "families": [
-      "gourmand"
+      "gourmand",
+      "fruity"
     ],
     "description": "گواوا میوه‌ای استوایی با ترکیب گلابی و توت‌فرنگی است؛ در عطرهای میوه‌ای تابستانی می‌درخشد.",
     "queries": [

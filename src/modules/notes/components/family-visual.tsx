@@ -1,4 +1,22 @@
-import { Candy, Citrus, Flame, Flower2, Gem, Leaf, TreePine, Waves, type LucideIcon } from "lucide-react";
+import {
+  Apple,
+  Armchair,
+  Candy,
+  Citrus,
+  Cloud,
+  Feather,
+  Flame,
+  Flower2,
+  Gem,
+  Leaf,
+  LeafyGreen,
+  Sparkles,
+  Sprout,
+  TreeDeciduous,
+  TreePine,
+  Waves,
+  type LucideIcon,
+} from "lucide-react";
 import type { FragranceFamilyId } from "../types";
 
 /** آیکون اختصاصی هر خانواده رایحه */
@@ -11,6 +29,14 @@ export const familyVisuals: Record<FragranceFamilyId, { icon: LucideIcon }> = {
   gourmand: { icon: Candy },
   spicy: { icon: Flame },
   fougere: { icon: Leaf },
+  chypre: { icon: TreeDeciduous },
+  leather: { icon: Armchair },
+  green: { icon: Sprout },
+  fruity: { icon: Apple },
+  aldehyde: { icon: Sparkles },
+  powdery: { icon: Feather },
+  musk: { icon: Cloud },
+  aromatic: { icon: LeafyGreen },
 };
 
 /** کاشی آیکون کوچک خانواده رایحه با گرادیان برند */
