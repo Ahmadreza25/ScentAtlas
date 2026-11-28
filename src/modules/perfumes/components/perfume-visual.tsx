@@ -9,8 +9,8 @@ interface PerfumeVisualProps {
 }
 
 /**
- * بلوک تصویری محصول: اگر عکس واقعی در داده‌ها موجود باشد روی پس‌زمینه سفید
- * با next/image و object-contain نمایش داده می‌شود (استایل استاندارد فروشگاهی)؛
+ * بلوک تصویری محصول: اگر عکس واقعی در داده‌ها موجود باشد (با پس‌زمینه شفاف)
+ * با next/image و object-contain روی پس‌زمینه کارت نمایش داده می‌شود؛
  * در غیر این صورت بلوک گرادیانی جایگزین رندر می‌شود.
  */
 export function PerfumeVisual({ perfume, className }: PerfumeVisualProps) {
@@ -18,7 +18,7 @@ export function PerfumeVisual({ perfume, className }: PerfumeVisualProps) {
     <div
       className={cn(
         "relative flex items-center justify-center overflow-hidden",
-        perfume.image ? "bg-white" : "from-visual-from to-visual-to bg-linear-to-br",
+        !perfume.image && "from-visual-from to-visual-to bg-linear-to-br",
         className,
       )}
     >
