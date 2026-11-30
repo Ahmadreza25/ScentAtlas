@@ -169,22 +169,51 @@ export function getFeaturedPerfumes(limit = 6): Perfume[] {
   return toPerfumes(rows);
 }
 
-/** عطرهایی که یک نت (یا بخشی از نام آن) در هر یک از لایه‌های هرم دارند */
+/**
+ * نرمال‌سازی نام نت برای تطبیق مستقل از املاء: حذف نیم‌فاصله و فاصله،
+ * یکسان‌سازی حروف عربی (ي/ی، ك/ک، أإآ/ا) و حروف کوچک لاتین.
+ */
+export function normalizeNoteName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[\u200c\u200f\u200e]/g, "")
+    .replace(/\s+/g, "")
+    .replace(/ي/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[أإآ]/g, "ا");
+}
+
+/** املاهای متفاوتِ رایج نت‌ها که نرمال‌سازی ساده آن‌ها را یکی نمی‌کند — کلید: نام نرمال‌شدهٔ نت کاتالوگ */
+const NOTE_SPELLING_ALIASES: Record<string, string[]> = {
+  "وتایور": ["وتیور"],
+};
+
+/** همهٔ املاهای قابل‌قبول برای یک نام نت (خودِ نام + نام‌های مستعار، همه نرمال‌شده) */
+function noteNameVariants(noteName: string): Set<string> {
+  const normalized = normalizeNoteName(noteName);
+  const aliases = NOTE_SPELLING_ALIASES[normalized] ?? [];
+  return new Set([normalized, ...aliases.map(normalizeNoteName)]);
+}
+
+/** عطرهایی که این نت در هر یک از لایه‌های هرم دارند — تطبیق مستقل از املاء (نیم‌فاصله، فاصله و املاهای رایج) */
 export function getPerfumesByNote(noteName: string): Perfume[] {
+  const variants = noteNameVariants(noteName);
   const rows = getDb()
     .prepare(
       `${perfumeSelect}
-       WHERE EXISTS (
-         SELECT 1
-         FROM perfume_notes pn
-         JOIN notes n ON n.id = pn.note_id
-         WHERE pn.perfume_id = p.id AND n.name LIKE '%' || ? || '%'
-       )
-       AND p.status = 'published'
+       WHERE p.status = 'published'
+         AND EXISTS (
+           SELECT 1 FROM perfume_notes pn WHERE pn.perfume_id = p.id
+         )
        ORDER BY p.sort_order, p.id`,
     )
-    .all(noteName) as unknown as PerfumeRow[];
-  return toPerfumes(rows);
+    .all() as unknown as PerfumeRow[];
+
+  return toPerfumes(rows).filter((perfume) =>
+    [...perfume.topNotes, ...perfume.heartNotes, ...perfume.baseNotes].some((name) =>
+      variants.has(normalizeNoteName(name)),
+    ),
+  );
 }
 
 /** اسلاگ‌های عطرهای محبوب کاتالوگ — برای اسلایدر «محبوب‌ترین‌ها» */
