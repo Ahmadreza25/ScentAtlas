@@ -47,6 +47,20 @@ test("صفحه جزئیات نت نمایش داده می‌شود", async ({ pa
   await expect(page.getByText("شدت رایحه")).toBeVisible();
 });
 
+test("هدر نت در موبایل ارتفاع پایدار دارد و تصویر دیده می‌شود (#32)", async ({ page }) => {
+  await page.goto("/notes/oud");
+  const hero = page.locator("main .aspect-square").first();
+  await expect(hero).toBeVisible();
+
+  const box = await hero.boundingBox();
+  expect(box).not.toBeNull();
+  // در ۳۷۵px کانتینر aspect-square باید حداقل مربع کامل صفحه باشد، نه ارتفاع صفر
+  expect(box!.height).toBeGreaterThan(240);
+
+  await page.goto("/notes/lavender");
+  await expect(page.locator("main .aspect-square").first()).toBeVisible();
+});
+
 test.describe("معرفی عطر توسط کاربر", () => {
   test("کاربر مهمان به صفحه ورود هدایت می‌شود", async ({ page }) => {
     await page.goto("/perfumes/share");
@@ -118,6 +132,11 @@ test.describe("حساب کاربری", () => {
     await page.getByRole("button", { name: "ساخت حساب" }).click();
 
     await expect(page).toHaveURL("/");
+    // در موبایل دکمه حساب کاربری داخل پنل «منو» نوار پایین است
+    const bottomMenu = page.getByRole("button", { name: "منو" });
+    if (await bottomMenu.isVisible()) {
+      await bottomMenu.click();
+    }
     await expect(page.getByRole("button", { name: `حساب کاربری ${name}` })).toBeVisible();
   });
 
