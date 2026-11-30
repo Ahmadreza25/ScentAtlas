@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { apiError, created, ok } from "@backend/http/responses";
+import { requireUser } from "@backend/http/guards";
 import { clientKey, checkRateLimit } from "@backend/http/rate-limit";
 import { readJson } from "@backend/http/validation";
 import { getPerfumeBySlug } from "@backend/repositories/perfumes";
@@ -23,8 +24,11 @@ export async function GET(request: NextRequest) {
   });
 }
 
-/** ثبت نظر جدید */
+/** ثبت نظر جدید — فقط برای کاربران واردشده؛ نام نویسنده از نشست گرفته می‌شود */
 export async function POST(request: NextRequest) {
+  const guard = await requireUser();
+  if (!guard.ok) return guard.response;
+
   const limit = checkRateLimit(`review:${clientKey(request)}`, { limit: 5, windowMs: 10 * 60 * 1000 });
   if (!limit.allowed) {
     return apiError(429, "تعداد نظرات ارسالی زیاد است؛ چند دقیقه بعد دوباره تلاش کنید");
@@ -39,7 +43,7 @@ export async function POST(request: NextRequest) {
 
   const review = createReview({
     perfumeSlug: parsed.data.perfumeSlug,
-    authorName: parsed.data.name,
+    authorName: guard.user.name,
     rating: parsed.data.rating,
     comment: parsed.data.comment,
   });

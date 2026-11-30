@@ -1,4 +1,15 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** ثبت‌نام کاربر جدید و ورود خودکار؛ در ادامهٔ تست از همین نشست استفاده می‌شود */
+async function registerUser(page: Page, stamp = Date.now()) {
+  await page.goto("/register");
+  await page.getByLabel("نام نمایشی").fill(`کاربر ${stamp}`);
+  await page.getByLabel("ایمیل").fill(`e2e-${stamp}@example.com`);
+  await page.getByLabel("رمز عبور", { exact: true }).fill("secret-pass-123");
+  await page.getByLabel("تکرار رمز عبور").fill("secret-pass-123");
+  await page.getByRole("button", { name: "ساخت حساب" }).click();
+  await expect(page).toHaveURL("/");
+}
 
 test.describe("اطلس رایحه — صفحات اصلی", () => {
   test("صفحه خانه نمایش داده می‌شود", async ({ page }) => {
@@ -37,7 +48,14 @@ test("صفحه جزئیات نت نمایش داده می‌شود", async ({ pa
 });
 
 test.describe("معرفی عطر توسط کاربر", () => {
+  test("کاربر مهمان به صفحه ورود هدایت می‌شود", async ({ page }) => {
+    await page.goto("/perfumes/share");
+    await expect(page).toHaveURL(/\/login\?next=\/perfumes\/share/);
+    await expect(page.getByRole("heading", { level: 1, name: "ورود به حساب" })).toBeVisible();
+  });
+
   test("فرم اعتبارسنجی می‌شود و پیش‌نمایش زنده به‌روز می‌شود", async ({ page }) => {
+    await registerUser(page);
     await page.goto("/perfumes/share");
     await expect(page.getByRole("heading", { level: 1, name: /عطر موردعلاقه/ })).toBeVisible();
 
@@ -59,7 +77,18 @@ test.describe("معرفی عطر توسط کاربر", () => {
 });
 
 test.describe("نظرات عطر", () => {
-  test("فرم نظر اعتبارسنجی می‌شود و نظر در فهرست ثبت می‌شود", async ({ page }) => {
+  test("کاربر مهمان فرم ثبت نظر نمی‌بیند و به ورود هدایت می‌شود", async ({ page }) => {
+    await page.goto("/perfumes/tom-ford-oud-wood");
+    await expect(page.getByRole("heading", { level: 2, name: "نظر شما درباره این عطر" })).toBeVisible();
+    await expect(page.getByText("برای ثبت نظر وارد شوید")).toBeVisible();
+    await page.getByRole("link", { name: "ورود یا ساخت حساب" }).click();
+    await expect(page).toHaveURL(/\/login\?next=/);
+  });
+
+  test("کاربر واردشده فرم نظر اعتبارسنجی می‌شود و نظر در فهرست ثبت می‌شود", async ({ page }) => {
+    const stamp = Date.now();
+    await registerUser(page, stamp);
+
     await page.goto("/perfumes/tom-ford-oud-wood");
     await expect(page.getByRole("heading", { level: 2, name: "نظر شما درباره این عطر" })).toBeVisible();
 
@@ -67,13 +96,11 @@ test.describe("نظرات عطر", () => {
     await expect(page.getByText("امتیاز را انتخاب کنید")).toBeVisible();
     await expect(page.getByText("متن نظر باید حداقل ۱۰ حرف باشد")).toBeVisible();
 
-    const author = `سارا ${Date.now()}`;
-    await page.getByLabel("نام شما").fill(author);
     await page.locator('label:has(input[name="review-rating"][value="5"])').click();
     await page.getByLabel("متن نظر").fill("رایحه‌ای گرم و ماندگار برای شب‌های سرد سال.");
     await page.getByRole("button", { name: "ثبت نظر" }).click();
     await expect(page.getByRole("status")).toContainText("نظر شما ثبت شد");
-    await expect(page.getByText(author)).toBeVisible();
+    await expect(page.getByText(`کاربر ${stamp}`).first()).toBeVisible();
   });
 });
 

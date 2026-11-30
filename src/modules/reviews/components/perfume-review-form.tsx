@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Send } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { StarRating } from "@/components/ui/star-rating";
 import { Textarea } from "@/components/ui/textarea";
 import { toFaDigits } from "@/lib/format";
@@ -16,13 +16,16 @@ import { perfumeReviewSchema, type PerfumeReviewInput } from "../lib/schema";
 
 const MAX_COMMENT = 600;
 
-/** فرم ثبت نظر برای یک عطر؛ پس از ثبت، صفحه دوباره از سرور خوانده می‌شود */
+/** فرم ثبت نظر برای کاربران واردشده؛ پس از ثبت، صفحه دوباره از سرور خوانده می‌شود */
 export function PerfumeReviewForm({
   perfumeSlug,
   perfumeName,
+  displayName,
 }: {
   perfumeSlug: string;
   perfumeName: string;
+  /** نام نمایشی کاربر واردشده؛ null یعنی مهمان و باید به ورود هدایت شود */
+  displayName: string | null;
 }) {
   const router = useRouter();
   const [submitted, setSubmitted] = useState(false);
@@ -52,7 +55,7 @@ export function PerfumeReviewForm({
         method: "POST",
         body: { ...values, perfumeSlug },
       });
-      reset({ name: values.name, comment: "", rating: 0 });
+      reset({ name: "", comment: "", rating: 0 });
       setSubmitted(true);
       router.refresh();
     } catch (error) {
@@ -68,6 +71,23 @@ export function PerfumeReviewForm({
       setFormError("ثبت نظر انجام نشد؛ اتصال خود را بررسی کنید");
     }
   };
+
+  if (!displayName) {
+    return (
+      <div
+        role="note"
+        className="border-gold/40 bg-gold/5 space-y-2 rounded-lg border p-4 text-sm"
+      >
+        <p className="font-medium">برای ثبت نظر وارد شوید</p>
+        <p className="text-muted-foreground leading-6">
+          ثبت نظر فقط برای کاربران عضو امکان‌پذیر است؛ نام نویسنده از پروفایل حساب شما گرفته می‌شود.
+        </p>
+        <Button asChild variant="outline" size="sm">
+          <Link href={`/login?next=/perfumes/${perfumeSlug}`}>ورود یا ساخت حساب</Link>
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">
@@ -93,25 +113,6 @@ export function PerfumeReviewForm({
       ) : null}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-        <div className="space-y-1.5">
-          <label htmlFor="review-name" className="text-sm font-medium">
-            نام شما
-          </label>
-          <Input
-            id="review-name"
-            autoComplete="name"
-            placeholder="مثلاً سارا"
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? "review-name-error" : undefined}
-            {...register("name")}
-          />
-          {errors.name ? (
-            <p id="review-name-error" className="text-destructive text-xs">
-              {errors.name.message}
-            </p>
-          ) : null}
-        </div>
-
         <div className="space-y-1.5">
           <StarRating
             name="review-rating"
@@ -165,7 +166,9 @@ export function PerfumeReviewForm({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-muted-foreground text-xs">نظر شما بلافاصله منتشر می‌شود.</p>
+          <p className="text-muted-foreground text-xs">
+            نظر شما با نام نمایشی «{displayName}» بلافاصله منتشر می‌شود.
+          </p>
           <Button type="submit" disabled={isSubmitting}>
             <Send aria-hidden />
             {isSubmitting ? "در حال ارسال…" : "ثبت نظر"}

@@ -1,13 +1,18 @@
 import { Star } from "lucide-react";
+import { connection } from "next/server";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { getSessionUser } from "@backend/http/session";
 import { getReviewSummary, listReviewsByPerfume } from "@backend/repositories/reviews";
 import { formatDateTime, toFaDigits } from "@/lib/format";
 import { PerfumeReviewForm } from "./perfume-review-form";
 
 /** بخش نظرات صفحه جزئیات عطر — فرم واقعی + میانگین و فهرست نظرهای ذخیره‌شده */
-export function PerfumeReviews({ perfumeSlug, perfumeName }: { perfumeSlug: string; perfumeName: string }) {
+export async function PerfumeReviews({ perfumeSlug, perfumeName }: { perfumeSlug: string; perfumeName: string }) {
+  // فرم به کوکی نشست وابسته است؛ باید در زمان درخواست رندر شود
+  await connection();
   const reviews = listReviewsByPerfume(perfumeSlug);
+  const user = await getSessionUser();
   const summary = getReviewSummary(perfumeSlug);
   const average = summary.average === null ? null : Math.round(summary.average * 10) / 10;
 
@@ -26,7 +31,11 @@ export function PerfumeReviews({ perfumeSlug, perfumeName }: { perfumeSlug: stri
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
         <Card>
           <CardContent>
-            <PerfumeReviewForm perfumeSlug={perfumeSlug} perfumeName={perfumeName} />
+            <PerfumeReviewForm
+              perfumeSlug={perfumeSlug}
+              perfumeName={perfumeName}
+              displayName={user?.name ?? null}
+            />
           </CardContent>
         </Card>
 

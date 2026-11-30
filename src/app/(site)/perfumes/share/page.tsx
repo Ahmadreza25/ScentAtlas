@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { CirclePlus } from "lucide-react";
 import {
   Breadcrumb,
@@ -11,6 +14,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Badge } from "@/components/ui/badge";
 import { PerfumeShareForm } from "@/modules/perfume-submissions/components/perfume-share-form";
+import { getSessionUser } from "@backend/http/session";
 
 export const metadata: Metadata = {
   title: "معرفی عطر",
@@ -20,6 +24,24 @@ export const metadata: Metadata = {
 };
 
 export default function SharePerfumePage() {
+  return (
+    <Suspense fallback={null}>
+      <ShareGate />
+    </Suspense>
+  );
+}
+
+/** گیت لاگین: کاربر ناشناس به صفحه ورود هدایت می‌شود */
+async function ShareGate() {
+  // فرم به کوکی نشست وابسته است؛ باید در زمان درخواست رندر شود
+  await connection();
+  const user = await getSessionUser();
+  if (!user) redirect("/login?next=/perfumes/share");
+
+  return <ShareContent />;
+}
+
+function ShareContent() {
   return (
     <div className="w-full px-6 py-12">
       <Breadcrumb className="mb-6">

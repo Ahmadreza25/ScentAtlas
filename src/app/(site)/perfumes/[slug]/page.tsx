@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Heart, Layers, Sparkles } from "lucide-react";
@@ -247,7 +248,10 @@ export default async function PerfumePage({ params }: PageProps) {
         </Card>
       </div>
 
-      <PerfumeReviews perfumeSlug={perfume.slug} perfumeName={perfume.name} />
+      {/* بخش نظرات به کوکی نشست وابسته است؛ در Suspense استریم می‌شود تا prerender سالم بماند */}
+      <Suspense fallback={null}>
+        <PerfumeReviews perfumeSlug={perfume.slug} perfumeName={perfume.name} />
+      </Suspense>
 
       <BannerSlot placement="perfume-detail" className="mt-10" />
 

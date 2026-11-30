@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { apiError, created } from "@backend/http/responses";
+import { requireUser } from "@backend/http/guards";
 import { clientKey, checkRateLimit } from "@backend/http/rate-limit";
 import { validate } from "@backend/http/validation";
 import { getFamilyById } from "@backend/repositories/families";
@@ -9,11 +10,14 @@ import { perfumeSubmissionSchema, validatePhoto } from "@/modules/perfume-submis
 import { savePhotoUpload, UploadError } from "@backend/services/uploads";
 
 /**
- * ثبت معرفی عطر توسط کاربر.
+ * ثبت معرفی عطر توسط کاربر واردشده.
  * بدنه می‌تواند JSON یا multipart باشد؛ در حالت multipart فیلدهای متنی داخل `payload`
  * و عکس اختیاری داخل `photo` قرار می‌گیرد تا اعداد هم مثل فرم رشته بمانند.
  */
 export async function POST(request: NextRequest) {
+  const guard = await requireUser();
+  if (!guard.ok) return guard.response;
+
   const limit = checkRateLimit(`submission:${clientKey(request)}`, {
     limit: 5,
     windowMs: 30 * 60 * 1000,

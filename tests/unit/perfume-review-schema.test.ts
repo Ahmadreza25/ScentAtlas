@@ -23,8 +23,10 @@ describe("perfume review schema", () => {
     expect(perfumeReviewSchema.safeParse({ ...valid, rating: 2.5 }).success).toBe(false);
   });
 
-  it("rejects a name shorter than two characters", () => {
-    expect(perfumeReviewSchema.safeParse({ ...valid, name: "س" }).success).toBe(false);
+  it("accepts a missing name (the session display name is used server-side)", () => {
+    const withoutName = { ...valid };
+    delete (withoutName as { name?: string }).name;
+    expect(perfumeReviewSchema.safeParse(withoutName).success).toBe(true);
   });
 
   it("rejects a comment shorter than ten characters", () => {
