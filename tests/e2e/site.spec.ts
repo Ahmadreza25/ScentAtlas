@@ -114,7 +114,8 @@ test.describe("نظرات عطر", () => {
     await page.getByLabel("متن نظر").fill("رایحه‌ای گرم و ماندگار برای شب‌های سرد سال.");
     await page.getByRole("button", { name: "ثبت نظر" }).click();
     await expect(page.getByRole("status")).toContainText("نظر شما ثبت شد");
-    await expect(page.getByText(`کاربر ${stamp}`).first()).toBeVisible();
+    // فقط داخل فهرست نظرها (نه نام نمایشی هدر که در موبایل مخفی است)
+    await expect(page.locator("li").filter({ hasText: `کاربر ${stamp}` }).first()).toBeVisible();
   });
 });
 
