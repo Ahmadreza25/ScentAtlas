@@ -121,17 +121,9 @@ test.describe("نظرات عطر", () => {
 test.describe("حساب کاربری", () => {
   test("کاربر جدید ثبت‌نام می‌کند و منوی حساب نمایش داده می‌شود", async ({ page }) => {
     const stamp = Date.now();
-    const email = `e2e-${stamp}@example.com`;
     const name = `کاربر ${stamp}`;
+    await registerUser(page, stamp);
 
-    await page.goto("/register");
-    await page.getByLabel("نام نمایشی").fill(name);
-    await page.getByLabel("ایمیل").fill(email);
-    await page.getByLabel("رمز عبور", { exact: true }).fill("secret-pass-123");
-    await page.getByLabel("تکرار رمز عبور").fill("secret-pass-123");
-    await page.getByRole("button", { name: "ساخت حساب" }).click();
-
-    await expect(page).toHaveURL("/");
     // در موبایل دکمه حساب کاربری داخل پنل «منو» نوار پایین است
     const bottomMenu = page.getByRole("button", { name: "منو" });
     if (await bottomMenu.isVisible()) {
