@@ -25,7 +25,7 @@ const MAX_RECENT = 5;
 const VOICE_SILENCE_MS = 3000;
 
 type RowEntry = { kind: "recent"; value: string } | { kind: "item"; item: SearchItem };
-type VoiceStatus = "listening" | "failed";
+type VoiceStatus = "listening" | "done" | "cancelled" | "failed";
 
 /**
  * جست‌وجوی سراسری هدر: تایپ داخل خود فیلد انجام می‌شود و پنل نتایج
@@ -138,12 +138,14 @@ export function GlobalSearch({ items }: { items: SearchItem[] }) {
     setIsListening(status === "listening");
   };
 
-  /** ثبت متن شنیده‌شده در فیلد جست‌وجو و بستن مودال */
+  /** ثبت متن شنیده‌شده در فیلد جست‌وجو و بستن مودال — دقیقاً یک بار */
   const commitVoice = () => {
     clearSilenceTimer();
+    // وضعیت پایانی قبل از abort تا onend دوباره وارد جلسه تمام‌شده نشود
+    applyStatus("done");
     recognitionRef.current?.abort();
-    applyStatus("listening");
     const text = transcriptRef.current.trim();
+    transcriptRef.current = "";
     setVoiceOpen(false);
     if (text) {
       setQuery(text);
@@ -156,8 +158,9 @@ export function GlobalSearch({ items }: { items: SearchItem[] }) {
   /** پایان ناموفق جلسه با پیام مناسب */
   const failVoice = (message: string, retryable: boolean) => {
     clearSilenceTimer();
-    recognitionRef.current?.abort();
     applyStatus("failed");
+    recognitionRef.current?.abort();
+    transcriptRef.current = "";
     setVoiceMessage(message);
     setVoiceRetryable(retryable);
   };
@@ -214,6 +217,7 @@ export function GlobalSearch({ items }: { items: SearchItem[] }) {
       }
     };
     recognition.onend = () => {
+      // فقط جلسهٔ واقعاً فعال اجازهٔ ورود دارد؛ جلسه‌های done/cancelled/failed دوباره وارد نمی‌شوند
       if (statusRef.current !== "listening") return;
       if (transcriptRef.current.trim()) {
         commitVoice();
@@ -222,7 +226,12 @@ export function GlobalSearch({ items }: { items: SearchItem[] }) {
       }
     };
 
-    recognition.start();
+    // دابل‌کلیک روی میکروفون نباید InvalidStateError بدهد
+    try {
+      recognition.start();
+    } catch {
+      return;
+    }
     recognitionRef.current = recognition;
     applyStatus("listening");
     setVoiceRetryable(true);
@@ -230,10 +239,12 @@ export function GlobalSearch({ items }: { items: SearchItem[] }) {
     startSilenceTimer();
   };
 
+  /** بستن مودال بدون ثبت متن — وضعیت لغو قبل از abort تا onend چیزی ثبت نکند */
   const closeVoice = () => {
     clearSilenceTimer();
+    applyStatus("cancelled");
     recognitionRef.current?.abort();
-    applyStatus("listening");
+    transcriptRef.current = "";
     setVoiceOpen(false);
   };
 
@@ -246,6 +257,8 @@ export function GlobalSearch({ items }: { items: SearchItem[] }) {
   useEffect(() => {
     return () => {
       if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
+      // بدون setState (حذف کامپوننت در جریان است)؛ onend نباید چیزی ثبت کند
+      statusRef.current = "cancelled";
       recognitionRef.current?.abort();
     };
   }, []);
