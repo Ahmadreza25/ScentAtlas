@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import credits from "@/data/catalog/note-image-credits.json";
 import { getNotes } from "@/modules/notes/lib/queries";
-import { getAllPerfumes, getPerfumesByNote } from "@/modules/perfumes/lib/queries";
+import { getAllPerfumes, getPerfumesByNote, normalizeNoteName } from "@/modules/perfumes/lib/queries";
 
 describe("notes data", () => {
   it("contains the full note library", () => {
@@ -59,6 +59,44 @@ describe("note detail helpers", () => {
     const perfumes = getPerfumesByNote("وانیل");
     expect(perfumes.length).toBeGreaterThan(0);
     expect(perfumes.some((perfume) => perfume.slug === "tom-ford-oud-wood")).toBe(true);
+  });
+
+  it("every note used by any perfume resolves at least one result (spelling-independent) (#33)", () => {
+    const usedNames = new Set(
+      getAllPerfumes().flatMap((perfume) => [
+        ...perfume.topNotes,
+        ...perfume.heartNotes,
+        ...perfume.baseNotes,
+      ]),
+    );
+
+    for (const note of getNotes()) {
+      // نت‌هایی که در هیچ عطری استفاده نشده‌اند (مثل «آلو بخارا») مجازند صفر بدهند؛
+      // بقیه باید بدون توجه به املا نتیجه برگردانند.
+      const usedByAnySpelling = [...usedNames].some(
+        (used) => normalizeNoteName(used) === normalizeNoteName(note.name),
+      );
+      if (!usedByAnySpelling) continue;
+
+      const perfumes = getPerfumesByNote(note.name);
+      expect(perfumes.length, `نت «${note.name}» (${note.slug})`).toBeGreaterThan(0);
+    }
+  });
+
+  it("matches notes regardless of ZWNJ and spelling (#33)", () => {
+    // نیم‌فاصله/فاصله نباید در تطبیق تأثیر بگذارد
+    expect(getPerfumesByNote("گریپ‌فروت").length).toBeGreaterThan(0);
+    expect(getPerfumesByNote("گریپ فروت").length).toBeGreaterThan(0);
+    expect(getPerfumesByNote("گریپ‌فروت")).toEqual(getPerfumesByNote("گریپ فروت"));
+    // املاهای متفاوت رایج باید با نام مستعار یکی شوند
+    expect(getPerfumesByNote("وتیور").length).toBeGreaterThan(0);
+    expect(getPerfumesByNote("وت‌ایور")).toEqual(getPerfumesByNote("وتیور"));
+  });
+
+  it("normalizeNoteName unifies Persian characters", () => {
+    expect(normalizeNoteName("گریپ‌فروت")).toBe(normalizeNoteName("گریپ فروت"));
+    expect(normalizeNoteName("کيار")).toBe(normalizeNoteName("کیار"));
+    expect(normalizeNoteName("آب و آینه")).toBe(normalizeNoteName("ابواینه"));
   });
 
   it("note pages have complete data", () => {
