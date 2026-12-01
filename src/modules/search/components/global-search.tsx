@@ -318,6 +318,9 @@ export function GlobalSearch({ items }: { items: SearchItem[] }) {
       return (
         <div
           key={`recent-${row.value}`}
+          id={`global-search-option-${index}`}
+          role="option"
+          aria-selected={isActive}
           ref={rowRef}
           onMouseEnter={() => setActiveIndex(index)}
           className={cn(
@@ -350,6 +353,9 @@ export function GlobalSearch({ items }: { items: SearchItem[] }) {
     return (
       <button
         key={item.href}
+        id={`global-search-option-${index}`}
+        role="option"
+        aria-selected={isActive}
         type="button"
         ref={rowRef}
         onClick={() => activate(row)}
@@ -396,6 +402,8 @@ export function GlobalSearch({ items }: { items: SearchItem[] }) {
               role="combobox"
               aria-expanded={isOpen}
               aria-controls="global-search-panel"
+              aria-autocomplete="list"
+              aria-activedescendant={activeIndex >= 0 ? `global-search-option-${activeIndex}` : undefined}
               className={cn(
                 "bg-muted/50 h-10 rounded-[8px] ps-9 text-sm transition-[width] duration-300",
                 "focus-visible:border-input focus-visible:ring-0",
@@ -413,9 +421,17 @@ export function GlobalSearch({ items }: { items: SearchItem[] }) {
           onEscapeKeyDown={() => close()}
           className="bg-popover w-[max(var(--radix-popover-trigger-width),240px)] rounded-xl border p-2"
         >
-          <div className="scrollbar-subtle max-h-[min(360px,var(--radix-popover-content-available-height))] overflow-y-auto">
+          {/* وضعیت تعداد نتیجه برای فناوری‌های یاری‌رس */}
+          <p aria-live="polite" className="sr-only">
+            {showResults ? `${flatRows.length} نتیجه` : "جست‌وجوهای اخیر"}
+          </p>
+          <div
+            role="listbox"
+            aria-label={showResults ? "نتیجه‌های جست‌وجو" : "جست‌وجوهای اخیر"}
+            className="scrollbar-subtle max-h-[min(360px,var(--radix-popover-content-available-height))] overflow-y-auto"
+          >
             {!showResults && recent.length > 0 ? (
-              <div>
+              <div role="group" aria-label="جست‌وجوهای اخیر">
                 <div className="text-muted-foreground px-2 py-1.5 text-xs font-medium">جست‌وجوهای اخیر</div>
                 {recent.map((value) => renderRow({ kind: "recent", value }, nextRowIndex()))}
               </div>
@@ -427,7 +443,7 @@ export function GlobalSearch({ items }: { items: SearchItem[] }) {
               </div>
             ) : (
               groups.map((group) => (
-                <div key={group.id}>
+                <div key={group.id} role="group" aria-label={group.label}>
                   <div className="text-muted-foreground px-2 py-1.5 text-xs font-medium">{group.label}</div>
                   {group.items.map((item) => renderRow({ kind: "item", item }, nextRowIndex()))}
                 </div>
