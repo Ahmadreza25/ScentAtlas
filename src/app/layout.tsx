@@ -30,11 +30,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} | مرجع فارسی معرفی عطر و نت‌های رایحه`,
     description: siteConfig.description,
+    images: [{ url: `${siteConfig.url}/og.png`, width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${siteConfig.name} | مرجع فارسی معرفی عطر و نت‌های رایحه`,
     description: siteConfig.description,
+    images: [`${siteConfig.url}/og.png`],
   },
   robots: { index: true, follow: true },
 };
