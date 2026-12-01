@@ -184,8 +184,11 @@
   }
 }
 
-html {
-  scroll-behavior: smooth;
+/* اسکرول نرم فقط برای کاربرانی که حرکت کاهش‌یافته نمی‌خواهند */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* اسکرول‌بار ظریف و محو — فقط هنگام hover روی ناحیه دیده می‌شود */
