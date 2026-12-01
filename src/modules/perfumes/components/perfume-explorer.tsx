@@ -92,6 +92,7 @@ export function PerfumeExplorer({ perfumes, families }: PerfumeExplorerProps) {
             variant={family === "all" ? "default" : "outline"}
             size="sm"
             className="rounded-full"
+            aria-pressed={family === "all"}
             onClick={() => setFamily("all")}
           >
             همه خانواده‌ها
@@ -102,6 +103,7 @@ export function PerfumeExplorer({ perfumes, families }: PerfumeExplorerProps) {
               variant={family === item.id ? "default" : "outline"}
               size="sm"
               className="rounded-full"
+              aria-pressed={family === item.id}
               onClick={() => setFamily(item.id)}
             >
               {item.name}
@@ -117,6 +119,7 @@ export function PerfumeExplorer({ perfumes, families }: PerfumeExplorerProps) {
                 variant={gender === option.value ? "secondary" : "ghost"}
                 size="sm"
                 className="rounded-full"
+                aria-pressed={gender === option.value}
                 onClick={() => setGender(option.value)}
               >
                 {option.label}
