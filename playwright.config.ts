@@ -30,7 +30,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm dev",
+    // در CI روی build پروداکشن (سبک‌تر و مطابق issue #54)؛ محلی با dev
+    command: process.env.CI ? "pnpm start" : "pnpm dev",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

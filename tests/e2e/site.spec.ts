@@ -15,6 +15,8 @@ async function registerUser(page: Page, stamp = Date.now()) {
       return;
     } catch {
       if (attempt === 1) throw new Error("ثبت‌نام در E2E پس از دو تلاش ناموفق بود");
+      // فاصله قبل از تلاش مجدد تا رقابت نوشتن‌های همزمان فروکش کند
+      await page.waitForTimeout(1_000);
     }
   }
 }
