@@ -457,8 +457,9 @@ export function GlobalSearch({ items }: { items: SearchItem[] }) {
         <DialogPrimitive.Portal>
           <DialogPrimitive.Overlay className="data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
           <DialogPrimitive.Content className="data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 bg-popover text-popover-foreground fixed top-[50%] left-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-2xl border p-6 shadow-xl">
-            <DialogPrimitive.Title className="flex items-center justify-between text-base font-bold">
-              جست‌وجوی صوتی
+            <div className="flex items-center justify-between">
+              {/* عنوان بدون کنترل تعاملی تا نام دسترس‌پذیری مودال تمیز بماند */}
+              <DialogPrimitive.Title className="text-base font-bold">جست‌وجوی صوتی</DialogPrimitive.Title>
               <button
                 type="button"
                 onClick={closeVoice}
@@ -467,7 +468,7 @@ export function GlobalSearch({ items }: { items: SearchItem[] }) {
               >
                 <X className="size-5" aria-hidden />
               </button>
-            </DialogPrimitive.Title>
+            </div>
             <DialogPrimitive.Description className="sr-only">
               کلمه مورد نظر خود را بگویید تا در فیلد جست‌وجو ثبت شود
             </DialogPrimitive.Description>
