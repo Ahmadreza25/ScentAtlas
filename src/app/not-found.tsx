@@ -9,11 +9,17 @@ export default async function NotFound() {
   const faYear = await getFaYear();
   return (
     <SiteShell faYear={faYear} searchItems={getSearchItems()}>
-      <main className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center">
+      {/* SiteShell خودش <main> دارد؛ اینجا لندمارک تودرتو مجاز نیست */}
+      <section
+        aria-labelledby="not-found-title"
+        className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center"
+      >
         <p dir="ltr" className="text-gold text-8xl font-black opacity-80">
           ۴۰۴
         </p>
-        <h1 className="text-2xl font-black">صفحه‌ای که دنبالش بودید پیدا نشد</h1>
+        <h1 id="not-found-title" className="text-2xl font-black">
+          صفحه‌ای که دنبالش بودید پیدا نشد
+        </h1>
         <p className="text-muted-foreground max-w-md leading-7">
           ممکن است این آدرس تغییر کرده باشد یا چنین صفحه‌ای وجود نداشته باشد.
         </p>
@@ -23,7 +29,7 @@ export default async function NotFound() {
             بازگشت به خانه
           </Link>
         </Button>
-      </main>
+      </section>
     </SiteShell>
   );
 }
