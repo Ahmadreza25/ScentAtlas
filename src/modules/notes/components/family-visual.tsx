@@ -17,6 +17,7 @@ import {
   Waves,
   type LucideIcon,
 } from "lucide-react";
+import { cn } from "cn";
 import type { FragranceFamilyId } from "../types";
 
 /** آیکون اختصاصی هر خانواده رایحه */
@@ -44,9 +45,10 @@ export function FamilyIconTile({ familyId, className }: { familyId: FragranceFam
   const { icon: Icon } = familyVisuals[familyId];
   return (
     <span
-      className={`text-brand-from to-brand-to inline-flex shrink-0 items-center justify-center rounded-xl bg-linear-to-br text-white ${
-        className ?? "size-10"
-      }`}
+      className={cn(
+        "from-brand-from to-brand-to inline-flex shrink-0 items-center justify-center rounded-xl bg-linear-to-br text-white",
+        className ?? "size-10",
+      )}
     >
       <Icon className="size-5" aria-hidden />
     </span>
