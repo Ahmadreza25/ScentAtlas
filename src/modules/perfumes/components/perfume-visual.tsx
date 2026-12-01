@@ -6,6 +6,8 @@ import type { Perfume } from "../types";
 interface PerfumeVisualProps {
   perfume: Perfume;
   className?: string;
+  /** مقدار sizes برای next/image — در کارت‌های کوچک باید محدودتر از صفحه جزئیات باشد */
+  sizes?: string;
 }
 
 /**
@@ -13,7 +15,7 @@ interface PerfumeVisualProps {
  * با next/image و object-contain روی پس‌زمینه کارت نمایش داده می‌شود؛
  * در غیر این صورت بلوک گرادیانی جایگزین رندر می‌شود.
  */
-export function PerfumeVisual({ perfume, className }: PerfumeVisualProps) {
+export function PerfumeVisual({ perfume, className, sizes = "(max-width: 768px) 100vw, 600px" }: PerfumeVisualProps) {
   return (
     <div
       className={cn(
@@ -27,7 +29,7 @@ export function PerfumeVisual({ perfume, className }: PerfumeVisualProps) {
           src={perfume.image}
           alt={`شیشه عطر ${perfume.name}`}
           fill
-          sizes="(max-width: 768px) 100vw, 600px"
+          sizes={sizes}
           className="object-contain p-4"
         />
       ) : (
