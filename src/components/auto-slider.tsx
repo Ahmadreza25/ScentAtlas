@@ -4,6 +4,7 @@ import * as React from "react";
 import { type CarouselApi, Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import { Pause, Play } from "lucide-react";
+import { toFaDigits } from "@/lib/format";
 import { cn } from "cn";
 
 const AUTOPLAY_DELAY_MS = 5000;
@@ -102,29 +103,44 @@ export function AutoSlider({
           {isPlaying ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
         </button>
 
-        {/* نقطه‌های ناوبری — ناحیه لمسی ۲۴×۲۴ با اعلام اسلاید فعال */}
-        <div className="flex items-center justify-center gap-1.5">
-          {items.map((item, index) => (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => scrollTo(index)}
-              aria-label={`رفتن به اسلاید ${index + 1}`}
-              aria-current={index === selectedIndex}
-              className="hover:bg-muted-foreground/30 group flex size-6 items-center justify-center rounded-full focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2"
-            >
-              <span
-                aria-hidden
-                className={cn(
-                  "rounded-full transition-all",
-                  index === selectedIndex
-                    ? "bg-primary h-2.5 w-6"
-                    : "bg-border group-hover:bg-muted-foreground/50 size-2.5",
-                )}
+        {/* ناوبری: برای لیست‌های کوتاه نقطه با ناحیه لمسی ۲۴×۲۴؛ برای لیست‌های بلند نوار پیشرفت —
+          نقطه‌های صدها آیتم به سرریز افقی کل صفحه منجر می‌شد */}
+        {items.length <= 12 ? (
+          <div className="flex max-w-full flex-wrap items-center justify-center gap-1.5">
+            {items.map((item, index) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => scrollTo(index)}
+                aria-label={`رفتن به اسلاید ${index + 1}`}
+                aria-current={index === selectedIndex}
+                className="hover:bg-muted-foreground/30 group flex size-6 items-center justify-center rounded-full focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2"
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "rounded-full transition-all",
+                    index === selectedIndex
+                      ? "bg-primary h-2.5 w-6"
+                      : "bg-border group-hover:bg-muted-foreground/50 size-2.5",
+                  )}
+                />
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="flex w-full max-w-56 items-center gap-2">
+            <div className="bg-border h-1.5 flex-1 overflow-hidden rounded-full">
+              <div
+                className="bg-primary h-full rounded-full transition-all duration-300"
+                style={{ width: `${Math.round(((selectedIndex + 1) / items.length) * 100)}%` }}
               />
-            </button>
-          ))}
-        </div>
+            </div>
+            <span className="text-muted-foreground text-xs tabular-nums" aria-live="polite">
+              {toFaDigits(selectedIndex + 1)} / {toFaDigits(items.length)}
+            </span>
+          </div>
+        )}
       </div>
     </Carousel>
   );
