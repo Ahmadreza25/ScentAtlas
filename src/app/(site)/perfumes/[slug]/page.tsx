@@ -89,16 +89,26 @@ export default async function PerfumePage({ params }: PageProps) {
     },
   ];
 
+  // داده ساختاریافته Product — دقیقاً هماهنگ با محتوای قابل‌مشاهدهٔ صفحه و بدون تاریخ ساختگی
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: `${perfume.name} — ${perfume.englishName}`,
+    "@type": "Product",
+    name: perfume.name,
+    alternateName: perfume.englishName,
     description: perfume.description,
-    inLanguage: "fa-IR",
-    datePublished: `${perfume.year}-01-01`,
-    author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    publisher: { "@type": "Organization", name: siteConfig.name },
-    mainEntityOfPage: `${siteConfig.url}/perfumes/${perfume.slug}`,
+    url: `${siteConfig.url}/perfumes/${perfume.slug}`,
+    ...(perfume.image ? { image: `${siteConfig.url}${perfume.image}` } : {}),
+    brand: { "@type": "Brand", name: perfume.brand, alternateName: perfume.englishBrand },
+    category: `عطر ${genderLabels[perfume.gender]}`,
+    additionalProperty: [
+      ...(family ? [{ "@type": "PropertyValue", name: "خانواده رایحه", value: family.name }] : []),
+      { "@type": "PropertyValue", name: "غلظت", value: concentrationLabels[perfume.concentration] },
+      { "@type": "PropertyValue", name: "سال عرضه", value: String(perfume.year) },
+      { "@type": "PropertyValue", name: "نت‌های آغازین", value: perfume.topNotes.join("، ") },
+      { "@type": "PropertyValue", name: "نت‌های میانی", value: perfume.heartNotes.join("، ") },
+      { "@type": "PropertyValue", name: "نت‌های پایه", value: perfume.baseNotes.join("، ") },
+      { "@type": "PropertyValue", name: "ماندگاری", value: `${toFaDigits(perfume.longevity)} از ۱۰` },
+    ],
   };
 
   return (
