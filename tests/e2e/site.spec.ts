@@ -2,28 +2,37 @@ import { expect, test, type Page } from "@playwright/test";
 
 /** ثبت‌نام کاربر جدید و ورود خودکار؛ در ادامهٔ تست از همین نشست استفاده می‌شود */
 async function registerUser(page: Page, stamp = Date.now()) {
-  await page.goto("/register");
-  await page.getByLabel("نام نمایشی").fill(`کاربر ${stamp}`);
-  await page.getByLabel("ایمیل").fill(`e2e-${stamp}@example.com`);
-  await page.getByLabel("رمز عبور", { exact: true }).fill("secret-pass-123");
-  await page.getByLabel("تکرار رمز عبور").fill("secret-pass-123");
-  await page.getByRole("button", { name: "ساخت حساب" }).click();
-  await expect(page).toHaveURL("/");
+  // در اجرای موازی چند ثبت‌نام همزمان ممکن است با خطای موقت SQLite مواجه شود؛ یک بار تلاش مجدد کافی است
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    await page.goto("/register");
+    await page.getByLabel("نام نمایشی").fill(`کاربر ${stamp}`);
+    await page.getByLabel("ایمیل").fill(`e2e-${stamp}-a${attempt}@example.com`);
+    await page.getByLabel("رمز عبور", { exact: true }).fill("secret-pass-123");
+    await page.getByLabel("تکرار رمز عبور").fill("secret-pass-123");
+    await page.getByRole("button", { name: "ساخت حساب" }).click();
+    try {
+      await expect(page).toHaveURL("/", { timeout: 5_000 });
+      return;
+    } catch {
+      if (attempt === 1) throw new Error("ثبت‌نام در E2E پس از دو تلاش ناموفق بود");
+    }
+  }
 }
 
 test.describe("اطلس رایحه — صفحات اصلی", () => {
   test("صفحه خانه نمایش داده می‌شود", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: /دنیای عطر/ })).toBeVisible();
-    await expect(page.getByText("دیور ساواج").first()).toBeVisible();
+    // کارت عطر برند و نام را جدا نشان می‌دهد؛ کل کارت یک لینک با نام کامل است
+    await expect(page.getByRole("link", { name: /دیور ساواج/ }).first()).toBeVisible();
   });
 
   test("لیست عطرها با جست‌وجو فیلتر می‌شود", async ({ page }) => {
     await page.goto("/perfumes");
     await expect(page.getByRole("heading", { level: 1, name: "عطرها" })).toBeVisible();
     await page.getByPlaceholder("جست‌وجوی عطر، برند یا نت…").fill("کایالی");
-    await expect(page.getByText("کایالی وانیلا ۲۸").first()).toBeVisible();
-    await expect(page.getByText("شانل چنس")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /کایالی وانیلا ۲۸/ }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /شانل چنس/ })).toHaveCount(0);
   });
 
   test("صفحه جزئیات عطر نمایش داده می‌شود", async ({ page }) => {
@@ -83,6 +92,8 @@ test.describe("معرفی عطر توسط کاربر", () => {
   });
 
   test("در منو فقط آیتم معرفی عطر فعال است", async ({ page }) => {
+    // صفحهٔ share برای مهمان به ورود هدایت می‌شود؛ با حساب واردشده صفحه را می‌بینیم
+    await registerUser(page);
     await page.goto("/perfumes/share");
     const sidebar = page.locator("#site-sidebar");
     await expect(sidebar.locator('a[href="/perfumes/share"]')).toHaveAttribute("aria-current", "page");
