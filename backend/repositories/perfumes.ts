@@ -305,9 +305,10 @@ export function getSiteStats(): { perfumes: number; families: number; notes: num
   const families = Number(
     (db.prepare("SELECT COUNT(*) AS count FROM families").get() as { count: number }).count,
   );
+  // فقط نت‌هایی که صفحهٔ منتشرشده دارند شمرده می‌شوند، نه هر رشتهٔ نت در کاتالوگ عطرها
   const notes = Number(
     (
-      db.prepare("SELECT COUNT(DISTINCT note_id) AS count FROM perfume_notes").get() as {
+      db.prepare("SELECT COUNT(*) AS count FROM notes WHERE slug IS NOT NULL AND slug != ''").get() as {
         count: number;
       }
     ).count,

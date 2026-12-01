@@ -76,7 +76,7 @@ export default function HomePage() {
   const articles = listPublishedArticles(3);
 
   const statItems: StatItem[] = [
-    { icon: SprayCan, label: "عطر منتخب", value: stats.perfumes },
+    { icon: SprayCan, label: "عطر در کاتالوگ", value: stats.perfumes },
     { icon: Shapes, label: "خانواده رایحه", value: stats.families },
     { icon: Sparkles, label: "نت معرفی‌شده", value: stats.notes },
   ];
