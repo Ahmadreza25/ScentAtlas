@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Send, TriangleAlert } from "lucide-react";
+import { CheckCircle2, Send, TriangleAlert, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ApiError, apiRequest } from "@/lib/api-client";
@@ -14,10 +15,11 @@ interface NewsletterResponse {
   alreadySubscribed: boolean;
 }
 
-/** فرم خبرنامه — ایمیل در دیتابیس ذخیره می‌شود و ثبت تکراری هم با پیام روشن پاسخ می‌گیرد */
+/** فرم خبرنامه — فقط کاربران واردشده؛ مهمانان به ورود هدایت می‌شوند */
 export function NewsletterForm() {
   const [result, setResult] = useState<"new" | "exists" | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const [needsAuth, setNeedsAuth] = useState(false);
   const {
     register,
     handleSubmit,
@@ -29,6 +31,7 @@ export function NewsletterForm() {
 
   const onSubmit = async (values: NewsletterInput) => {
     setFormError(null);
+    setNeedsAuth(false);
     try {
       const response = await apiRequest<NewsletterResponse>("/api/newsletter", {
         method: "POST",
@@ -37,6 +40,10 @@ export function NewsletterForm() {
       setResult(response.alreadySubscribed ? "exists" : "new");
       reset();
     } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        setNeedsAuth(true);
+        return;
+      }
       setFormError(error instanceof ApiError ? error.message : "ثبت عضویت انجام نشد؛ دوباره تلاش کنید");
     }
   };
@@ -49,6 +56,23 @@ export function NewsletterForm() {
       >
         <CheckCircle2 className="size-4 shrink-0" aria-hidden />
         {result === "new" ? "عضویت شما با موفقیت ثبت شد. ممنون!" : "این ایمیل قبلاً در خبرنامه ثبت شده است."}
+      </div>
+    );
+  }
+
+  if (needsAuth) {
+    return (
+      <div role="note" className="border-gold/40 bg-gold/5 space-y-2 rounded-lg border p-4 text-sm">
+        <p className="flex items-center gap-1.5 font-medium">
+          <Lock className="size-4" aria-hidden />
+          برای عضویت در خبرنامه وارد شوید
+        </p>
+        <p className="text-muted-foreground leading-6">
+          خبرنامه هفتگی فقط برای اعضای اطلس رایحه ارسال می‌شود.
+        </p>
+        <Button asChild variant="outline" size="sm">
+          <Link href="/login?next=/">ورود یا ساخت حساب</Link>
+        </Button>
       </div>
     );
   }
