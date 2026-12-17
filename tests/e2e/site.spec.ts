@@ -3,10 +3,14 @@ import { expect, test, type Page } from "@playwright/test";
 /** ثبت‌نام کاربر جدید و ورود خودکار؛ در ادامهٔ تست از همین نشست استفاده می‌شود */
 async function registerUser(page: Page, stamp = Date.now()) {
   // در اجرای موازی چند ثبت‌نام همزمان ممکن است با خطای موقت SQLite مواجه شود؛ یک بار تلاش مجدد کافی است
+  const nonce = Math.random().toString(36).slice(2, 10);
+  const uniqueIp = `10.${Math.floor(Math.random() * 250) + 1}.${Math.floor(Math.random() * 250) + 1}.${Math.floor(Math.random() * 250) + 1}`;
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": uniqueIp });
+
   for (let attempt = 0; attempt < 2; attempt += 1) {
     await page.goto("/register");
     await page.getByLabel("نام نمایشی").fill(`کاربر ${stamp}`);
-    await page.getByLabel("ایمیل").fill(`e2e-${stamp}-a${attempt}@example.com`);
+    await page.getByLabel("ایمیل").fill(`e2e-${stamp}-${nonce}-a${attempt}@example.com`);
     await page.getByLabel("رمز عبور", { exact: true }).fill("secret-pass-123");
     await page.getByLabel("تکرار رمز عبور").fill("secret-pass-123");
     await page.getByRole("button", { name: "ساخت حساب" }).click();
