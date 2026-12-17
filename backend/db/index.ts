@@ -19,9 +19,11 @@ export function openDatabase(path = getDbPath()): DatabaseSync {
   if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
 
   const db = new DatabaseSync(path);
+  // busy_timeout باید پیش از تغییر journal_mode تنظیم شود؛ چند ورکر build هم‌زمان
+  // دیتابیس را باز می‌کنند و بدون timeout، PRAGMA با «database is locked» شکست می‌خورد.
+  db.exec("PRAGMA busy_timeout = 5000");
   db.exec("PRAGMA journal_mode = WAL");
   db.exec("PRAGMA foreign_keys = ON");
-  db.exec("PRAGMA busy_timeout = 5000");
   migrate(db);
   seedIfNeeded(db);
   return db;
