@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
 import { Bookmark, Heart, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,12 +17,8 @@ import type { Perfume } from "../types";
  * تا عناصر تعاملی داخل هم قرار نگیرند (اعتبار HTML و دسترس‌پذیری).
  */
 export function PerfumeCardActions({ perfume }: { perfume: Perfume }) {
-  const { liked, saved, likeCount, saveCount, loading, toggleLike, toggleSave, refresh } =
+  const { liked, saved, likeCount, saveCount, loading, toggleLike, toggleSave } =
     usePerfumeActions(perfume.slug);
-
-  useEffect(() => {
-    void refresh();
-  }, [refresh]);
 
   // نام کاتالوگ برند را هم داخل خودش دارد (مثل «تام‌فورد عود وود»)؛
   // برند یک بار به‌صورت سربرگ کوچک نمایش داده می‌شود تا تکرار نشود.
