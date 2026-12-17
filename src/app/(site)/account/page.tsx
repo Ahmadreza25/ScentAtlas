@@ -5,10 +5,12 @@ import { connection } from "next/server";
 import { getSessionUser } from "@backend/http/session";
 import { listReviewsByAuthor } from "@backend/repositories/reviews";
 import { listSubmissionsByAuthor } from "@backend/repositories/submissions";
+import { listUserLikedPerfumes, listUserSavedPerfumes } from "@backend/repositories/likes";
 import { getPerfumeBySlug } from "@/modules/perfumes/lib/queries";
 import { AccountProfileCard } from "@/modules/account/components/account-profile-card";
 import { ProfileForm } from "@/modules/account/components/profile-form";
 import { AccountListCard } from "@/modules/account/components/account-list-card";
+import { PerfumeCardActions } from "@/modules/perfumes/components/perfume-card-actions";
 
 export const metadata: Metadata = {
   title: "حساب کاربری",
@@ -40,10 +42,16 @@ async function AccountDashboard() {
 
   const reviews = listReviewsByAuthor(user.name, 20);
   const submissions = listSubmissionsByAuthor(user.name, 20);
+  const likedSlugs = listUserLikedPerfumes(user.id);
+  const savedSlugs = listUserSavedPerfumes(user.id);
+
   const reviewPerfumes = reviews.map((review) => ({
     review,
     perfume: getPerfumeBySlug(review.perfumeSlug),
   }));
+
+  const likedPerfumes = likedSlugs.map((slug) => getPerfumeBySlug(slug)).filter((p): p is NonNullable<ReturnType<typeof getPerfumeBySlug>> => Boolean(p));
+  const savedPerfumes = savedSlugs.map((slug) => getPerfumeBySlug(slug)).filter((p): p is NonNullable<ReturnType<typeof getPerfumeBySlug>> => Boolean(p));
 
   return (
     <>
@@ -63,7 +71,7 @@ async function AccountDashboard() {
 
           <AccountListCard
             title="نظرهای شما"
-            emptyMessage="تا امروز نظری برای عطرها ثبت نکرده‌اید."
+            emptyMessage="تا امروز نظری برای عطرها ثبت نکرده‌ید."
             items={reviewPerfumes.map(({ review, perfume }) => ({
               key: `review-${review.id}`,
               title: perfume ? perfume.name : "عطر حذف‌شده",
@@ -87,6 +95,28 @@ async function AccountDashboard() {
               description: submission.experience,
             }))}
           />
+
+          {likedPerfumes.length > 0 && (
+            <div>
+              <h2 className="mb-4 text-xl font-black">عطرهای لایک‌شده</h2>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {likedPerfumes.map((perfume) => (
+                  <PerfumeCardActions key={perfume.slug} perfume={perfume} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {savedPerfumes.length > 0 && (
+            <div>
+              <h2 className="mb-4 text-xl font-black">عطرهای ذخیره‌شده</h2>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {savedPerfumes.map((perfume) => (
+                  <PerfumeCardActions key={perfume.slug} perfume={perfume} />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </>

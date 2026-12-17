@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { genderLabels, toFaDigits } from "@/lib/format";
 import type { FragranceFamilyId } from "@/modules/notes/types";
 import type { PerfumeGender } from "@/types/common";
-import { PerfumeCard } from "./perfume-card";
+import { PerfumeCardActions } from "./perfume-card-actions";
 import type { Perfume } from "../types";
 
 type SortKey = "newest" | "oldest" | "name";
@@ -154,7 +154,7 @@ export function PerfumeExplorer({ perfumes, families }: PerfumeExplorerProps) {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((perfume) => (
-            <PerfumeCard key={perfume.slug} perfume={perfume} />
+            <PerfumeCardActions key={perfume.slug} perfume={perfume} />
           ))}
         </div>
       )}

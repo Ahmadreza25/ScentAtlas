@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { toFaDigits } from "@/lib/format";
 import { siteConfig } from "@/lib/site-config";
-import { PerfumeCard } from "@/modules/perfumes/components/perfume-card";
+import { PerfumeCardActions } from "@/modules/perfumes/components/perfume-card-actions";
 import { getPerfumesByBrandSlug } from "@backend/repositories/perfumes";
 import { getBrandBySlug } from "@backend/repositories/taxonomy";
 
@@ -113,7 +113,7 @@ export default async function BrandPage({ params }: PageProps) {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {perfumes.map((perfume) => (
-            <PerfumeCard key={perfume.slug} perfume={perfume} />
+            <PerfumeCardActions key={perfume.slug} perfume={perfume} />
           ))}
         </div>
       )}

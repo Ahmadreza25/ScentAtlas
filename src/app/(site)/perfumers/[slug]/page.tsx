@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { JsonLd } from "@/components/seo/json-ld";
-import { PerfumeCard } from "@/modules/perfumes/components/perfume-card";
+import { PerfumeCardActions } from "@/modules/perfumes/components/perfume-card-actions";
 import {
   getCatalogPerfumesByPerfumer,
   getPerfumerBySlug,
@@ -142,7 +142,7 @@ export default async function PerfumerPage({ params }: PageProps) {
             <h2 className="mb-6 text-xl font-black">عطرهای این عطرساز در اطلس رایحه</h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {catalogPerfumes.map((perfume) => (
-                <PerfumeCard key={perfume.slug} perfume={perfume} />
+                <PerfumeCardActions key={perfume.slug} perfume={perfume} />
               ))}
             </div>
           </section>

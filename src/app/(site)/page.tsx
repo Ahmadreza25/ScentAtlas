@@ -15,7 +15,7 @@ import { getNotes } from "@/modules/notes/lib/queries";
 import { PerfumersSlider } from "@/modules/perfumers/components/perfumers-slider";
 import { NewestSlider } from "@/modules/perfumes/components/newest-slider";
 import { PopularSlider } from "@/modules/perfumes/components/popular-slider";
-import { PerfumeCard } from "@/modules/perfumes/components/perfume-card";
+import { PerfumeCardActions } from "@/modules/perfumes/components/perfume-card-actions";
 import {
   getFeaturedPerfumes,
   getNewestPerfumes,
@@ -210,7 +210,7 @@ export default function HomePage() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {featured.map((perfume) => (
-            <PerfumeCard key={perfume.slug} perfume={perfume} />
+            <PerfumeCardActions key={perfume.slug} perfume={perfume} />
           ))}
         </div>
       </section>

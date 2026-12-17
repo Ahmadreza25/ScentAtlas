@@ -312,6 +312,29 @@ const migrations: { version: number; sql: string }[] = [
       ALTER TABLE banners ADD COLUMN cta_label TEXT;
     `,
   },
+  {
+    version: 9,
+    // لایک و ذخیره (Save) عطرها توسط کاربران
+    sql: `
+      CREATE TABLE perfume_likes (
+        user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+        perfume_slug TEXT NOT NULL REFERENCES perfumes (slug) ON DELETE CASCADE,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        PRIMARY KEY (user_id, perfume_slug)
+      );
+
+      CREATE INDEX idx_perfume_likes_perfume ON perfume_likes (perfume_slug);
+
+      CREATE TABLE perfume_saves (
+        user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+        perfume_slug TEXT NOT NULL REFERENCES perfumes (slug) ON DELETE CASCADE,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        PRIMARY KEY (user_id, perfume_slug)
+      );
+
+      CREATE INDEX idx_perfume_saves_perfume ON perfume_saves (perfume_slug);
+    `,
+  },
 ];
 
 export function migrate(db: DatabaseSync) {
