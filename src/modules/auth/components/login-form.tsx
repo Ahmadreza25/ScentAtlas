@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { LogIn } from "lucide-react";
+import { LogIn, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ApiError, apiRequest } from "@/lib/api-client";
 import type { AuthResponse } from "@/types/auth";
+import { authHref } from "../lib/next-path";
 import { loginSchema, type LoginInput } from "../lib/schema";
+import { PasswordInput } from "./password-input";
 
 export function LoginForm({ nextPath }: { nextPath: string }) {
   const router = useRouter();
@@ -34,7 +36,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
     } catch (error) {
       if (error instanceof ApiError) {
         for (const [field, message] of Object.entries(error.issues)) {
-          if (field === "email" || field === "password") setError(field, { message });
+          if (field === "email" || field === "password") setError(field as "email" | "password", { message });
         }
         setFormError(error.message);
         return;
@@ -48,8 +50,9 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
       {formError ? (
         <p
           role="alert"
-          className="border-destructive/30 bg-destructive/10 text-destructive rounded-lg border p-3 text-sm"
+          className="border-destructive/30 bg-destructive/10 text-destructive flex items-center gap-2 rounded-lg border p-3 text-sm"
         >
+          <AlertCircle className="size-4 shrink-0" aria-hidden />
           {formError}
         </p>
       ) : null}
@@ -66,26 +69,24 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
           className="text-start"
           placeholder="you@example.com"
           aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? "login-email-error" : undefined}
           {...register("email")}
         />
-        {errors.email ? <p className="text-destructive text-xs">{errors.email.message}</p> : null}
+        {errors.email ? (
+          <p id="login-email-error" className="text-destructive flex items-center gap-1 text-xs">
+            <AlertCircle className="size-3 shrink-0" aria-hidden />
+            {errors.email.message}
+          </p>
+        ) : null}
       </div>
 
-      <div className="space-y-1.5">
-        <label htmlFor="login-password" className="text-sm font-medium">
-          رمز عبور
-        </label>
-        <Input
-          id="login-password"
-          type="password"
-          dir="ltr"
-          autoComplete="current-password"
-          className="text-start"
-          aria-invalid={Boolean(errors.password)}
-          {...register("password")}
-        />
-        {errors.password ? <p className="text-destructive text-xs">{errors.password.message}</p> : null}
-      </div>
+      <PasswordInput
+        id="login-password"
+        label="رمز عبور"
+        autoComplete="current-password"
+        error={errors.password?.message}
+        registration={register("password")}
+      />
 
       <Button type="submit" className="w-full" disabled={isSubmitting}>
         <LogIn aria-hidden />
@@ -94,7 +95,10 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
 
       <p className="text-muted-foreground text-center text-sm">
         حساب ندارید؟{" "}
-        <Link href="/register" className="text-foreground font-medium underline-offset-4 hover:underline">
+        <Link
+          href={authHref("/register", nextPath)}
+          className="text-foreground font-medium underline-offset-4 hover:underline"
+        >
           ثبت‌نام کنید
         </Link>
       </p>

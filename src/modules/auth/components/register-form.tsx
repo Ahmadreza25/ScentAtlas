@@ -5,14 +5,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { UserPlus } from "lucide-react";
+import { UserPlus, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ApiError, apiRequest } from "@/lib/api-client";
 import type { AuthResponse } from "@/types/auth";
+import { authHref } from "../lib/next-path";
 import { registerSchema, type RegisterInput } from "../lib/schema";
+import { PasswordInput } from "./password-input";
 
-export function RegisterForm() {
+export function RegisterForm({ nextPath }: { nextPath: string }) {
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const {
@@ -37,7 +39,7 @@ export function RegisterForm() {
           confirmPassword: values.confirmPassword,
         },
       });
-      router.push("/");
+      router.push(nextPath);
       router.refresh();
     } catch (error) {
       if (error instanceof ApiError) {
@@ -58,8 +60,9 @@ export function RegisterForm() {
       {formError ? (
         <p
           role="alert"
-          className="border-destructive/30 bg-destructive/10 text-destructive rounded-lg border p-3 text-sm"
+          className="border-destructive/30 bg-destructive/10 text-destructive flex items-center gap-2 rounded-lg border p-3 text-sm"
         >
+          <AlertCircle className="size-4 shrink-0" aria-hidden />
           {formError}
         </p>
       ) : null}
@@ -73,9 +76,15 @@ export function RegisterForm() {
           autoComplete="name"
           placeholder="مثلاً سارا"
           aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? "register-name-error" : undefined}
           {...register("name")}
         />
-        {errors.name ? <p className="text-destructive text-xs">{errors.name.message}</p> : null}
+        {errors.name ? (
+          <p id="register-name-error" className="text-destructive flex items-center gap-1 text-xs">
+            <AlertCircle className="size-3 shrink-0" aria-hidden />
+            {errors.name.message}
+          </p>
+        ) : null}
       </div>
 
       <div className="space-y-1.5">
@@ -90,48 +99,33 @@ export function RegisterForm() {
           className="text-start"
           placeholder="you@example.com"
           aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? "register-email-error" : undefined}
           {...register("email")}
         />
-        {errors.email ? <p className="text-destructive text-xs">{errors.email.message}</p> : null}
-      </div>
-
-      <div className="space-y-1.5">
-        <label htmlFor="register-password" className="text-sm font-medium">
-          رمز عبور
-        </label>
-        <Input
-          id="register-password"
-          type="password"
-          dir="ltr"
-          autoComplete="new-password"
-          className="text-start"
-          aria-invalid={Boolean(errors.password)}
-          {...register("password")}
-        />
-        {errors.password ? (
-          <p className="text-destructive text-xs">{errors.password.message}</p>
-        ) : (
-          <p className="text-muted-foreground text-xs">حداقل ۸ حرف</p>
-        )}
-      </div>
-
-      <div className="space-y-1.5">
-        <label htmlFor="register-confirm" className="text-sm font-medium">
-          تکرار رمز عبور
-        </label>
-        <Input
-          id="register-confirm"
-          type="password"
-          dir="ltr"
-          autoComplete="new-password"
-          className="text-start"
-          aria-invalid={Boolean(errors.confirmPassword)}
-          {...register("confirmPassword")}
-        />
-        {errors.confirmPassword ? (
-          <p className="text-destructive text-xs">{errors.confirmPassword.message}</p>
+        {errors.email ? (
+          <p id="register-email-error" className="text-destructive flex items-center gap-1 text-xs">
+            <AlertCircle className="size-3 shrink-0" aria-hidden />
+            {errors.email.message}
+          </p>
         ) : null}
       </div>
+
+      <PasswordInput
+        id="register-password"
+        label="رمز عبور"
+        autoComplete="new-password"
+        error={errors.password?.message}
+        registration={register("password")}
+        hint="حداقل ۸ حرف"
+      />
+
+      <PasswordInput
+        id="register-confirm"
+        label="تکرار رمز عبور"
+        autoComplete="new-password"
+        error={errors.confirmPassword?.message}
+        registration={register("confirmPassword")}
+      />
 
       <Button type="submit" className="w-full" disabled={isSubmitting}>
         <UserPlus aria-hidden />
@@ -140,7 +134,10 @@ export function RegisterForm() {
 
       <p className="text-muted-foreground text-center text-sm">
         حساب دارید؟{" "}
-        <Link href="/login" className="text-foreground font-medium underline-offset-4 hover:underline">
+        <Link
+          href={authHref("/login", nextPath)}
+          className="text-foreground font-medium underline-offset-4 hover:underline"
+        >
           وارد شوید
         </Link>
       </p>
