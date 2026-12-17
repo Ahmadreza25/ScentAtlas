@@ -40,7 +40,9 @@ describe("catalog database schema", () => {
       "newsletter_subscribers",
       "note_families",
       "notes",
+      "perfume_likes",
       "perfume_notes",
+      "perfume_saves",
       "perfume_seasons",
       "perfume_submissions",
       "perfumes",
@@ -59,7 +61,7 @@ describe("catalog database schema", () => {
       .prepare("SELECT version FROM schema_migrations ORDER BY version")
       .all()
       .map((row) => Number(row.version));
-    expect(versions).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(versions).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
 
     // اجرای دوباره مهاجرت‌ها نباید خطا بدهد یا نسخه تکراری بسازد
     migrate(db);

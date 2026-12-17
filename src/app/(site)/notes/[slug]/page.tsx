@@ -14,7 +14,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { JsonLd } from "@/components/seo/json-ld";
 import { StrengthBar } from "@/modules/perfumes/components/strength-bar";
-import { PerfumeCard } from "@/modules/perfumes/components/perfume-card";
+import { PerfumeCardActions } from "@/modules/perfumes/components/perfume-card-actions";
 import { FamilyIconTile } from "@/modules/notes/components/family-visual";
 import { getFamilyById } from "@/modules/notes/data/families";
 import { notePositionLabels } from "@/modules/notes/data/notes";
@@ -169,7 +169,7 @@ export default async function NotePage({ params }: PageProps) {
             <h2 className="mb-6 text-xl font-black">عطرهای حاوی این نت</h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {perfumes.map((perfume) => (
-                <PerfumeCard key={perfume.slug} perfume={perfume} />
+                <PerfumeCardActions key={perfume.slug} perfume={perfume} />
               ))}
             </div>
           </section>

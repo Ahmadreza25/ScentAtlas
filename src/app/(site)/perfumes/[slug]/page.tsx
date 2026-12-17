@@ -22,8 +22,9 @@ import { siteConfig } from "@/lib/site-config";
 import { PerfumeVisual } from "@/modules/perfumes/components/perfume-visual";
 import { notePositionTiles, PositionCard } from "@/modules/notes/components/position-card";
 import { getFamilyById } from "@/modules/notes/data/families";
-import { PerfumeCard } from "@/modules/perfumes/components/perfume-card";
+import { PerfumeCardActions } from "@/modules/perfumes/components/perfume-card-actions";
 import { StrengthBar } from "@/modules/perfumes/components/strength-bar";
+import { PerfumeHeaderActions } from "@/modules/perfumes/components/perfume-header-actions";
 import { getAllPerfumeSlugs, getPerfumeBySlug, getRelatedPerfumes } from "@/modules/perfumes/lib/queries";
 import { PerfumeReviews } from "@/modules/reviews/components/perfume-reviews";
 
@@ -196,6 +197,10 @@ export default async function PerfumePage({ params }: PageProps) {
             </div>
             <Separator />
             <div className="space-y-3">
+              <PerfumeHeaderActions perfume={perfume} />
+            </div>
+            <Separator />
+            <div className="space-y-3">
               <StrengthBar label="ماندگاری" value={perfume.longevity} />
               <StrengthBar label="پراکندگی" value={perfume.sillage} />
             </div>
@@ -270,7 +275,7 @@ export default async function PerfumePage({ params }: PageProps) {
           <h2 className="mb-6 text-xl font-black">عطرهای مشابه</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {related.map((item) => (
-              <PerfumeCard key={item.slug} perfume={item} />
+              <PerfumeCardActions key={item.slug} perfume={item} />
             ))}
           </div>
         </section>
