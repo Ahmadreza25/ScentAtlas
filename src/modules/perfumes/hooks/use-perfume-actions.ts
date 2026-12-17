@@ -1,26 +1,24 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ApiError, apiRequest } from "@/lib/api-client";
-
-interface PerfumeActionState {
-  liked: boolean;
-  saved: boolean;
-  likeCount: number;
-  saveCount: number;
-  loading: boolean;
-}
+import {
+  getPerfumeActionState,
+  setPerfumeActionState,
+  subscribePerfumeAction,
+} from "../lib/actions-store";
 
 export function usePerfumeActions(slug: string) {
   const router = useRouter();
-  const [state, setState] = useState<PerfumeActionState>({
-    liked: false,
-    saved: false,
-    likeCount: 0,
-    saveCount: 0,
-    loading: false,
-  });
+  const [state, setState] = useState(() => getPerfumeActionState(slug));
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const update = () => setState(getPerfumeActionState(slug));
+    update();
+    return subscribePerfumeAction(slug, update);
+  }, [slug]);
 
   /** مهمان‌ها را برای لایک/ذخیره به صفحهٔ ورود با بازگشت به همان صفحه می‌فرستد */
   const goToLogin = useCallback(() => {
@@ -28,49 +26,41 @@ export function usePerfumeActions(slug: string) {
     router.push(`/login?next=${encodeURIComponent(next)}`);
   }, [router]);
 
-  const fetchInitial = useCallback(async () => {
-    try {
-      const [likeRes, saveRes] = await Promise.all([
-        apiRequest<{ liked: boolean; likeCount: number }>(`/api/perfumes/${slug}/like`),
-        apiRequest<{ saved: boolean; saveCount: number }>(`/api/perfumes/${slug}/save`),
-      ]);
-      setState((prev) => ({
-        ...prev,
-        liked: likeRes.liked,
-        likeCount: likeRes.likeCount,
-        saved: saveRes.saved,
-        saveCount: saveRes.saveCount,
-      }));
-    } catch {
-      // وضعیت اولیه برای مهمان هم معتبر است؛ خطا را نادیده می‌گیریم
-    }
-  }, [slug]);
-
   const toggleLike = useCallback(async () => {
-    setState((prev) => ({ ...prev, loading: true }));
+    setLoading(true);
     try {
       const res = await apiRequest<{ liked: boolean; likeCount: number }>(`/api/perfumes/${slug}/like`, {
         method: "POST",
       });
-      setState((prev) => ({ ...prev, liked: res.liked, likeCount: res.likeCount, loading: false }));
+      setPerfumeActionState(slug, {
+        ...getPerfumeActionState(slug),
+        liked: res.liked,
+        likeCount: res.likeCount,
+      });
     } catch (error) {
-      setState((prev) => ({ ...prev, loading: false }));
       if (error instanceof ApiError && error.status === 401) goToLogin();
+    } finally {
+      setLoading(false);
     }
   }, [slug, goToLogin]);
 
   const toggleSave = useCallback(async () => {
-    setState((prev) => ({ ...prev, loading: true }));
+    setLoading(true);
     try {
       const res = await apiRequest<{ saved: boolean; saveCount: number }>(`/api/perfumes/${slug}/save`, {
         method: "POST",
       });
-      setState((prev) => ({ ...prev, saved: res.saved, saveCount: res.saveCount, loading: false }));
+      setPerfumeActionState(slug, {
+        ...getPerfumeActionState(slug),
+        saved: res.saved,
+        saveCount: res.saveCount,
+      });
     } catch (error) {
-      setState((prev) => ({ ...prev, loading: false }));
       if (error instanceof ApiError && error.status === 401) goToLogin();
+    } finally {
+      setLoading(false);
     }
   }, [slug, goToLogin]);
 
-  return { ...state, toggleLike, toggleSave, refresh: fetchInitial };
+  return { ...state, loading, toggleLike, toggleSave };
 }

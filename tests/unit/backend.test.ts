@@ -1,6 +1,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { getDb } from "@backend/db";
 import { createFeedback, listRecentFeedback } from "@backend/repositories/feedback";
+import {
+  getPerfumeActionStates,
+  toggleLike,
+  toggleSave,
+} from "@backend/repositories/likes";
 import { subscribeToNewsletter } from "@backend/repositories/newsletter";
 import { getAllPerfumes } from "@backend/repositories/perfumes";
 import { createReview, getReviewSummary, listReviewsByPerfume } from "@backend/repositories/reviews";
@@ -28,6 +33,8 @@ beforeEach(() => {
   for (const table of [
     "sessions",
     "users",
+    "perfume_likes",
+    "perfume_saves",
     "reviews",
     "perfume_submissions",
     "newsletter_subscribers",
@@ -169,5 +176,33 @@ describe("content repositories", () => {
     expect(submission?.name).toBe("عود وود");
     expect(submission?.status).toBe("pending");
     expect(submission?.photoUrl).toBe("/api/uploads/photo.jpg");
+  });
+});
+
+describe("perfume like/save actions", () => {
+  it("toggles like and save and returns bulk action states", async () => {
+    const perfumes = getAllPerfumes();
+    const firstSlug = perfumes[0]!.slug;
+    const secondSlug = perfumes[1]!.slug;
+    const { user } = await registerUser({
+      email: "liker@example.com",
+      password: "secret-pass-123",
+      name: "کاربر تست",
+    });
+
+    expect(toggleLike(user.id, firstSlug)).toEqual({ liked: true, likeCount: 1 });
+    expect(toggleLike(user.id, firstSlug)).toEqual({ liked: false, likeCount: 0 });
+    expect(toggleLike(user.id, firstSlug)).toEqual({ liked: true, likeCount: 1 });
+    expect(toggleSave(user.id, secondSlug)).toEqual({ saved: true, saveCount: 1 });
+
+    const states = getPerfumeActionStates([firstSlug, secondSlug, "missing"], user.id);
+    expect(states[firstSlug]).toEqual({ liked: true, saved: false, likeCount: 1, saveCount: 0 });
+    expect(states[secondSlug]).toEqual({ liked: false, saved: true, likeCount: 0, saveCount: 1 });
+    expect(states.missing).toEqual({ liked: false, saved: false, likeCount: 0, saveCount: 0 });
+
+    // مهمان: شمارنده‌ها می‌آیند ولی وضعیت شخصی خنثی است
+    const guestStates = getPerfumeActionStates([firstSlug, secondSlug], null);
+    expect(guestStates[firstSlug]).toEqual({ liked: false, saved: false, likeCount: 1, saveCount: 0 });
+    expect(getPerfumeActionStates([], user.id)).toEqual({});
   });
 });

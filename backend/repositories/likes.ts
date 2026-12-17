@@ -74,6 +74,71 @@ export function getSaveCount(perfumeSlug: string): number {
   );
 }
 
+export interface PerfumeActionState {
+  liked: boolean;
+  saved: boolean;
+  likeCount: number;
+  saveCount: number;
+}
+
+/**
+ * وضعیت لایک/ذخیره و شمارنده‌ها را برای چند عطر در یک پاسخ برمی‌گرداند.
+ * برای کارت‌های لیست استفاده می‌شود تا به‌جای ۲ درخواست به‌ازای هر کارت، یک درخواست دسته‌ای بزنیم.
+ */
+export function getPerfumeActionStates(
+  slugs: string[],
+  userId: number | null,
+): Record<string, PerfumeActionState> {
+  const result: Record<string, PerfumeActionState> = {};
+  for (const slug of slugs) {
+    result[slug] = { liked: false, saved: false, likeCount: 0, saveCount: 0 };
+  }
+  if (slugs.length === 0) return result;
+
+  const db = getDb();
+  const placeholders = slugs.map(() => "?").join(", ");
+
+  const likeCounts = db
+    .prepare(
+      `SELECT perfume_slug AS slug, COUNT(*) AS c FROM perfume_likes WHERE perfume_slug IN (${placeholders}) GROUP BY perfume_slug`,
+    )
+    .all(...slugs) as unknown as { slug: string; c: number }[];
+  for (const row of likeCounts) {
+    if (result[row.slug]) result[row.slug].likeCount = Number(row.c);
+  }
+
+  const saveCounts = db
+    .prepare(
+      `SELECT perfume_slug AS slug, COUNT(*) AS c FROM perfume_saves WHERE perfume_slug IN (${placeholders}) GROUP BY perfume_slug`,
+    )
+    .all(...slugs) as unknown as { slug: string; c: number }[];
+  for (const row of saveCounts) {
+    if (result[row.slug]) result[row.slug].saveCount = Number(row.c);
+  }
+
+  if (userId !== null) {
+    const likedRows = db
+      .prepare(
+        `SELECT perfume_slug AS slug FROM perfume_likes WHERE user_id = ? AND perfume_slug IN (${placeholders})`,
+      )
+      .all(userId, ...slugs) as unknown as { slug: string }[];
+    for (const row of likedRows) {
+      if (result[row.slug]) result[row.slug].liked = true;
+    }
+
+    const savedRows = db
+      .prepare(
+        `SELECT perfume_slug AS slug FROM perfume_saves WHERE user_id = ? AND perfume_slug IN (${placeholders})`,
+      )
+      .all(userId, ...slugs) as unknown as { slug: string }[];
+    for (const row of savedRows) {
+      if (result[row.slug]) result[row.slug].saved = true;
+    }
+  }
+
+  return result;
+}
+
 /** لیست عطرهای لایک‌شده کاربر */
 export function listUserLikedPerfumes(userId: number): string[] {
   const db = getDb();
