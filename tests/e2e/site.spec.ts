@@ -165,6 +165,69 @@ test.describe("حساب کاربری", () => {
   });
 });
 
+test.describe("ورود و ثبت‌نام", () => {
+  test("مسیر بازگشت در اعتبارسنجی و جابه‌جایی بین ورود و ثبت‌نام حفظ می‌شود و رمز قابل نمایش است", async ({
+    page,
+  }) => {
+    const stamp = Date.now();
+    const nonce = Math.random().toString(36).slice(2, 8);
+    const email = `auth-next-${stamp}-${nonce}@example.com`;
+
+    await page.goto("/login?next=/perfumes/share");
+    await expect(page.getByText("پس از ورود به صفحهٔ قبلی بازمی‌گردید")).toBeVisible();
+
+    await page.getByRole("button", { name: "ورود" }).click();
+    await expect(page.getByText("ایمیل را وارد کنید")).toBeVisible();
+    await expect(page).toHaveURL(/\/login\?next=\/perfumes\/share$/);
+
+    const password = page.getByLabel("رمز عبور", { exact: true });
+    await password.fill("secret-pass-123");
+    await expect(password).toHaveAttribute("type", "password");
+    await page.getByRole("button", { name: "نمایش رمز" }).click();
+    await expect(password).toHaveAttribute("type", "text");
+    await page.getByRole("button", { name: "مخفی کردن رمز" }).click();
+    await expect(password).toHaveAttribute("type", "password");
+
+    await page.getByRole("link", { name: "ثبت‌نام کنید" }).click();
+    await expect(page).toHaveURL(/\/register\?next=%2Fperfumes%2Fshare$/);
+    await expect(page.getByText("پس از ساخت حساب به صفحهٔ قبلی بازمی‌گردید")).toBeVisible();
+
+    await page.getByLabel("نام نمایشی").fill(`کاربر ${stamp}`);
+    await page.locator("#register-email").fill(email);
+    await page.locator("#register-password").fill("secret-pass-123");
+    await page.locator("#register-confirm").fill("different-pass-123");
+    await page.getByRole("button", { name: "ساخت حساب" }).click();
+    await expect(page.getByText("تکرار رمز عبور یکسان نیست")).toBeVisible();
+    await expect(page).toHaveURL(/\/register\?next=%2Fperfumes%2Fshare$/);
+
+    await page.locator("#register-confirm").fill("secret-pass-123");
+    await page.getByRole("button", { name: "ساخت حساب" }).click();
+    await expect(page).toHaveURL(/\/perfumes\/share$/);
+    await expect(page.getByRole("heading", { level: 1, name: /عطر موردعلاقه/ })).toBeVisible();
+  });
+
+  test("ورود کاربر با حفظ مسیر بازگشت به صفحهٔ مقصد می‌رود", async ({ page }) => {
+    const stamp = Date.now();
+    const nonce = Math.random().toString(36).slice(2, 8);
+    const email = `auth-login-${stamp}-${nonce}@example.com`;
+
+    await page.goto("/register");
+    await page.getByLabel("نام نمایشی").fill(`کاربر ${stamp}`);
+    await page.locator("#register-email").fill(email);
+    await page.locator("#register-password").fill("secret-pass-123");
+    await page.locator("#register-confirm").fill("secret-pass-123");
+    await page.getByRole("button", { name: "ساخت حساب" }).click();
+    await expect(page).toHaveURL("/");
+    await page.request.post("/api/auth/logout");
+
+    await page.goto("/login?next=/account");
+    await page.locator("#login-email").fill(email);
+    await page.locator("#login-password").fill("secret-pass-123");
+    await page.getByRole("button", { name: "ورود" }).click();
+    await expect(page).toHaveURL(/\/account$/);
+  });
+});
+
 test("عضویت در خبرنامه از فوتر ذخیره می‌شود", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("ایمیل برای خبرنامه").fill(`news-${Date.now()}@example.com`);
