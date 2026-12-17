@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Send, TriangleAlert } from "lucide-react";
+import { CheckCircle2, Send, TriangleAlert, Lock } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,10 +16,11 @@ import { feedbackSchema, type FeedbackInput } from "../lib/schema";
 
 const MAX_COMMENT = 600;
 
-/** فرم بازخورد صفحه درباره ما — پیام در دیتابیس ذخیره و در پنل مدیریت دیده می‌شود */
+/** فرم بازخورد صفحه درباره ما — فقط کاربران واردشده؛ مهمانان به ورود هدایت می‌شوند */
 export function FeedbackForm() {
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [needsAuth, setNeedsAuth] = useState(false);
   const [rating, setRating] = useState(0);
   const {
     register,
@@ -37,6 +39,7 @@ export function FeedbackForm() {
   const onSubmit = async (values: FeedbackInput) => {
     setFormError(null);
     setSubmitted(false);
+    setNeedsAuth(false);
     try {
       await apiRequest("/api/feedback", {
         method: "POST",
@@ -46,24 +49,45 @@ export function FeedbackForm() {
       reset({ name: values.name, comment: "" });
       setRating(0);
     } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        setNeedsAuth(true);
+        return;
+      }
       setFormError(
         error instanceof ApiError ? error.message : "ارسال بازخورد انجام نشد؛ اتصال خود را بررسی کنید",
       );
     }
   };
 
+  if (submitted) {
+    return (
+      <div
+        role="status"
+        className="border-success/40 bg-success/10 text-success flex items-start gap-2 rounded-lg border p-3 text-sm"
+      >
+        <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
+        <p className="leading-6">بازخورد شما ثبت شد؛ ممنون که در بهترشدن اطلس رایحه کمک می‌کنید.</p>
+      </div>
+    );
+  }
+
+  if (needsAuth) {
+    return (
+      <div role="note" className="border-gold/40 bg-gold/5 space-y-2 rounded-lg border p-4 text-sm">
+        <p className="flex items-center gap-1.5 font-medium">
+          <Lock className="size-4" aria-hidden />
+          برای ارسال بازخورد وارد شوید
+        </p>
+        <p className="text-muted-foreground leading-6">ثبت بازخورد فقط برای کاربران عضو امکان‌پذیر است.</p>
+        <Button asChild variant="outline" size="sm">
+          <Link href="/login?next=/about">ورود یا ساخت حساب</Link>
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
-      {submitted ? (
-        <div
-          role="status"
-          className="border-success/40 bg-success/10 text-success flex items-start gap-2 rounded-lg border p-3 text-sm"
-        >
-          <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <p className="leading-6">بازخورد شما ثبت شد؛ ممنون که در بهترشدن اطلس رایحه کمک می‌کنید.</p>
-        </div>
-      ) : null}
-
       {formError ? (
         <p
           role="alert"

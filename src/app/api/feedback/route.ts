@@ -1,12 +1,16 @@
 import type { NextRequest } from "next/server";
 import { apiError, created } from "@backend/http/responses";
+import { requireUser } from "@backend/http/guards";
 import { clientKey, checkRateLimit } from "@backend/http/rate-limit";
 import { readJson } from "@backend/http/validation";
 import { createFeedback } from "@backend/repositories/feedback";
 import { feedbackSchema } from "@/modules/feedback/lib/schema";
 
-/** ثبت بازخورد کاربران درباره سایت */
+/** ثبت بازخورد کاربران درباره سایت — فقط کاربران واردشده */
 export async function POST(request: NextRequest) {
+  const guard = await requireUser();
+  if (!guard.ok) return guard.response;
+
   const limit = checkRateLimit(`feedback:${clientKey(request)}`, {
     limit: 5,
     windowMs: 30 * 60 * 1000,
