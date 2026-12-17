@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Star, MessageSquarePlus } from "lucide-react";
+import { Star, MessageSquarePlus, Heart, Bookmark } from "lucide-react";
 import { toFaDigits } from "@/lib/format";
 import type { SessionUser } from "@/types/auth";
 
@@ -8,10 +8,12 @@ interface AccountProfileCardProps {
   user: SessionUser;
   reviewCount: number;
   submissionCount: number;
+  likedCount: number;
+  savedCount: number;
 }
 
 /** کارت پروفایل کاربر: آواتار، مشخصات و آمار فعالیت */
-export function AccountProfileCard({ user, reviewCount, submissionCount }: AccountProfileCardProps) {
+export function AccountProfileCard({ user, reviewCount, submissionCount, likedCount, savedCount }: AccountProfileCardProps) {
   return (
     <Card className="h-fit">
       <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
@@ -25,7 +27,7 @@ export function AccountProfileCard({ user, reviewCount, submissionCount }: Accou
           </p>
           {user.role === "admin" ? <Badge variant="secondary">مدیر</Badge> : null}
         </div>
-        <div className="grid w-full grid-cols-2 gap-2">
+        <div className="grid w-full grid-cols-4 gap-2">
           <div className="bg-muted/50 flex flex-col items-center gap-0.5 rounded-xl p-3">
             <Star className="text-gold size-4" aria-hidden />
             <span className="text-lg font-black">{toFaDigits(reviewCount)}</span>
@@ -35,6 +37,16 @@ export function AccountProfileCard({ user, reviewCount, submissionCount }: Accou
             <MessageSquarePlus className="text-gold size-4" aria-hidden />
             <span className="text-lg font-black">{toFaDigits(submissionCount)}</span>
             <span className="text-muted-foreground text-xs">معرفی عطر</span>
+          </div>
+          <div className="bg-muted/50 flex flex-col items-center gap-0.5 rounded-xl p-3">
+            <Heart className="text-gold size-4" aria-hidden />
+            <span className="text-lg font-black">{toFaDigits(likedCount)}</span>
+            <span className="text-muted-foreground text-xs">لایک</span>
+          </div>
+          <div className="bg-muted/50 flex flex-col items-center gap-0.5 rounded-xl p-3">
+            <Bookmark className="text-gold size-4" aria-hidden />
+            <span className="text-lg font-black">{toFaDigits(savedCount)}</span>
+            <span className="text-muted-foreground text-xs">ذخیره</span>
           </div>
         </div>
       </CardContent>

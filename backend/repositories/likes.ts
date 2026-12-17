@@ -139,20 +139,32 @@ export function getPerfumeActionStates(
   return result;
 }
 
-/** لیست عطرهای لایک‌شده کاربر */
-export function listUserLikedPerfumes(userId: number): string[] {
+/** لیست عطرهای لایک‌شده کاربر — با صفحه‌بندی */
+export function listUserLikedPerfumes(userId: number, limit = 10, offset = 0): string[] {
   const db = getDb();
   const rows = db
-    .prepare("SELECT perfume_slug FROM perfume_likes WHERE user_id = ? ORDER BY created_at DESC")
-    .all(userId) as unknown as { perfume_slug: string }[];
+    .prepare("SELECT perfume_slug FROM perfume_likes WHERE user_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?")
+    .all(userId, limit, offset) as unknown as { perfume_slug: string }[];
   return rows.map((r) => r.perfume_slug);
 }
 
-/** لیست عطرهای ذخیره‌شده کاربر */
-export function listUserSavedPerfumes(userId: number): string[] {
+/** تعداد کل لایک‌های کاربر */
+export function countUserLikedPerfumes(userId: number): number {
+  const db = getDb();
+  return Number((db.prepare("SELECT COUNT(*) AS c FROM perfume_likes WHERE user_id = ?").get(userId) as { c: number }).c);
+}
+
+/** لیست عطرهای ذخیره‌شده کاربر — با صفحه‌بندی */
+export function listUserSavedPerfumes(userId: number, limit = 10, offset = 0): string[] {
   const db = getDb();
   const rows = db
-    .prepare("SELECT perfume_slug FROM perfume_saves WHERE user_id = ? ORDER BY created_at DESC")
-    .all(userId) as unknown as { perfume_slug: string }[];
+    .prepare("SELECT perfume_slug FROM perfume_saves WHERE user_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?")
+    .all(userId, limit, offset) as unknown as { perfume_slug: string }[];
   return rows.map((r) => r.perfume_slug);
+}
+
+/** تعداد کل ذخیره‌های کاربر */
+export function countUserSavedPerfumes(userId: number): number {
+  const db = getDb();
+  return Number((db.prepare("SELECT COUNT(*) AS c FROM perfume_saves WHERE user_id = ?").get(userId) as { c: number }).c);
 }
