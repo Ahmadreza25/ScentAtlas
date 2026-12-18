@@ -57,19 +57,6 @@ export function PerfumeCardActions({ perfume }: { perfume: Perfume }) {
                     </div>
                     <Badge variant="secondary">{genderLabels[perfume.gender]}</Badge>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    <Badge variant="outline" className="text-muted-foreground font-normal">
-                      {concentrationLabels[perfume.concentration]}
-                    </Badge>
-                    <Badge variant="outline" className="text-muted-foreground font-normal tabular-nums">
-                      {toFaDigits(perfume.year)}
-                    </Badge>
-                    {perfume.topNotes.slice(0, 3).map((note) => (
-                      <Badge key={note} variant="outline" className="text-muted-foreground font-normal">
-                        {note}
-                      </Badge>
-                    ))}
-                  </div>
                 </CardContent>
               </Link>
 
