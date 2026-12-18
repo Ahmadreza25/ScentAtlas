@@ -113,11 +113,11 @@ export function PerfumeCardActions({ perfume }: { perfume: Perfume }) {
           showArrow={false}
           className="border-border/60 bg-card text-card-foreground pointer-events-none block h-[400px] w-[600px] max-w-none overflow-hidden rounded-xl border p-6 shadow-xl"
         >
-          <div dir="rtl" className="flex h-full flex-col items-center gap-4">
-            <div className="border-border/60 flex h-1/2 w-[300px] items-center justify-center border-r p-4">
+          <div dir="rtl" className="flex h-full w-full items-center gap-0">
+            <div className="border-border/60 flex h-full w-[300px] items-center justify-center border-r p-4">
               <PerfumeVisual perfume={perfume} className="h-32 w-full shrink-0" sizes="300px" />
             </div>
-            <div className="flex-1 items-center">
+            <div className="flex-1 flex-col gap-0 p-4">
               <dl className="space-y-3 text-sm">
                 <div className="flex justify-between gap-2">
                   <dt className="text-muted-foreground min-w-[90px] whitespace-nowrap">برند:</dt>
