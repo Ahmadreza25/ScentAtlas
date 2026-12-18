@@ -331,3 +331,21 @@ test("نوشتن‌های محافظت‌شده برای مهمان ۴۰۱ بر�
     expect(await response.json()).toEqual({ error: "برای ادامه باید وارد حساب شوید" });
   }
 });
+
+test("هاور روی کارت محصول یک tooltip با ابعاد ۴۰۰×۴۰۰ باز می‌کند", async ({ page }) => {
+  await page.goto("/perfumes");
+  const card = page.locator("[data-perfume-card]").first();
+  await expect(card).toBeVisible();
+  const tooltip = page.getByRole("tooltip");
+  await expect(async () => {
+    await page.mouse.move(0, 0);
+    await card.hover();
+    await expect(tooltip).toBeVisible({ timeout: 500 });
+  }).toPass({ timeout: 10_000 });
+  await expect
+    .poll(async () => {
+      const box = await tooltip.boundingBox();
+      return box ? `${Math.round(box.width)}x${Math.round(box.height)}` : null;
+    })
+    .toBe("400x400");
+});
