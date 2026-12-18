@@ -262,9 +262,72 @@ test.describe("ورود و ثبت‌نام", () => {
   });
 });
 
-test("عضویت در خبرنامه از فوتر ذخیره می‌شود", async ({ page }) => {
+test("مهمان برای عضویت در خبرنامه پیام ورود می‌بیند", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("ایمیل برای خبرنامه").fill(`news-${Date.now()}@example.com`);
   await page.getByRole("button", { name: "عضویت" }).click();
-  await expect(page.getByText("عضویت شما با موفقیت ثبت شد")).toBeVisible();
+  const footer = page.locator("footer");
+  await expect(footer.getByText("برای عضویت در خبرنامه وارد شوید")).toBeVisible();
+  await expect(footer.getByRole("link", { name: "ورود یا ساخت حساب" })).toHaveAttribute(
+    "href",
+    "/login?next=/",
+  );
+});
+
+test("عضویت در خبرنامه برای کاربر واردشده ذخیره می‌شود", async ({ page }) => {
+  const stamp = Date.now();
+  await registerUser(page, stamp);
+  await page.goto("/");
+  await page.getByLabel("ایمیل برای خبرنامه").fill(`news-${stamp}@example.com`);
+  await page.getByRole("button", { name: "عضویت" }).click();
+  await expect(page.getByText("عضویت شما با موفقیت ثبت شد. ممنون!")).toBeVisible();
+});
+
+test("بازخورد مهمان به ورود هدایت می‌شود و کاربر واردشده ثبت می‌کند", async ({ page }) => {
+  const stamp = Date.now();
+  await page.goto("/about");
+  await page.getByLabel("نام شما").fill("مهمان");
+  await page.getByLabel("متن نظر").fill("این یک بازخورد آزمایشی برای بررسی گیت مهمان است.");
+  await page.getByRole("button", { name: "ارسال نظر" }).click();
+  await expect(page.getByText("برای ارسال بازخورد وارد شوید")).toBeVisible();
+  await expect(page.getByRole("link", { name: "ورود یا ساخت حساب" })).toHaveAttribute(
+    "href",
+    "/login?next=/about",
+  );
+
+  await registerUser(page, stamp);
+  await page.goto("/about");
+  await page.getByLabel("نام شما").fill("کاربر تست");
+  await page.getByLabel("متن نظر").fill("این یک بازخورد آزمایشی از کاربر واردشده است.");
+  await page.getByRole("button", { name: "ارسال نظر" }).click();
+  await expect(
+    page.getByText("بازخورد شما ثبت شد؛ ممنون که در بهترشدن اطلس رایحه کمک می‌کنید."),
+  ).toBeVisible();
+});
+
+test("نوشتن‌های محافظت‌شده برای مهمان ۴۰۱ برمی‌گردانند", async ({ request }) => {
+  const protectedWrites: { method: "POST" | "PATCH"; url: string; data?: Record<string, unknown> }[] = [
+    { method: "POST", url: "/api/newsletter", data: { email: `guard-${Date.now()}@example.com` } },
+    {
+      method: "POST",
+      url: "/api/feedback",
+      data: { name: "مهمان", comment: "پیام آزمایشی برای بررسی گارد" },
+    },
+    {
+      method: "POST",
+      url: "/api/reviews",
+      data: { perfumeSlug: "tom-ford-oud-wood", rating: 5, comment: "نظر آزمایشی برای بررسی گارد" },
+    },
+    { method: "POST", url: "/api/perfume-submissions", data: {} },
+    { method: "POST", url: "/api/perfumes/tom-ford-oud-wood/like" },
+    { method: "POST", url: "/api/perfumes/tom-ford-oud-wood/save" },
+    { method: "PATCH", url: "/api/account/profile", data: { name: "مهمان" } },
+    { method: "PATCH", url: "/api/admin/users/1", data: { role: "admin" } },
+  ];
+
+  for (const item of protectedWrites) {
+    const response = await request.fetch(item.url, { method: item.method, data: item.data });
+    expect(response.status(), `${item.method} ${item.url}`).toBe(401);
+    expect(await response.json()).toEqual({ error: "برای ادامه باید وارد حساب شوید" });
+  }
 });
