@@ -347,5 +347,5 @@ test("هاور روی کارت محصول یک tooltip با ابعاد ۵۰۰×�
       const box = await tooltip.boundingBox();
       return box ? `${Math.round(box.width)}x${Math.round(box.height)}` : null;
     })
-    .toBe("500x300");
+    .toBe("300x300");
 });
