@@ -14,7 +14,11 @@ export function toggleLike(userId: number, perfumeSlug: string): { liked: boolea
   }
 
   const count = Number(
-    (db.prepare("SELECT COUNT(*) AS c FROM perfume_likes WHERE perfume_slug = ?").get(perfumeSlug) as { c: number }).c,
+    (
+      db.prepare("SELECT COUNT(*) AS c FROM perfume_likes WHERE perfume_slug = ?").get(perfumeSlug) as {
+        c: number;
+      }
+    ).c,
   );
 
   return { liked: !existing, likeCount: count };
@@ -34,7 +38,11 @@ export function toggleSave(userId: number, perfumeSlug: string): { saved: boolea
   }
 
   const count = Number(
-    (db.prepare("SELECT COUNT(*) AS c FROM perfume_saves WHERE perfume_slug = ?").get(perfumeSlug) as { c: number }).c,
+    (
+      db.prepare("SELECT COUNT(*) AS c FROM perfume_saves WHERE perfume_slug = ?").get(perfumeSlug) as {
+        c: number;
+      }
+    ).c,
   );
 
   return { saved: !existing, saveCount: count };
@@ -62,7 +70,11 @@ export function hasUserSaved(userId: number, perfumeSlug: string): boolean {
 export function getLikeCount(perfumeSlug: string): number {
   const db = getDb();
   return Number(
-    (db.prepare("SELECT COUNT(*) AS c FROM perfume_likes WHERE perfume_slug = ?").get(perfumeSlug) as { c: number }).c,
+    (
+      db.prepare("SELECT COUNT(*) AS c FROM perfume_likes WHERE perfume_slug = ?").get(perfumeSlug) as {
+        c: number;
+      }
+    ).c,
   );
 }
 
@@ -70,7 +82,11 @@ export function getLikeCount(perfumeSlug: string): number {
 export function getSaveCount(perfumeSlug: string): number {
   const db = getDb();
   return Number(
-    (db.prepare("SELECT COUNT(*) AS c FROM perfume_saves WHERE perfume_slug = ?").get(perfumeSlug) as { c: number }).c,
+    (
+      db.prepare("SELECT COUNT(*) AS c FROM perfume_saves WHERE perfume_slug = ?").get(perfumeSlug) as {
+        c: number;
+      }
+    ).c,
   );
 }
 
@@ -139,32 +155,68 @@ export function getPerfumeActionStates(
   return result;
 }
 
-/** لیست عطرهای لایک‌شده کاربر — با صفحه‌بندی */
+/** لیست عطرهای منتشرشدهٔ لایک‌شده کاربر — با صفحه‌بندی */
 export function listUserLikedPerfumes(userId: number, limit = 10, offset = 0): string[] {
   const db = getDb();
   const rows = db
-    .prepare("SELECT perfume_slug FROM perfume_likes WHERE user_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?")
+    .prepare(
+      `SELECT l.perfume_slug
+       FROM perfume_likes l
+       JOIN perfumes p ON p.slug = l.perfume_slug
+       WHERE l.user_id = ? AND p.status = 'published'
+       ORDER BY l.created_at DESC, l.perfume_slug ASC
+       LIMIT ? OFFSET ?`,
+    )
     .all(userId, limit, offset) as unknown as { perfume_slug: string }[];
   return rows.map((r) => r.perfume_slug);
 }
 
-/** تعداد کل لایک‌های کاربر */
+/** تعداد کل لایک‌های کاربر روی عطرهای منتشرشده */
 export function countUserLikedPerfumes(userId: number): number {
   const db = getDb();
-  return Number((db.prepare("SELECT COUNT(*) AS c FROM perfume_likes WHERE user_id = ?").get(userId) as { c: number }).c);
+  return Number(
+    (
+      db
+        .prepare(
+          `SELECT COUNT(*) AS c
+           FROM perfume_likes l
+           JOIN perfumes p ON p.slug = l.perfume_slug
+           WHERE l.user_id = ? AND p.status = 'published'`,
+        )
+        .get(userId) as { c: number }
+    ).c,
+  );
 }
 
-/** لیست عطرهای ذخیره‌شده کاربر — با صفحه‌بندی */
+/** لیست عطرهای منتشرشدهٔ ذخیره‌شده کاربر — با صفحه‌بندی */
 export function listUserSavedPerfumes(userId: number, limit = 10, offset = 0): string[] {
   const db = getDb();
   const rows = db
-    .prepare("SELECT perfume_slug FROM perfume_saves WHERE user_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?")
+    .prepare(
+      `SELECT s.perfume_slug
+       FROM perfume_saves s
+       JOIN perfumes p ON p.slug = s.perfume_slug
+       WHERE s.user_id = ? AND p.status = 'published'
+       ORDER BY s.created_at DESC, s.perfume_slug ASC
+       LIMIT ? OFFSET ?`,
+    )
     .all(userId, limit, offset) as unknown as { perfume_slug: string }[];
   return rows.map((r) => r.perfume_slug);
 }
 
-/** تعداد کل ذخیره‌های کاربر */
+/** تعداد کل ذخیره‌های کاربر روی عطرهای منتشرشده */
 export function countUserSavedPerfumes(userId: number): number {
   const db = getDb();
-  return Number((db.prepare("SELECT COUNT(*) AS c FROM perfume_saves WHERE user_id = ?").get(userId) as { c: number }).c);
+  return Number(
+    (
+      db
+        .prepare(
+          `SELECT COUNT(*) AS c
+           FROM perfume_saves s
+           JOIN perfumes p ON p.slug = s.perfume_slug
+           WHERE s.user_id = ? AND p.status = 'published'`,
+        )
+        .get(userId) as { c: number }
+    ).c,
+  );
 }

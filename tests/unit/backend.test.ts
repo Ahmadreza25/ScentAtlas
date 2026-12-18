@@ -2,10 +2,15 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { getDb } from "@backend/db";
 import { createFeedback, listRecentFeedback } from "@backend/repositories/feedback";
 import {
+  countUserLikedPerfumes,
+  countUserSavedPerfumes,
   getPerfumeActionStates,
+  listUserLikedPerfumes,
+  listUserSavedPerfumes,
   toggleLike,
   toggleSave,
 } from "@backend/repositories/likes";
+import { setPerfumeStatus } from "@backend/repositories/admin-perfumes";
 import { subscribeToNewsletter } from "@backend/repositories/newsletter";
 import { getAllPerfumes } from "@backend/repositories/perfumes";
 import { createReview, getReviewSummary, listReviewsByPerfume } from "@backend/repositories/reviews";
@@ -204,5 +209,49 @@ describe("perfume like/save actions", () => {
     const guestStates = getPerfumeActionStates([firstSlug, secondSlug], null);
     expect(guestStates[firstSlug]).toEqual({ liked: false, saved: false, likeCount: 1, saveCount: 0 });
     expect(getPerfumeActionStates([], user.id)).toEqual({});
+  });
+
+  it("lists and counts only published liked/saved perfumes with pagination", async () => {
+    const perfumeSlugs = getAllPerfumes()
+      .slice(0, 3)
+      .map((perfume) => perfume.slug);
+    const { user } = await registerUser({
+      email: "paginated-likes@example.com",
+      password: "secret-pass-123",
+      name: "کاربر صفحه‌بندی",
+    });
+
+    for (const slug of perfumeSlugs) {
+      toggleLike(user.id, slug);
+    }
+    toggleSave(user.id, perfumeSlugs[0]!);
+    toggleSave(user.id, perfumeSlugs[1]!);
+
+    expect(countUserLikedPerfumes(user.id)).toBe(3);
+    expect(countUserSavedPerfumes(user.id)).toBe(2);
+    const likedPageOne = listUserLikedPerfumes(user.id, 2, 0);
+    const likedPageTwo = listUserLikedPerfumes(user.id, 2, 2);
+    expect(likedPageOne).toHaveLength(2);
+    expect(likedPageTwo).toHaveLength(1);
+    expect([...likedPageOne, ...likedPageTwo].sort()).toEqual([...perfumeSlugs].sort());
+    const savedPageOne = listUserSavedPerfumes(user.id, 1, 0);
+    const savedPageTwo = listUserSavedPerfumes(user.id, 1, 1);
+    expect(savedPageOne).toHaveLength(1);
+    expect(savedPageTwo).toHaveLength(1);
+    expect([...savedPageOne, ...savedPageTwo].sort()).toEqual(perfumeSlugs.slice(0, 2).sort());
+
+    // عطر پیش‌نویس نباید در لیست و شمارنده‌های حساب کاربری بیاید
+    expect(setPerfumeStatus(perfumeSlugs[0]!, "draft")).toBe(true);
+    try {
+      expect(countUserLikedPerfumes(user.id)).toBe(2);
+      expect(countUserSavedPerfumes(user.id)).toBe(1);
+      expect(listUserLikedPerfumes(user.id, 10, 0)).toEqual(
+        expect.arrayContaining([perfumeSlugs[1]!, perfumeSlugs[2]!]),
+      );
+      expect(listUserLikedPerfumes(user.id, 10, 0)).not.toContain(perfumeSlugs[0]);
+      expect(listUserSavedPerfumes(user.id, 10, 0)).toEqual([perfumeSlugs[1]]);
+    } finally {
+      setPerfumeStatus(perfumeSlugs[0]!, "published");
+    }
   });
 });
