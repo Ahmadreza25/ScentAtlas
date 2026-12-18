@@ -1,0 +1,54 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build outputs
+.next
+out
+build
+dist
+
+# Database (local only - production uses volume)
+data/*.db
+data/*.db-*
+data/*.wal
+data/*.shm
+
+# IDE & OS
+.idea
+.vscode
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Test & Coverage
+coverage
+.nyc_output
+playwright-report
+test-results
+
+# Environment (local only)
+.env
+.env.local
+.env.*.local
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Misc
+*.tsbuildinfo
+.eslintcache
+.prettierrc*
+vercel.json

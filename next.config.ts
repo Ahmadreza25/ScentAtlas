@@ -3,8 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  output: "standalone",
   images: {
-    // بهینه‌سازی تصاویر: خروجی AVIF و WebP (برای فاز تصاویر واقعی)
     formats: ["image/avif", "image/webp"],
   },
   turbopack: {
