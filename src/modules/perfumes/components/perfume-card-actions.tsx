@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "cn";
-import { concentrationLabels, genderLabels, toFaDigits } from "@/lib/format";
+import { genderLabels, toFaDigits } from "@/lib/format";
 import { PerfumeVisual } from "./perfume-visual";
 import { usePerfumeActions } from "../hooks/use-perfume-actions";
 import type { Perfume } from "../types";
@@ -117,25 +117,25 @@ export function PerfumeCardActions({ perfume }: { perfume: Perfume }) {
             <div className="border-border/60 flex h-full w-[300px] items-center justify-center border-r p-4">
               <PerfumeVisual perfume={perfume} className="h-32 w-full shrink-0" sizes="300px" />
             </div>
-            <div className="flex-1 flex-col gap-1.5 p-4">
-              <p className="text-primary text-xs font-medium">{perfume.brand}</p>
-              <p className="leading-7 font-bold">{nameWithoutBrand || perfume.name}</p>
-              <p dir="ltr" className="text-muted-foreground truncate text-xs">
-                {perfume.englishName}
-              </p>
-              <div className="mt-auto flex flex-wrap gap-1.5">
-                <Badge variant="outline" className="text-muted-foreground font-normal">
-                  {concentrationLabels[perfume.concentration]}
-                </Badge>
-                <Badge variant="outline" className="text-muted-foreground font-normal tabular-nums">
-                  {toFaDigits(perfume.year)}
-                </Badge>
-                {perfume.topNotes.slice(0, 3).map((note) => (
-                  <Badge key={note} variant="outline" className="text-muted-foreground font-normal">
-                    {note}
-                  </Badge>
-                ))}
-              </div>
+            <div className="flex-1 flex-col gap-0 p-4">
+              <dl className="space-y-3 text-sm">
+                <div className="flex justify-between gap-2">
+                  <dt className="text-muted-foreground">برند:</dt>
+                  <dd className="text-right font-medium">{perfume.brand}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-muted-foreground">نام:</dt>
+                  <dd className="text-right font-medium">{nameWithoutBrand || perfume.name}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-muted-foreground">سال ساخت:</dt>
+                  <dd className="text-right font-medium tabular-nums">{toFaDigits(perfume.year)}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-muted-foreground">نت‌های اصلی:</dt>
+                  <dd className="text-right font-normal">{perfume.topNotes.slice(0, 3).join("، ")}</dd>
+                </div>
+              </dl>
             </div>
           </div>
         </TooltipContent>
