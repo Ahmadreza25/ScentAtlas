@@ -136,14 +136,6 @@ export function PerfumeCardActions({ perfume }: { perfume: Perfume }) {
                   <dt className="text-muted-foreground min-w-[90px] whitespace-nowrap">نت‌های اصلی:</dt>
                   <dd className="text-right font-normal">{perfume.topNotes.slice(0, 3).join("، ")}</dd>
                 </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="text-muted-foreground min-w-[90px] whitespace-nowrap">رایحه‌های قلبی:</dt>
-                  <dd className="text-right font-normal">{perfume.heartNotes.slice(0, 3).join("، ")}</dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="text-muted-foreground min-w-[90px] whitespace-nowrap">رایحه‌های پایانی:</dt>
-                  <dd className="text-right font-normal">{perfume.baseNotes.slice(0, 3).join("، ")}</dd>
-                </div>
               </dl>
             </div>
           </div>
