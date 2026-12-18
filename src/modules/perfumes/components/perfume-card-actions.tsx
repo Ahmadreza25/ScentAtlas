@@ -117,6 +117,7 @@ export function PerfumeCardActions({ perfume }: { perfume: Perfume }) {
             <div className="flex h-full w-[300px] items-center justify-center p-4">
               <PerfumeVisual perfume={perfume} className="h-32 w-full shrink-0" sizes="300px" />
             </div>
+            <div className="w-[1px] h-full bg-amber-50"/>
             <div className="flex-1 flex-col gap-0 p-4">
               <dl className="space-y-3 text-sm">
                 <div className="flex justify-between gap-2">
@@ -134,6 +135,14 @@ export function PerfumeCardActions({ perfume }: { perfume: Perfume }) {
                 <div className="flex justify-between gap-2">
                   <dt className="text-muted-foreground min-w-[90px] whitespace-nowrap">نت‌های اصلی:</dt>
                   <dd className="text-right font-normal">{perfume.topNotes.slice(0, 3).join("، ")}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-muted-foreground min-w-[90px] whitespace-nowrap">رایحه‌های قلبی:</dt>
+                  <dd className="text-right font-normal">{perfume.heartNotes.slice(0, 3).join("، ")}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-muted-foreground min-w-[90px] whitespace-nowrap">رایحه‌های پایانی:</dt>
+                  <dd className="text-right font-normal">{perfume.baseNotes.slice(0, 3).join("، ")}</dd>
                 </div>
               </dl>
             </div>
