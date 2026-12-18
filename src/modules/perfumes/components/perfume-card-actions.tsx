@@ -111,7 +111,7 @@ export function PerfumeCardActions({ perfume }: { perfume: Perfume }) {
           side="top"
           sideOffset={12}
           showArrow={false}
-          className="border-border/60 bg-card text-card-foreground pointer-events-none block h-[400px] w-[600px] max-w-none overflow-hidden rounded-xl border p-6 shadow-xl"
+          className="border-border/60 bg-card text-card-foreground pointer-events-none block h-[300px] w-[500px] max-w-none overflow-hidden rounded-xl border p-6 shadow-xl"
         >
           <div dir="rtl" className="flex h-full w-full items-center gap-0">
             <div className="flex h-full w-[300px] items-center justify-center p-4">
