@@ -10,7 +10,9 @@ async function registerUser(page: Page, stamp = Date.now()) {
   for (let attempt = 0; attempt < 2; attempt += 1) {
     await page.goto("/register");
     await page.getByLabel("نام نمایشی").fill(`کاربر ${stamp}`);
-    await page.getByLabel("ایمیل").fill(`e2e-${stamp}-${nonce}-a${attempt}@example.com`);
+    await page
+      .getByLabel("ایمیل")
+      .fill(`e2e-${stamp}-${nonce}-${Math.random().toString(36).slice(2, 6)}-a${attempt}@example.com`);
     await page.getByLabel("رمز عبور", { exact: true }).fill("secret-pass-123");
     await page.getByLabel("تکرار رمز عبور").fill("secret-pass-123");
     await page.getByRole("button", { name: "ساخت حساب" }).click();
@@ -132,7 +134,12 @@ test.describe("نظرات عطر", () => {
     await page.getByRole("button", { name: "ثبت نظر" }).click();
     await expect(page.getByRole("status")).toContainText("نظر شما ثبت شد");
     // فقط داخل فهرست نظرها (نه نام نمایشی هدر که در موبایل مخفی است)
-    await expect(page.locator("li").filter({ hasText: `کاربر ${stamp}` }).first()).toBeVisible();
+    await expect(
+      page
+        .locator("li")
+        .filter({ hasText: `کاربر ${stamp}` })
+        .first(),
+    ).toBeVisible();
   });
 });
 
@@ -148,6 +155,32 @@ test.describe("حساب کاربری", () => {
       await bottomMenu.click();
     }
     await expect(page.getByRole("button", { name: `حساب کاربری ${name}` })).toBeVisible();
+  });
+
+  test("تب‌های لایک‌ها و ذخیره‌ها عطرها را نشان می‌دهند و لغو ذخیره از کارت کار می‌کند", async ({ page }) => {
+    const stamp = Date.now();
+    await registerUser(page, stamp);
+
+    await page.goto("/account?tab=liked");
+    await expect(page.getByText("هنوز عطری را لایک نکرده‌ید.")).toBeVisible();
+
+    await page.goto("/perfumes/tom-ford-oud-wood");
+    await page.getByRole("button", { name: "لایک", exact: true }).first().click();
+    await expect(page.getByRole("button", { name: "لغو لایک", exact: true }).first()).toBeVisible();
+    await page.getByRole("button", { name: "ذخیره", exact: true }).first().click();
+    await expect(page.getByRole("button", { name: "لغو ذخیره", exact: true }).first()).toBeVisible();
+
+    await page.goto("/account?tab=liked");
+    await expect(page.getByRole("link", { name: /تامفورد عود وود/ }).first()).toBeVisible();
+
+    await page.getByRole("tab", { name: /ذخیره‌ها/ }).click();
+    await expect(page).toHaveURL(/tab=saved/);
+    await expect(page.getByRole("link", { name: /تامفورد عود وود/ }).first()).toBeVisible();
+
+    await page.getByRole("button", { name: "لغو ذخیره", exact: true }).click();
+    await expect(page.getByRole("button", { name: "ذخیره", exact: true })).toBeVisible();
+    await page.reload();
+    await expect(page.getByText("هنوز عطری ذخیره نکرده‌ید.")).toBeVisible();
   });
 
   test("ورود با رمز نادرست پیام خطا نشان می‌دهد", async ({ page }) => {
@@ -201,6 +234,7 @@ test.describe("ورود و ثبت‌نام", () => {
     await expect(page).toHaveURL(/\/register\?next=%2Fperfumes%2Fshare$/);
 
     await page.locator("#register-confirm").fill("secret-pass-123");
+    await expect(page.getByText("تکرار رمز عبور یکسان نیست")).toBeHidden();
     await page.getByRole("button", { name: "ساخت حساب" }).click();
     await expect(page).toHaveURL(/\/perfumes\/share$/);
     await expect(page.getByRole("heading", { level: 1, name: /عطر موردعلاقه/ })).toBeVisible();
