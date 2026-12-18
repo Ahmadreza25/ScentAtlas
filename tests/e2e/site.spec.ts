@@ -332,7 +332,7 @@ test("نوشتن‌های محافظت‌شده برای مهمان ۴۰۱ بر�
   }
 });
 
-test("هاور روی کارت محصول یک tooltip با ابعاد ۴۰۰×۴۰۰ باز می‌کند", async ({ page }) => {
+test("هاور روی کارت محصول یک tooltip با ابعاد ۶۰۰×۴۰۰ باز می‌کند", async ({ page }) => {
   await page.goto("/perfumes");
   const card = page.locator("[data-perfume-card]").first();
   await expect(card).toBeVisible();
@@ -347,5 +347,5 @@ test("هاور روی کارت محصول یک tooltip با ابعاد ۴۰۰×�
       const box = await tooltip.boundingBox();
       return box ? `${Math.round(box.width)}x${Math.round(box.height)}` : null;
     })
-    .toBe("400x400");
+    .toBe("600x400");
 });
