@@ -82,6 +82,62 @@ Route Handlerها در `src/app/api/**` نازک هستند: اعتبارسنج�
 
 خطاها همیشه به شکل `{ "error": "...", "issues"?: { "field": "..." } }` با کد وضعیت مناسب برمی‌گردند.
 
+## ماتریس دسترسی API
+
+هر Route Handler باید دقیقاً یکی از سه سیاست زیر را داشته باشد:
+
+- **عمومی**: بدون نشست قابل استفاده است؛ اگر نشست وجود داشته باشد فقط برای شخصی‌سازی پاسخ خوانده می‌شود.
+- **کاربر**: با `requireUser()` محافظت می‌شود؛ مهمان پاسخ `401` با پیام «برای ادامه باید وارد حساب شوید» می‌گیرد.
+- **ادمین**: با `requireAdmin()` محافظت می‌شود؛ مهمان `401` و کاربر عادی `403` می‌گیرد.
+
+### عمومی
+
+| مسیر                        | متد  | توضیح                                   |
+| --------------------------- | ---- | --------------------------------------- |
+| `/api/auth/register`        | POST | ثبت‌نام + ورود خودکار                   |
+| `/api/auth/login`           | POST | ورود با ایمیل و رمز                     |
+| `/api/auth/logout`          | POST | خروج و باطل‌کردن نشست                   |
+| `/api/auth/me`              | GET  | کاربر جاری یا `null` برای مهمان         |
+| `/api/perfumes`             | GET  | فهرست صفحه‌بندی‌شده عطرها               |
+| `/api/perfumes/[slug]`      | GET  | جزئیات عطر                              |
+| `/api/perfumes/actions`     | GET  | وضعیت لایک/ذخیرهٔ دسته‌ای (نشست اختیاری) |
+| `/api/perfumes/[slug]/like` | GET  | شمارنده و وضعیت لایک (نشست اختیاری)     |
+| `/api/perfumes/[slug]/save` | GET  | شمارنده و وضعیت ذخیره (نشست اختیاری)    |
+| `/api/notes`                | GET  | فهرست نت‌ها                             |
+| `/api/notes/[slug]`         | GET  | یک نت + عطرهای مرتبط                    |
+| `/api/families`             | GET  | خانواده‌های رایحه                       |
+| `/api/search`               | GET  | جست‌وجوی سراسری                         |
+| `/api/reviews?slug=`        | GET  | خواندن نظرهای یک عطر                    |
+| `/api/media/[name]`         | GET  | نمایش عکس معرفی عطر                     |
+
+### کاربر واردشده (`requireUser`)
+
+| مسیر                        | متد   | توضیح                                    |
+| --------------------------- | ----- | ---------------------------------------- |
+| `/api/account/profile`      | PATCH | ویرایش نام نمایشی پروفایل                |
+| `/api/reviews`              | POST  | ثبت نظر عطر                              |
+| `/api/perfume-submissions`  | POST  | ثبت معرفی عطر (JSON یا multipart با عکس) |
+| `/api/perfumes/[slug]/like` | POST  | لایک/لغو لایک عطر                        |
+| `/api/perfumes/[slug]/save` | POST  | ذخیره/لغو ذخیره عطر                      |
+| `/api/newsletter`           | POST  | عضویت در خبرنامه                         |
+| `/api/feedback`             | POST  | ثبت بازخورد                              |
+
+### ادمین (`requireAdmin`)
+
+| مسیر                          | متد                      | توضیح                        |
+| ----------------------------- | ------------------------ | ---------------------------- |
+| `/api/admin/articles`         | GET, POST, PATCH, DELETE | مدیریت مقاله‌ها              |
+| `/api/admin/banners`          | GET, POST, PATCH, DELETE | مدیریت بنرها                 |
+| `/api/admin/media`            | GET, POST, DELETE        | مدیریت رسانه‌ها              |
+| `/api/admin/pages/about`      | GET, PATCH               | مدیریت محتوای صفحه درباره ما |
+| `/api/admin/perfumes`         | GET, POST                | فهرست و ساخت عطر             |
+| `/api/admin/perfumes/[slug]`  | GET, PATCH, DELETE       | مدیریت یک عطر                |
+| `/api/admin/submissions/[id]` | PATCH                    | تأیید/رد معرفی عطر           |
+| `/api/admin/taxonomy`         | POST, PATCH, DELETE      | مدیریت خانواده‌ها و نت‌ها    |
+| `/api/admin/users/[id]`       | PATCH                    | مدیریت نقش کاربران           |
+| `/api/perfumes/[slug]`        | PATCH                    | تغییر «شاخص» عطر             |
+| `/api/uploads/[name]`         | GET                      | نمایش خصوصی عکس معرفی        |
+
 ## تست
 
 - `pnpm test` — تست‌های واحد با دیتابیس `:memory:` (در `vitest.setup.ts` تنظیم می‌شود).
